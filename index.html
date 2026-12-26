@@ -38,6 +38,21 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <script src="./support.js"></script>
 <style>button[aria-haspopup="dialog"]{overflow:visible!important;-webkit-appearance:none;appearance:none;isolation:isolate!important;position:relative!important;outline:1px solid rgba(20,23,28,.06)!important;outline-offset:-1px!important}button[aria-haspopup="dialog"]::before{content:"";position:absolute;inset:0;border-radius:24px;box-shadow:0 22px 48px -14px rgba(20,23,28,.18),0 4px 12px rgba(20,23,28,.06);z-index:-1;pointer-events:none}button[aria-haspopup="dialog"]>span:first-child{border-radius:24px 24px 0 0;overflow:hidden}</style>
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+@font-face{font-family:FigSR;src:url(/scaleroom/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+.sr-wrap{container-type:inline-size}
+.sr-card{--iw:104cqw;--gap:clamp(22px,3cqw,36px);position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;overflow:hidden;border-radius:28px;padding:clamp(28px,3.4cqw,44px) 24px calc(var(--iw)*.3206 + var(--gap));background:linear-gradient(#ec782d,#ec782d calc(100% - var(--iw)*.5625),rgba(236,120,45,0) calc(100% - var(--iw)*.4725)),url(/assets/scaleroom/desk.webp) 50% 100%/var(--iw) auto no-repeat,#ec782d;box-shadow:0 24px 56px -12px rgba(20,23,28,.3),0 6px 16px rgba(20,23,28,.08);text-decoration:none;color:#14100d;font-family:FigSR,'DM Sans',sans-serif}
+.sr-card:focus-visible{outline:3px solid #1F4E79;outline-offset:4px}
+.sr-brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:clamp(22px,2.4cqw,28px);line-height:1;letter-spacing:-.02em}
+.sr-brand img{width:clamp(44px,4.6cqw,56px);height:auto;display:block}
+.sr-h{margin-top:clamp(16px,2cqw,24px);font-weight:800;font-size:clamp(31px,4.8cqw,58px);line-height:1;letter-spacing:-.045em}
+.sr-h span{display:block}
+.sr-p{margin-top:clamp(12px,1.6cqw,18px);font-weight:500;font-size:17px;line-height:1.45;max-width:max(46cqw,300px);text-wrap:balance}
+.sr-btn{margin-top:clamp(16px,2cqw,24px);display:inline-flex;align-items:center;min-height:46px;background:#14100d;color:#fff4e2;font-weight:700;font-size:16px;line-height:1;padding:0 26px;border-radius:99px;box-shadow:0 10px 20px rgba(70,24,0,.35);transition:translate .15s}
+.sr-card:hover .sr-btn{translate:0 -2px}
+@media(max-width:600px){.sr-card{--iw:175cqw;--gap:32px;padding-left:16px;padding-right:16px}.sr-p{font-size:15px;max-width:17em}}
+@media(prefers-reduced-motion:reduce){.sr-btn{transition:none}}
+</style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -386,6 +401,21 @@ a:hover{color:#163a5c}
 
 
 
+<section id="scaleroom" aria-labelledby="scaleroom-h" style="position:relative;z-index:1;padding:clamp(44px,5vw,72px) 24px">
+  <div style="position:relative;max-width:1200px;margin:0 auto">
+    <div style="display:flex;flex-direction:column;align-items:flex-start;margin:0 0 40px">
+      <p style="margin:0 0 8px;font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#6b7380">Something I built</p>
+    <h2 id="scaleroom-h" style="margin:0;font-family:'Sora',sans-serif;font-weight:700;font-size:clamp(34px,4.5vw,56px);line-height:1.04;letter-spacing:-.02em;color:#1F4E79">Scaleroom</h2>
+      <div style="height:2px;background:#14171C;width:min(100%,620px);margin:20px 0 0"></div>
+    </div>
+    <div class="sr-wrap"><a class="sr-card" href="/scaleroom/">
+      <span class="sr-brand"><img src="assets/scaleroom/logo.png" alt="" width="192" height="192" loading="lazy" decoding="async">Scaleroom</span>
+      <span class="sr-h"><span>Wake up to ads</span><span>ready to approve.</span></span>
+      <span class="sr-p">The room I built for my own ad work. Not open yet. There is a waitlist.</span>
+      <span class="sr-btn">See Scaleroom</span>
+    </a></div>
+  </div>
+</section>
 <section id="contact" aria-labelledby="contact-h" style="position:relative;z-index:1;padding:clamp(72px,9vw,128px) 24px clamp(96px,10vw,140px)">
   <div style="position:relative;max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:48px;align-items:center">
     <div>
