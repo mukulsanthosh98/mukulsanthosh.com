@@ -55,13 +55,35 @@ $('redo').onclick=deal;deal();
 // Talk to an ad
 const swap=f=>{const b=$('adB'),a=$('adA');if(b.src&&b.classList.contains('on'))a.src=b.src;b.classList.remove('on');b.src=f+'.webp';b.decode().catch(()=>{}).then(()=>requestAnimationFrame(()=>b.classList.add('on')))};
 const HOOKS=['Close the laptop. Light this.','Work ends when this is lit.','4 pm. Your hour.'];
-const fit=()=>{const o=Math.max(0,$('tin').offsetHeight-$('clog').clientHeight);$('tin').style.translate=`0 ${-o}px`;$('clog').classList.toggle('over',o>0)};
+const fit=()=>{const tin=$('tin'),box=$('clog').clientHeight;let o=Math.max(0,tin.offsetHeight-box);
+ if(o>0){const t0=tin.getBoundingClientRect().top,tops=[...$('talk').children].map(x=>x.getBoundingClientRect().top-t0),k=tops.find(y=>y>=o);if(k!=null)o=Math.max(o,Math.min(k-10,tin.offsetHeight-60))}
+ tin.style.translate=`0 ${-o}px`;$('clog').classList.toggle('over',o>0)};
 const say=(me,it)=>{const t=$('talk');t.querySelectorAll('.new').forEach(x=>x.classList.remove('new'));t.insertAdjacentHTML('beforeend',`<p class="me new">${me}</p><p class="it new">${it}</p>`);$('chips').classList.remove('new');$('chips').offsetHeight;$('chips').classList.add('new')};
-const first=()=>{$('chips').classList.add('mine');$('chips').innerHTML='<button>The logo is covering the candle. Move it to the top.</button>';$('chips').firstChild.onclick=()=>{swap('ad-pm4-l2');say('The logo is covering the candle. Move it to the top.','Done. The logo is above the headline now. Nothing else changed.');brand();fit()}};
-const brand=()=>{$('chips').innerHTML='<button>Now use our brand book.</button>';$('chips').firstChild.onclick=()=>{swap('ad-pm4-b0');say('Now use our brand book.','Done. Your brand font and color are on it, and on every ad after this.');second();fit()}};
+// The edit, shown on the ad itself. Rects are [left, top, width, height] in % of the ad.
+const LOGO0=[12.4,49.6,75.2,14.9],LOGO1=[39.5,6,21,4.1],HEAD=[14,10.6,72,24.4];
+const crop=(f,r)=>`background:url(${f}.webp) ${r[0]/(100-r[2])*100}% ${r[1]/(100-r[3])*100}%/${1e4/r[2]}% ${1e4/r[3]}% no-repeat`;
+const fxAt=r=>`left:${r[0]}%;top:${r[1]}%;width:${r[2]}%;height:${r[3]}%`;
+let fxT=[],fxEnd=null,cur='ad-pm4-s1';
+const fxStop=()=>{fxT.forEach(clearTimeout);fxT=[];$('adfx').innerHTML='';$('shotad').classList.remove('busy');if(fxEnd){const f=fxEnd;fxEnd=null;f()}};
+const edit=(to,kind,done)=>{fxStop();const from=cur;cur=to;const fin=()=>{swap(to);done&&done()};
+ if(calm){fin();return}
+ const fx=$('adfx'),at=(ms,f)=>fxT.push(setTimeout(f,ms));$('shotad').classList.add('busy');fxEnd=fin;
+ if(kind==='logo'){fx.innerHTML=`<i class="fxp" style="${fxAt(LOGO0)};${crop(to,LOGO0)}"></i><i class="fxs sel" style="${fxAt(LOGO0)};${crop(from,LOGO0)}"></i>`;const s=fx.lastChild;fx.firstChild.style.opacity=0;
+  at(380,()=>{fx.firstChild.style.opacity=1;s.classList.add('up');s.animate([{left:LOGO0[0]+'%',top:LOGO0[1]+'%',width:LOGO0[2]+'%',height:LOGO0[3]+'%'},{left:LOGO1[0]+'%',top:LOGO1[1]+'%',width:LOGO1[2]+'%',height:LOGO1[3]+'%'}],{duration:900,easing:'cubic-bezier(.5,0,.2,1)',fill:'forwards'})});
+  at(1330,()=>{swap(to);s.style.transition='opacity .3s';s.style.opacity=0});at(1750,()=>{fxEnd=null;fxStop();done&&done()})}
+ else{const L=[[HEAD[0],HEAD[1],HEAD[2],HEAD[3]/2],[HEAD[0],HEAD[1]+HEAD[3]/2,HEAD[2],HEAD[3]/2]];
+  fx.innerHTML=L.map(r=>`<i class="fxw" style="${fxAt(r)};${crop('ad-pm4-blank',r)};clip-path:inset(0 0 0 100%)"></i>`).join('')+L.map(r=>`<i class="fxw" style="${fxAt(r)};${crop(to,r)};clip-path:inset(0 100% 0 0)"></i>`).join('')+`<i class="fxs sel" style="${fxAt(HEAD)}"></i><i class="fxc"></i>`;
+  const el=[...fx.children],c=fx.lastChild,N=7,D=40;let t=300;const car=(r,x)=>{c.style.cssText=`top:${r[1]+r[3]*.12}%;height:${r[3]*.76}%;left:${r[0]+r[2]*x}%`};car(L[1],1);
+  [1,0].forEach(n=>{for(let k=1;k<=N;k++){const x=1-k/N;at(t+=D,()=>{el[n].style.clipPath=`inset(0 0 0 ${x*100}%)`;car(L[n],x)})}});t+=160;
+  [0,1].forEach(n=>{for(let k=1;k<=N;k++){const x=k/N;at(t+=D+10,()=>{el[2+n].style.clipPath=`inset(0 ${100-x*100}% 0 0)`;car(L[n],x)})}});
+  at(t+=180,()=>swap(to));at(t+=320,()=>{fxEnd=null;fxStop();done&&done()})}};
+const chatStep=(label,to,kind,working,doneText,next)=>{$('chips').classList.add('mine');$('chips').innerHTML=`<button>${label}</button>`;$('chips').firstChild.onclick=()=>{say(label,`<span class="wk">${working}<i></i><i></i><i></i></span>`);const it=$('talk').lastElementChild;$('chips').innerHTML='<span>Working on the ad...</span>';fit();
+  edit(to,kind,()=>{it.textContent=doneText;next();fit()})}};
+const first=()=>chatStep('The logo is covering the candle. Move it to the top.','ad-pm4-l2','logo','Moving the logo','Done. The logo is above the headline now. Nothing else changed.',brand);
+const brand=()=>chatStep('Now use our brand book.','ad-pm4-b0','head','Setting your brand font and color','Done. Your brand font and color are on it, and on every ad after this.',second);
 const second=()=>{$('chips').innerHTML='<button>Good. Give me three other headlines.</button>';$('chips').firstChild.onclick=()=>{say('Good. Give me three other headlines.','Here are three. Tap one to see it.');third();fit()}};
-const third=()=>{$('chips').innerHTML='<span>Tap a headline to see it on the ad.</span>';$('talk').insertAdjacentHTML('beforeend','<div class="hk new">'+HOOKS.map(h=>`<button aria-pressed="false">${h}</button>`).join('')+'</div>');const bs=[...$('talk').querySelectorAll('.hk button')];bs.forEach((b,i)=>b.onclick=()=>{swap('ad-pm4-b'+(i+1));bs.forEach(x=>x.setAttribute('aria-pressed',x===b))})};
-first();['l2','b0','b1','b2','b3'].forEach(k=>{new Image().src=`ad-pm4-${k}.webp`});
+const third=()=>{$('chips').innerHTML='<span>Tap a headline to see it on the ad.</span>';$('talk').insertAdjacentHTML('beforeend','<div class="hk new">'+HOOKS.map(h=>`<button aria-pressed="false">${h}</button>`).join('')+'</div>');const bs=[...$('talk').querySelectorAll('.hk button')];bs.forEach((b,i)=>b.onclick=()=>{bs.forEach(x=>x.setAttribute('aria-pressed',x===b));edit('ad-pm4-b'+(i+1),'head',()=>{$('chips').innerHTML='<span>Done. Tap another to compare.</span>'});if(!calm)$('chips').innerHTML='<span>Changing the headline...</span>'})};
+first();['l2','b0','b1','b2','b3','blank'].forEach(k=>{new Image().src=`ad-pm4-${k}.webp`});
 
 // Format library: one candle, drawn live in each format
 const can=(css,c='')=>`<div class="can ${c}" style="${css}"><img src="candle.webp" alt="" width="640" height="761">${c?'<span class="plain"></span>':''}</div>`;
@@ -246,7 +268,7 @@ eq();addEventListener('load',eq);document.fonts.ready.then(eq);addEventListener(
 
 (()=>{const b=document.getElementById('tbox');b.classList.remove('shut');const hd=b.querySelector('.chd'),lg=b.querySelector('.clog'),cp=b.querySelector('.ccomp');
 const rm=matchMedia('(prefers-reduced-motion:reduce)');const cl=x=>x<0?0:x>1?1:x,ez=x=>1-Math.pow(1-x,3);let was=-1;
-const draw=()=>{const r=b.getBoundingClientRect(),vh=innerHeight;let q=rm.matches?1:cl((vh-r.top-40)/(r.height-20));if(b.dataset.used)q=1;q=Math.round(q*200)/200;if(q===was)return;was=q;
+const draw=()=>{const r=b.getBoundingClientRect(),vh=innerHeight;let q=rm.matches?1:cl((vh-r.top-40)/(r.height*.6));q=Math.round(q*200)/200;if(q===was)return;was=q;
  if(q>=1){b.style.clipPath='';b.style.opacity='';hd.style.opacity=lg.style.opacity=cp.style.opacity='';lg.style.translate=cp.style.translate='';return}
  const g=ez(cl(q/.6)),w=r.width,h=r.height,s=64;const R=(w-s)*(1-g),B=(h-s)*(1-g),rad=32-8*g;
  b.style.opacity=q<=0?0:1;b.style.clipPath=`inset(0 ${R}px ${B}px 0 round ${rad}px)`;

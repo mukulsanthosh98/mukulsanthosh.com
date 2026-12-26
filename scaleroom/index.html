@@ -726,6 +726,20 @@ h1,.room h2,.wait h2{text-shadow:0 -1px 0 rgba(255,255,255,.3),0 2px 0 rgba(0,0,
 .twho button[aria-pressed=true]{background:#f6b25f;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -3px 4px rgba(120,60,0,.3),0 2px 0 #9a5a17,0 6px 10px rgba(60,20,0,.18)}
 .twho button:focus-visible,.tli:focus-visible{outline:3px solid #e5712a;outline-offset:2px}
 .tli{display:inline-flex;align-items:center;height:48px;padding:0 22px;margin-top:clamp(12px,1.6vw,20px);text-decoration:none;justify-self:start}
+
+.adfx{position:absolute;inset:0;border-radius:12px;overflow:hidden;pointer-events:none}
+.adfx i{position:absolute;display:block}
+.adfx .fxp{transition:opacity .2s}
+.adfx .sel{outline:2px dashed #14100d;outline-offset:2px;border-radius:4px;animation:selin .3s steps(3) both}
+.adfx .fxs.up{box-shadow:0 14px 22px rgba(40,14,4,.38);outline-color:#e5712a}
+.adfx .fxw{clip-path:inset(0 100% 0 0)}
+.adfx .fxc{width:3px;margin-left:-1px;background:#e5712a;border-radius:2px;box-shadow:0 0 0 1px rgba(255,250,241,.7)}
+.shotad.busy{animation:none}
+@keyframes selin{from{opacity:0;scale:1.06}to{opacity:1;scale:1}}
+.wk i{display:inline-block;width:5px;height:5px;border-radius:50%;background:currentColor;margin-left:4px;opacity:.25;animation:wkd 1s steps(1) infinite}
+.wk i:nth-child(2){animation-delay:.2s}.wk i:nth-child(3){animation-delay:.4s}
+@keyframes wkd{0%,40%{opacity:1}41%,100%{opacity:.25}}
+.clog.over{-webkit-mask-image:none;mask-image:none}
 </style>
 </head>
 <body>
@@ -811,7 +825,7 @@ h1,.room h2,.wait h2{text-shadow:0 -1px 0 rgba(255,255,255,.3),0 2px 0 rgba(0,0,
  </div>
 </div></section>
 <section class="room talk" aria-labelledby="hT"><div class="in">
- <div class="shotad" id="shotad"><img id="adA" src="ad-pm4-s1.webp" width="760" height="950" alt="Sample candle ad: My 4 pm candle"><img id="adB" alt=""></div>
+ <div class="shotad" id="shotad"><img id="adA" src="ad-pm4-s1.webp" width="760" height="950" alt="Sample candle ad: My 4 pm candle"><img id="adB" alt=""><div class="adfx" id="adfx" aria-hidden="true"></div></div>
  <div class="talkhead"><h2 id="hT">Want a change? Say so.</h2><p class="lead">Talk to an ad the way you’d talk to a designer. <b class="psend">Press send</b></p></div>
  <div class="chat" id="tbox"><div class="chd"><img src="ad-pm4-s1.webp" id="cth" alt="" width="40" height="50"><div><b>Chat about this ad</b><span>Lumen, My 4 pm candle</span></div><i aria-hidden="true"></i></div><div class="clog" id="clog"><div id="tin"><div id="talk" role="log"><p class="it">What should change on this ad?</p></div></div></div><div class="ccomp"><div class="chips mine" id="chips"></div></div></div>
 </div></section>
