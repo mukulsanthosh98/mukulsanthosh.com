@@ -214,7 +214,7 @@ $('form').onsubmit=async e=>{e.preventDefault();const email=$('email').value.tri
  const jump=()=>{const t0=performance.now(),dxu=parseFloat(getComputedStyle(me).getPropertyValue('--dx'))*1.026||0,X=126.7+dxu,
    D=me.offsetWidth,room=Math.max(40,me.getBoundingClientRect().top-sec.getBoundingClientRect().top-10)/D,   // free space above the photo, in photo widths
    sP=Math.max(.36,Math.min(.72,room/1.12)),RIM=86,arc=Math.max(4,Math.min(20,(room/1.3-(.83*(sP+.3*(1-sP))-.05))*100*.8)),
-   QP=[.32,.3,.28,.26,.24,.22,.2].find(k=>((RIM+RIM*k*k/(1-2*k)-87.7)/100*1.3+.705*1.3*(sP+(1-sP)*.25))*D<=room*D+56)||.2,W=520,HOP=640,PER=460,B=Math.max(6,Math.min(30,room*77-82.7*sP))+(RIM-22)*.25,LP=780,LD=260,ST=340;let fired={};
+   QP=[.32,.3,.28,.26,.24,.22,.2].find(k=>((RIM+RIM*k*k/(1-2*k)-87.7)/100*1.3+.705*1.3*(sP+(1-sP)*.25))*D<=room*D+(innerWidth<=600?-10:56))||.2,W=520,HOP=640,PER=460,B=Math.max(6,Math.min(30,room*77-82.7*sP))+(RIM-22)*.25,LP=780,LD=260,ST=340;let fired={};
   const once=(k,fn)=>{if(!fired[k]){fired[k]=1;fn()}};
   f.style.transformOrigin='56.7% 100%';f.style.zIndex=0;f.style.opacity=0;fxs=[];
   const step=()=>{if(!on){photo();return}let t=performance.now()-t0;
