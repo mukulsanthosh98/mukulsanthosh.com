@@ -940,6 +940,19 @@ h1,.room h2,.wait h2{text-shadow:0 -1px 0 rgba(255,255,255,.3),0 2px 0 rgba(0,0,
 .about .me{width:clamp(130px,38vw,170px);margin:150px 0 38px 4px}
 .about .cols{margin-top:18px}.about .links{margin-top:22px}
 }
+/* Mukul, 28 Dec: cards a bit smaller so the headlines can be bigger */
+@media(max-width:600px){
+.room:not(.night) h2,.chk h2,.wait h2{font-size:clamp(36px,10.6vw,48px);line-height:.98}
+.talk .shotad{width:min(57vw,250px)}
+.lib .fcol .fwrap{width:min(58vw,255px)}
+.pick .deck{width:min(60vw,262px);aspect-ratio:1/1.6}
+}
+/* About on phones: the headline sits above the photo, so the room the jump needs is not empty */
+@media(max-width:600px){
+.about .in>div:last-child{display:contents}
+.about h2{order:0}.about .me{order:1;margin:34px 0 34px 4px}
+.about .lead.bio{order:2}.about .cols{order:3}.about .links{order:4}
+}
 </style>
 </head>
 <body><i id="svh" aria-hidden="true" style="position:fixed;left:0;top:0;width:0;height:100svh;visibility:hidden;pointer-events:none"></i>
