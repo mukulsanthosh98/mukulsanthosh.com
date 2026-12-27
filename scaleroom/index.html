@@ -149,7 +149,8 @@ html{overflow-anchor:none}
 .tabs{grid-area:tabs;display:flex;gap:10px;align-items:center}.tabs span{margin-left:auto;font-size:16px;color:#b5a797}
 .tabs button{border:0;cursor:pointer;height:46px;padding:0 22px;border-radius:99px;font:600 17px Figtree,sans-serif;color:var(--cream);background:#2d251f;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 3px 5px rgba(0,0,0,.5)}
 .tabs [aria-pressed=true]{background:#f6b25f;color:var(--ink)}
-.tabs button:active{translate:0 2px}.board button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.tabs button:active,.tabs button.press{translate:0 2px}.tabs button.press{background:#4a3d33}
+.mcur{position:absolute;left:0;top:0;width:30px;height:38px;margin:-3px 0 0 -6px;opacity:0;pointer-events:none;z-index:6;transform-origin:6px 3px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.55));background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 38'%3E%3Cpath d='M6 3v27l7-6.4 4.6 10.6 4.6-2-4.6-10.4H27z' fill='%23fff' stroke='%2316110d' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E") 0 0/100% no-repeat}.board button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .pic{grid-area:pic;position:relative;transform-origin:8% 4%;align-self:start}
 .pic img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 0;border-radius:20px;transition:filter .3s}
 .pic b{position:absolute;transition:scale .22s cubic-bezier(.3,1.9,.5,1),opacity .1s;scale:0}
@@ -995,6 +996,7 @@ h1,.room h2,.wait h2{text-shadow:0 -1px 0 rgba(255,255,255,.3),0 2px 0 rgba(0,0,
    <div class="ms" id="ms4"><div class="mhk"><i>Close the laptop. Light this.</i><i>Work ends when this is lit.</i><i>4 pm. Your hour.</i></div><figure><img src="ad-pm4-b2.webp" alt=""><b>Built tonight</b></figure></div>
   </div>
   <div class="why" id="cap" role="status"><b id="capT"></b><span id="capP"></span></div>
+  <i class="mcur" id="mcur" aria-hidden="true"></i>
   <div class="mrail" id="mrail" aria-hidden="true"><i><b>1</b><span>Check the numbers</span></i><i><b>2</b><span>Approve or kill</span></i><i><b>3</b><span>Main block</span></i><i><b>4</b><span>Make ads</span></i></div>
   <div class="shade" id="shade"></div>
   <header class="top" id="top"><div class="brand"><img src="logo.webp" alt="">Scaleroom</div><a class="pill join" href="#waitlist">Join the waitlist</a></header>
@@ -1109,7 +1111,7 @@ document.querySelector('.join').onclick=e=>{e.preventDefault();const w=$('waitli
 const OPEN=1.55,LID=1.3,h1=document.querySelector('h1');let big=1,rise=0,lid;
 const alive=DeskLive($('live1'),$('glow1'));
 const coarse=matchMedia('(pointer:coarse)').matches; // on touch screens the fold waits until a flick has fully stopped
-let whyTwo=null,rowB=0,lift=false,TR=[],stepWas=-9,capH=0,bw,bh,fit,P,W,H,Hl,s0,s1,ox,oy,cx,cy,dive,extra,home,cards=[],p=0,q=0,mx=0,my=0,tx=0,ty=0,t0=0,running=false,landed=false,hold=0,short=false,idle=0,played=false;
+let whyTwo=null,rowB=0,lift=false,TR=[],stepWas=-9,subWas=0,capH=0,bw,bh,fit,P,W,H,Hl,s0,s1,ox,oy,cx,cy,dive,extra,home,cards=[],p=0,q=0,mx=0,my=0,tx=0,ty=0,t0=0,running=false,landed=false,hold=0,short=false,idle=0,played=false;
 
 function layout(){
  P=tall.matches?TALL:WIDE;W=$('stage').clientWidth;Hl=$('stage').clientHeight;H=Math.min(Hl,$('svh').offsetHeight||Hl); // on phones the stage is as tall as the screen with the browser bars hidden (Hl); everything is placed inside the part that shows with the bars up (H)
@@ -1137,7 +1139,7 @@ function layout(){
   return{...c,d,w,h:w*(c.f[0]==='p'?.85:1.25),i}});
  // On a short phone screen the pinned ads start below the opening lines instead of over them
  if(tall.matches&&cards.length){const d=Math.max(0,$('say').offsetTop+$('say').offsetHeight+12-Math.min(...cards.map(c=>c.y*H-c.h/2)));cards.forEach(c=>c.y+=d/H)}
- {const sl=$('slot');put(sl,820,345,584,584*bh/bw+2);}
+ {const sl=$('slot');put(sl,820,345,584,379);}
  wake();
 }
 function draw(now){
@@ -1174,7 +1176,9 @@ function draw(now){
  const up=cl(past/(H*.32)),down=cl((past-hold+H*.34)/(H*.34)),b=calm?+(up>.5&&down<.5):io(up)*(1-io(down)),z=W/BW;
  const from=tall.matches?{x:W*.5-bw*fit*.45,y:H*1.05,s:fit*.9}:{x:820*z,y:345*z,s:584*z/bw},bs=mix(from.s,fit,b);
  $('board').style.transform=`translate(${mix(from.x,(W-bw*fit)/2,b)}px,${mix(from.y,capH+(H-capH-(W<940?62:56)-bh*fit)/2,b)}px) scale(${bs})`;
- $('board').style.visibility=b>.004?'visible':'';$('dim').style.opacity=b*.92;
+ // in the picture the board is shorter, so the live one opens downwards as it lifts
+ $('board').style.clipPath=tall.matches||b>=.4?'':`inset(0 0 ${Math.max(0,bh-379*bw/584)*(1-cl(b/.4))}px 0 round 34px)`;
+ $('board').style.visibility=b>.004?'visible':'';$('dim').style.opacity=b*.96;
  $('note').style.visibility=b>.05||past>H*.3?'hidden':'';
 $('board').style.opacity=0;
  // Your morning: step 1 on the scoreboard (the ad to stop), steps 2 to 4 as small scenes, then the winner
@@ -1186,16 +1190,22 @@ $('board').style.opacity=0;
  {const u=su(1);[...$('ms2').children].forEach((f,i)=>f.classList.toggle('st',step===1&&u>.22+i*.25))}
  {const u=su(2);[...$('ms3').querySelectorAll('i')].forEach((f,i)=>f.classList.toggle('pop',step===2&&u>.04+i*.1))}
  {const u=su(3),k=$('ms4');k.querySelectorAll('i')[1].classList.toggle('on',step===3&&u>.3);k.querySelector('figure').classList.toggle('st',step===3&&u>.58)}
- const shown=b>.5?step:-1;
- if(shown!==stepWas){stepWas=shown;const s=Math.max(0,shown),row=lift&&s<4;
+ const shown=b>.5?step:-1,SW=.72,sub=+(step===0&&ph>=SW);
+ if(shown!==stepWas||sub!==subWas){stepWas=shown;subWas=sub;const s=Math.max(0,shown),row=lift&&s<4;
   $('mT').textContent=['1. Check the numbers','2. Approve or kill','3. Main block','4. Make ads','And the ad to back.'][s];
-  $('mP').textContent=['First, the ad to stop. It passed your stop line with no sale.','Three new ads, each with the idea behind it. You decide.','One main job a day, so the big work gets done.','Pick the hooks. The best one gets built into an ad tonight.','The week\u2019s best ad. You set the budget.'][s];
+  $('mP').textContent=[sub?'Then the Candle club. One ad passed your stop line with no sale.':'Start with the Welcome list. The Quiet Hour leads at $1.42 a join.','Three new ads, each with the idea behind it. You decide.','One main job a day, so the big work gets done.','Pick the hooks. The best one gets built into an ad tonight.','The week\u2019s best ad. You set the budget.'][s];
   $('mcap').classList.toggle('row',row);$('mcap').style.top=(row?rowB+16:tall.matches||W<940?54:Math.max(52,H*.085))+'px';
   TR.forEach((t,i)=>{const on=row&&shown===i;t.e.classList.toggle('on',on);t.e.style.transform=on?t.b:t.a});
   [...$('mrail').children].forEach((e,i)=>{e.classList.toggle('on',i===s);e.classList.toggle('did',i<s)})}
  $('mcap').style.opacity=$('mrail').style.opacity=cl((b-.55)/.35);
  $('slot').style.visibility=b>.004&&wb>.02?'visible':'';if(b>.004&&!cur&&!manual){cur=setup('list');cur.tick(cur.len);cur.done(true);Tc=total('list')}
- if(b>.5){played=true;if(step===0)follow('club',cl((ph-.2)/(CUT[0]-.3)));else if(step===4)follow('list',cl((ph-CUT[3]-.06)/(E-CUT[3]-.06)))}
+ if(b>.5){played=true;if(step===0){if(sub)follow('club',cl((ph-SW)/(CUT[0]-.1-SW)));else rest()}else if(step===4)follow('list',cl((ph-CUT[3]-.06)/(E-CUT[3]-.06)))}
+ // a pointer comes in and presses Club, so the switch from List is seen
+ {const m=$('mcur'),on=!calm&&b>.9&&step===0&&ph>.36&&ph<SW+.1,pr=on&&ph>SW-.07&&ph<SW+.03;
+  $('tClub').classList.toggle('press',pr);
+  if(on){const r=$('tClub').getBoundingClientRect(),q=$('stage').getBoundingClientRect(),u=io(cl((ph-.38)/(SW-.07-.38))),ex=r.left-q.left+r.width*.56,ey=r.top-q.top+r.height*.6;
+   m.style.transform=`translate(${mix(ex+Math.min(W*.24,300),ex,u)}px,${mix(ey+Math.min(H*.3,230),ey,u)}px) scale(${pr?.86:1})`;m.style.opacity=cl((ph-.36)/.05)*cl((SW+.1-ph)/.05)}
+  else m.style.opacity=0}
  if(b<=.004&&(played||cur)){played=false;stopPlay()}
 
  const go=cl((p-.02)/.17);
@@ -1303,6 +1313,7 @@ function loop(now){
  else if(goal){
   // the playhead chases the scroll but never runs faster than 1.5x, and STOP finishes before LFG starts
   let k=goal.kind,T=goal.T;
+  if(goal.rest){Tc=T;paint(k,T);scrub=requestAnimationFrame(loop);return}
   if(!cur||cur.kind!==k)Tc=k==='club'?(cur&&stepWas>0?total('club'):0):0;
   const d=T-Tc;Tc=calm?T:Tc+Math.max(-dt*4,Math.min(dt*1.5,d*(1-Math.exp(-dt*10))));paint(k,Tc)}
  scrub=requestAnimationFrame(loop)}
@@ -1310,6 +1321,7 @@ function follow(kind,u){
  if(manual&&Math.abs(scrollY-manual.y)>40){manual=null;if(cur)Tc=cur.kind===kind?Math.min(total(kind),(performance.now()-0)/1e9+Tc):Tc}
  goal={kind,T:calm?total(kind):cl(u/.9)*total(kind)};
  if(!scrub){was=performance.now();scrub=requestAnimationFrame(loop)}}
+function rest(){manual=null;goal={kind:'list',T:total('list'),rest:true};if(!scrub){was=performance.now();scrub=requestAnimationFrame(loop)}}
 function play(kind){manual={kind,t0:performance.now(),y:scrollY};cur=null;if(!scrub){was=performance.now();scrub=requestAnimationFrame(loop)}}
 $('slam').onclick=()=>{if(manual)manual.t0=performance.now()-total(manual.kind)*1000};
 $('tList').onclick=()=>play('list');$('tClub').onclick=()=>play('club');
