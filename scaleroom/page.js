@@ -296,8 +296,8 @@ b.addEventListener('click',()=>{b.dataset.used=1;draw()});addEventListener('scro
  const M=[['0:00','Can’t sleep because of your anxiety?','It points at the viewer’s health. Platforms reject that.',[2,3,4,5]],['0:02','Cured my insomnia in 3 nights','A cure claim. Health claims like this get ads rejected.',[14,15,16,17]],['0:09','#1 sleep candle in America','A ranking with no proof on the screen.',[26,27,28,29]],['0:11','70% OFF ends tonight','The small print adds $49.99 a month until cancelled.',[37,38,39,40]]];
  let h='';for(let i=0;i<44;i++)h+=`<s style="height:${22+Math.abs(Math.sin(i*1.7)*Math.cos(i*.45))*70}%"></s>`;wv.innerHTML=h;const bars=[...wv.children];
  fr.forEach((f,i)=>f.setAttribute('aria-label',`Moment ${M[i][0]}`));
- const Z=1.14,PATH=[[.7,.78],[.34,.6],[.64,.4],[.5,.175]],ROAM=1500;let at=-1,tm=0,raf=0,t0=0,vis=false,held=false;
- const glass=(u,v)=>{const W=aw.offsetWidth,H=aw.offsetHeight,B=8,D=W*.62,x=u*W,y=v*H;mg.style.width=mg.style.height=D+'px';mg.style.transform=`translate(${x-D/2}px,${y-D/2}px)`;
+ const Z=1.7,PATH=[[.7,.78],[.34,.6],[.64,.4],[.5,.175]],ROAM=1500;let at=-1,tm=0,raf=0,t0=0,vis=false,held=false;
+ const glass=(u,v)=>{const W=aw.offsetWidth,H=aw.offsetHeight,B=8,D=W*.6,x=u*W,y=v*H;mg.style.width=mg.style.height=D+'px';mg.style.transform=`translate(${x-D/2}px,${y-D/2}px)`;
   mc.style.width=W-2*B+'px';mc.style.height=H-2*B+'px';mc.style.transform=`translate(${D/2-(x-B)*Z}px,${D/2-(y-B)*Z}px) scale(${Z})`};
  const tag=m=>{$('ctt').textContent=m[0]+' · Fail';$('ctq').textContent='“'+m[1]+'”';$('ctr').textContent=m[2]};
  const roam=()=>{const t=performance.now()-t0,n=PATH.length-1,q=Math.min(1,t/ROAM)*n,k=Math.min(n-1,Math.floor(q)),f=q-k,e=f*f*(3-2*f),a=PATH[k],b=PATH[k+1];glass(a[0]+(b[0]-a[0])*e,a[1]+(b[1]-a[1])*e);
