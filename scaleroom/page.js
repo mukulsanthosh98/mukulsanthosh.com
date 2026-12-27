@@ -291,20 +291,19 @@ const draw=()=>{const r=b.getBoundingClientRect(),vh=innerHeight;let q=rm.matche
  hd.style.opacity=cl((q-.2)/.25);const m=cl((q-.55)/.25);lg.style.opacity=m;lg.style.translate=`0 ${(1-m)*18}px`;const c=cl((q-.75)/.25);cp.style.opacity=c;cp.style.translate=`0 ${(1-c)*18}px`};
 b.addEventListener('click',()=>{b.dataset.used=1;draw()});addEventListener('scroll',draw,{passive:true});addEventListener('resize',draw);draw()})();
 
-// Ad check: the scan steps through the four moments of one made-up ad, a magnifying glass finds the line
-{const $=i=>document.getElementById(i),st=$('cstrip');if(st){const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,fr=[...st.querySelectorAll('.cf')],wv=$('cwave'),aw=$('cadw'),mg=$('cmag'),mc=$('cmc');
- const M=[['0:00','Can’t sleep because of your anxiety?','It points at the viewer’s health. Platforms reject that.',[2,3,4,5],'A calmer way to end the night.'],['0:02','Cured my insomnia in 3 nights','A cure claim. Health claims like this get ads rejected.',[14,15,16,17],'The candle I light before bed.'],['0:09','#1 sleep candle in America','A ranking with no proof on the screen.',[26,27,28,29],'A candle made for bedtime.'],['0:11','70% OFF ends tonight','The small print adds $49.99 a month until cancelled.',[37,38,39,40],'70% off tonight, then $49.99 a month.']];
- let h='';for(let i=0;i<44;i++)h+=`<s style="height:${22+Math.abs(Math.sin(i*1.7)*Math.cos(i*.45))*70}%"></s>`;wv.innerHTML=h;const bars=[...wv.children];
- fr.forEach((f,i)=>f.setAttribute('aria-label',`Moment ${M[i][0]}`));
- const Z=1.7,PATH=[[.7,.78],[.34,.6],[.64,.4],[.5,.175]],ROAM=1500;let at=-1,tm=0,raf=0,t0=0,vis=false,held=false;
+// Ad check: one made-up ad plays, the glass hovers, it pauses on the line that breaks a rule, then the result pops up
+{const $=i=>document.getElementById(i),st=$('cstrip');if(st){const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,fr=[...st.querySelectorAll('.cf')],wv=$('cwave'),aw=$('cadw'),mg=$('cmag'),mc=$('cmc'),sp=$('cspin'),tg=$('ctag'),sc=$('cscan');
+ const F=['Meet Lumen.','Lit every night.','Cured my insomnia in 3 nights','Shop Lumen.'],BAD=2,N=44;
+ let h='';for(let i=0;i<N;i++)h+='<s></s>';wv.innerHTML=h;const bars=[...wv.children],base=bars.map((b,i)=>22+Math.abs(Math.sin(i*1.7)*Math.cos(i*.45))*70);
+ const Z=1.7,PATH=[[.72,.8],[.3,.66],[.68,.5],[.36,.36],[.62,.24],[.5,.175]],PLAY=3600,SPIN=1300,HOLD=5200,END=PLAY+SPIN+HOLD;let raf=0,t0=0,vis=false,idx=-1;
  const glass=(u,v)=>{const W=aw.offsetWidth,H=aw.offsetHeight,B=8,D=W*.6,x=u*W,y=v*H;mg.style.width=mg.style.height=D+'px';mg.style.transform=`translate(${x-D/2}px,${y-D/2}px)`;
   mc.style.width=W-2*B+'px';mc.style.height=H-2*B+'px';mc.style.transform=`translate(${D/2-(x-B)*Z}px,${D/2-(y-B)*Z}px) scale(${Z})`};
- const tag=m=>{$('ctt').textContent=m[0]+' · Fail';$('ctq').textContent='“'+m[1]+'”';$('ctr').textContent=m[2];$('cts').textContent='“'+m[4]+'”'};
- const roam=()=>{const t=performance.now()-t0,n=PATH.length-1,q=Math.min(1,t/ROAM)*n,k=Math.min(n-1,Math.floor(q)),f=q-k,e=f*f*(3-2*f),a=PATH[k],b=PATH[k+1];glass(a[0]+(b[0]-a[0])*e,a[1]+(b[1]-a[1])*e);
-  if(t<ROAM)raf=requestAnimationFrame(roam);else{raf=0;tag(M[at])}};
- const set=(i,now)=>{at=i;const m=M[i];fr.forEach((f,k)=>{f.classList.toggle('hit',k===i);f.setAttribute('aria-pressed',k===i)});const f=fr[i];$('cscan').style.left=f.offsetLeft+f.offsetWidth/2-1.5+'px';
-  bars.forEach((b,k)=>b.classList.toggle('on',m[3].includes(k)));$('cadh').textContent=$('cadh2').textContent=m[1];cancelAnimationFrame(raf);raf=0;
-  if(calm||now){const e=PATH[PATH.length-1];glass(e[0],e[1]);tag(m)}else{t0=performance.now();roam()}};
- const run=()=>{clearInterval(tm);if(vis&&!calm&&!held)tm=setInterval(()=>set((at+1)%4),3600)};
- fr.forEach((f,i)=>f.onclick=()=>{held=true;set(i);run()});
- set(1,1);addEventListener('resize',()=>set(at,1));new IntersectionObserver(e=>{vis=e[0].isIntersecting;run()},{threshold:.35}).observe(st.closest('.room'))}}
+ const head=i=>{if(i===idx)return;idx=i;$('cadh').textContent=$('cadh2').textContent=F[i];fr.forEach((f,k)=>f.classList.toggle('cnow',k===i))};
+ const draw=t=>{const q=Math.min(1,t/PLAY),c=fr.map(f=>f.offsetLeft+f.offsetWidth/2),x=c[0]+(c[BAD]-c[0])*q,W=st.clientWidth||1,paused=t>=PLAY;
+  sc.style.left=x-1.5+'px';head(Math.min(BAD,Math.floor(q*BAD+.5)));fr[BAD].classList.toggle('hit',paused);
+  const kp=Math.round(x/W*(N-1)),tt=Math.min(t,PLAY);bars.forEach((b,k)=>{b.style.height=base[k]*(.62+.38*Math.sin(tt/110+k*1.3))+'%';b.className=paused&&Math.abs(k-kp)<2?'on':k<=kp?'pl':''});
+  const n=PATH.length-1,g=q*n,k=Math.min(n-1,Math.floor(g)),f=g-k,e=f*f*(3-2*f),a=PATH[k],b=PATH[k+1];glass(a[0]+(b[0]-a[0])*e,a[1]+(b[1]-a[1])*e);
+  sp.classList.toggle('on',t>=PLAY&&t<PLAY+SPIN);tg.classList.toggle('show',t>=PLAY+SPIN&&t<END-350)};
+ const tick=()=>{let t=performance.now()-t0;if(t>=END){t0=performance.now();t=0}draw(t);raf=vis?requestAnimationFrame(tick):0};
+ if(calm)draw(PLAY+SPIN+1);else{draw(0);new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis&&!raf){t0=performance.now();raf=requestAnimationFrame(tick)}},{threshold:.35}).observe(st.closest('.room'))}
+ addEventListener('resize',()=>{if(calm)draw(PLAY+SPIN+1)})}}

@@ -784,6 +784,11 @@ h1,.room h2,.wait h2{text-shadow:0 -1px 0 rgba(255,255,255,.3),0 2px 0 rgba(0,0,
 .chk .lead{margin-top:20px}.chk .cbeads{margin-top:28px}.chk .cbl{margin-top:12px}.chk .cgo{flex-direction:column;align-items:flex-start;gap:18px;margin-top:32px}
 .chk .ctag{padding:18px 20px 20px}.chk .ctag p{margin-top:13px}.chk .ctag small{margin-top:7px}.chk .ctag em{align-items:center;gap:11px;margin-top:15px;padding-top:15px}.chk .cwave{margin-top:20px}.chk .ctag{margin-top:24px}.chk .cnote{margin-top:30px}
 @media(max-width:860px){.chk .in{gap:22px}.chk .lead{margin-top:0}.chk .cbeads{margin-top:0;justify-content:space-between}.chk .cgo{align-items:center;gap:14px;margin-top:2px}.chk .cgo .pill{align-self:stretch;width:auto}.chk .cfor{font-size:15px;gap:7px}.chk .cfor i{width:34px;height:34px}.chk .cfor svg{width:19px;height:19px}.chk .ctag{margin:0;padding:14px 15px 15px}.chk .ctag p{margin-top:11px}.chk .ctag em{align-items:flex-start;gap:8px;margin-top:12px;padding-top:12px}.chk .cnote{margin-top:14px}}
+.chk .cslot{position:relative;margin-top:24px}.chk .cslot .ctag{margin:0;height:232px;min-height:0;opacity:0;scale:.9;transform-origin:50% 0;transition:opacity .28s,scale .34s cubic-bezier(.2,1.4,.4,1)}.chk .cslot .ctag.show{opacity:1;scale:1}
+.cspin{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;border:5px solid rgba(255,250,241,.22);border-top-color:#fffaf1;opacity:0;transition:opacity .2s}.cspin.on{opacity:1;animation:cspin .8s linear infinite}@keyframes cspin{to{rotate:360deg}}
+.chk .cstrip .cf{cursor:default;transition:translate .25s,opacity .2s}.chk .cstrip .cf.cnow{opacity:1}.chk .cstrip u{transition:none}.chk .cwave s{transition:none}.chk .cwave s.pl{opacity:.6}
+@media(max-width:860px){.chk .cslot{margin:0}.chk .cslot .ctag{height:214px}}
+@media(prefers-reduced-motion:reduce){.chk .cslot .ctag{transition:none}}
 </style>
 </head>
 <body>
@@ -890,13 +895,12 @@ h1,.room h2,.wait h2{text-shadow:0 -1px 0 rgba(255,255,255,.3),0 2px 0 rgba(0,0,
  <div class="cs">
   <div class="cadw" id="cadw"><div class="cf cad" role="img" aria-label="A made-up candle ad that breaks rules on purpose" style="background-image:url(ad-tall.webp)"><b id="cadh">Cured my insomnia in 3 nights</b></div><div class="cmag" id="cmag" aria-hidden="true"><div class="cml"><div class="cf" id="cmc" style="background-image:url(ad-tall.webp)"><b id="cadh2">Cured my insomnia in 3 nights</b></div></div><div class="cmh"></div><div class="cmr"></div></div></div>
   <div class="cright">
-   <div class="cstrip" id="cstrip"><button class="cf" style="background-image:url(ad-tall.webp)"><b>Can’t sleep?</b></button><button class="cf hit" style="background-image:url(ad-tall.webp)"><b>Cured my insomnia</b></button><button class="cf" style="background-image:url(ad-tall.webp)"><b>#1 in America</b></button><button class="cf" style="background-image:url(ad-tall.webp)"><b>70% OFF</b></button><u id="cscan"></u></div>
+   <div class="cstrip" id="cstrip" aria-hidden="true"><div class="cf" style="background-image:url(ad-tall.webp)"><b>Meet Lumen.</b></div><div class="cf" style="background-image:url(ad-tall.webp)"><b>Lit every night.</b></div><div class="cf" style="background-image:url(ad-tall.webp)"><b>Cured my insomnia</b></div><div class="cf" style="background-image:url(ad-tall.webp)"><b>Shop Lumen.</b></div><u id="cscan"></u></div>
    <div class="cwave" id="cwave" aria-hidden="true"></div>
-   <div class="ctag" aria-live="polite"><i id="ctt">0:02 · Fail</i><p id="ctq">“Cured my insomnia in 3 nights”</p><small id="ctr">A cure claim. Health claims like this get ads rejected.</small><em><u>Safe version</u><span id="cts">“The candle I light before bed.”</span></em></div>
+   <div class="cslot"><i class="cspin" id="cspin" aria-hidden="true"></i><div class="ctag" id="ctag"><i>0:06 · Fail</i><p>“Cured my insomnia in 3 nights”</p><small>A cure claim. Health claims like this get ads rejected.</small><em><u>Safe version</u><span>“The candle I light before bed.”</span></em></div></div>
   </div>
-  <p class="cnote">A made-up 14 second ad. The check found four problems in it.</p>
- </div>
-</div></section>
+  <p class="cnote">A made-up ad for a made-up brand.</p>
+ </div></section>
 <section class="room about" aria-labelledby="hM"><div class="in">
  <div class="me"><div class="face"><img src="mukul.webp" width="900" height="900" alt="Mukul Santhosh"></div><div class="fig" id="fig" aria-hidden="true"></div></div>
  <div><h2 id="hM">I built it for my own desk.</h2><p class="lead bio">I am a Performance and Growth Strategist who owns Creative Strategy and Paid Socials. I plan the funnel, build the landing pages, make the ads, run them on Meta and Google, and measure them with attribution. Business acumen, Content production and a taste for good design are added perks I bring along.</p>
