@@ -212,15 +212,14 @@ $('form').onsubmit=async e=>{e.preventDefault();const email=$('email').value.tri
  const jump=()=>{const t0=performance.now(),dxu=parseFloat(getComputedStyle(me).getPropertyValue('--dx'))*1.026||0,X=126.7+dxu,
    D=me.offsetWidth,room=Math.max(40,me.getBoundingClientRect().top-sec.getBoundingClientRect().top-10)/D,   // free space above the photo, in photo widths
    sP=Math.max(.36,Math.min(.72,room/1.12)),RIM=86,arc=Math.max(4,Math.min(20,(room/1.3-(.83*(sP+.3*(1-sP))-.05))*100*.8)),
-   W=520,R=340,PK=420,HOP=360,PER=460,LP=640,LD=260,ST=340;let fired={};
+   W=520,HOP=640,PER=460,B=Math.max(6,Math.min(30,room*77-82.7*sP))+(RIM-22)*.25,LP=640,LD=260,ST=340;let fired={};
   const once=(k,fn)=>{if(!fired[k]){fired[k]=1;fn()}};
   f.style.transformOrigin='56.7% 100%';f.style.zIndex=0;f.style.opacity=0;fxs=[];
   const step=()=>{if(!on){photo();return}let t=performance.now()-t0;
    if(t<W){const q=t/W;photo(5*Math.sin(q*Math.PI*4)*(1-q*.4));once('w',()=>add(W,u=>ticks(50,50,54,6,[150,165,195,210,-30,-15,15,30],u,ORG,1.8)))}
-   else if((t-=W)<R){const q=t/R;photo();f.style.opacity=1;pose(1);at(0,22+40*back(q),sP)}
-   else if((t-=R)<PK){const q=t/PK;pose(1);at(0,62+1.6*Math.sin(q*Math.PI*2),sP);once('p',()=>add(PK,u=>ticks(50,50,53,7,[212,228,244,296,312,328],u,INK,1.5)))}
-   else if((t-=PK)<HOP){const q=t/HOP;   // dips behind, then hops up and over onto the rim
-    if(q<.3){pose(1);at(0,62-22*(q/.3),sP,1,1-.06*(q/.3))}else{const k=(q-.3)/.7,up=40+(RIM-40)*k+34*Math.sin(Math.PI*k)*(1-k*.25);pose(up>RIM+6||k>.5?0:1);if(up>RIM+2||k>.5)f.style.zIndex=2;at(0,up,sP)}}
+   else if((t-=W)<HOP){const q=t/HOP,up=22+(RIM-22)*q+B*Math.sin(Math.PI*q),front=up>RIM+2||q>.6,st=1+.08*Math.sin(Math.PI*cl(q/.7));   // one move: up from behind the photo, over the top, down onto the rim
+    photo(0,-1.2*Math.sin(Math.PI*cl(q/.3)),1);f.style.opacity=1;pose(q>.8?0:1);if(front)f.style.zIndex=2;at(0,up,sP,1/st,st);
+    once('p',()=>add(460,u=>ticks(50,50,53,8,[222,240,258,282,300,318],u,INK,1.7)))}
    else if((t-=HOP)<PER){const q=t/PER,k=Math.sin(Math.PI*cl(q/.35));pose(0);f.style.zIndex=2;at(0,RIM-1.5*k,sP,1+.05*k,1-.07*k);photo(0,1.2*k,1-.02*k);
     if(q>.6){const a=(q-.6)/.4;at(0,RIM-2.5*a,sP,1+.05*a,1-.1*a);photo(0,1.4*a,1-.025*a)}}
    else if((t-=PER)<LP){const q=t/LP,e=q*q*(3-2*q),s=sP+(1-sP)*e,st=1+.07*Math.sin(Math.PI*q);pose(1);at(e,RIM*(1-e)+arc*Math.sin(Math.PI*q),s,1/st,st);photo(0,-1.6*Math.sin(Math.PI*cl(q/.4)),1);
