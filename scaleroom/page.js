@@ -37,7 +37,7 @@ if(calm){rest=true;show(8)}else{show(0);seen($('sheet'),on=>{shown=on;if(on&&!re
 let shown=false;tools.forEach((t,i)=>t.onclick=()=>{rest=true;clearTimeout(timer);show(i);timer=setTimeout(()=>{rest=false;if(shown){tool.className='busy';run()}},7000)});
 
 // Morning: approve or kill
-const ADS=[['pm4','Buyers’ own words beat ours.'],['final','A louder sale gets more clicks.'],['rain','A mood sells better than a scent name.'],['gift','Gift buyers want the moment, not the jar.']];
+const ADS=[['rain','A mood sells better than a scent name.'],['final','A louder sale gets more clicks.'],['pm4','Buyers’ own words beat ours.'],['quiet','Calm ads did well for you, so this one is calm.']];
 let left,yes,why,busy,ok;
 const place=()=>left.forEach((c,i)=>{const d=left.length-1-i;c.style.transform=`translate(${d*9}px,${d*-10}px) rotate(${d*2.6}deg)`;c.inert=d>0});
 const deal=()=>{yes=0;ok=[];why=[];busy=false;$('deck').innerHTML=[...ADS].reverse().map(a=>`<div class="ad"><img src="ad-${a[0]}.webp" alt="Sample candle ad"><p><b>We think:</b> ${a[1]}</p><i></i></div>`).join('');left=[...$('deck').children];place();
@@ -60,7 +60,7 @@ const fit=()=>{const tin=$('tin'),box=$('clog').clientHeight,H=tin.offsetHeight;
  tin.style.translate=`0 ${-o}px`};
 const say=(me,it)=>{const t=$('talk');t.querySelectorAll('.new').forEach(x=>x.classList.remove('new'));t.insertAdjacentHTML('beforeend',`<p class="me new">${me}</p><p class="it new">${it}</p>`);$('chips').classList.remove('new');$('chips').offsetHeight;$('chips').classList.add('new')};
 // The edit, shown on the ad itself. Rects are [left, top, width, height] in % of the ad.
-const LOGO0=[12.4,49.6,75.2,14.9],LOGO1=[39.5,6,21,4.1],HEAD=[14,10.6,72,24.4];
+const LOGO0=[12.4,49.6,75.2,14.9],LOGO1=[39.5,6,21,4.1],HEAD=[14,10.6,72,21.05];
 const crop=(f,r)=>`background:url(${f}.webp) ${r[0]/(100-r[2])*100}% ${r[1]/(100-r[3])*100}%/${1e4/r[2]}% ${1e4/r[3]}% no-repeat`;
 const fxAt=r=>`left:${r[0]}%;top:${r[1]}%;width:${r[2]}%;height:${r[3]}%`;
 let fxT=[],fxR=0,fxEnd=null,cur='ad-pm4-s1';
@@ -68,16 +68,16 @@ const fxStop=()=>{cancelAnimationFrame(fxR);fxT.forEach(clearTimeout);fxT=[];$('
 const edit=(to,kind,done)=>{fxStop();const from=cur;cur=to;const fin=()=>{swap(to);done&&done()};
  if(calm){fin();return}
  const fx=$('adfx'),at=(ms,f)=>fxT.push(setTimeout(f,ms));$('shotad').classList.add('busy');fxEnd=fin;
- if(kind==='logo'){const TX=12.8,TY=50.3,TW=77.1,TH=13.7,S1=.25,EX=40.3,EY=5.9,HY=5.1,bg='background:url(';
-  fx.innerHTML=`<i style="left:0;top:0;width:100%;height:34%;background:url(ad-pm4-clean.webp) 0 0/100% 294.12% no-repeat"></i><i style="left:20%;top:4%;width:60%;height:24%;${bg}fx-head.webp) 0 0/100% 100%"></i><i style="${fxAt([10,48,80,18])};${crop(to,[10,48,80,18])}"></i><i style="${bg}fx-logo.webp) 0 0/100% 100%"></i><i class="fxb"></i><i class="fxm"></i>`;
+ if(kind==='logo'){const TX=12.8,TY=60,TW=77.1,TH=14.4,S1=.25,EX=40.3,EY=5.9,HY=5.05,bg='background:url(';
+  fx.innerHTML=`<i style="left:0;top:0;width:100%;height:34%;background:url(ad-pm4-clean.webp) 0 0/100% 294.12% no-repeat"></i><i style="left:20%;top:4%;width:60%;height:24%;${bg}fx-head.webp) 0 0/100% 100%"></i><i style="${fxAt([10,57.7,80,18])};${crop(to,[10,57.7,80,18])}"></i><i style="${bg}fx-logo.webp) 0 0/100% 100%"></i><i class="fxb"></i><i class="fxm"></i>`;
   const [,hd,,lg,bx,cu]=fx.children,e=x=>x<0?0:x>1?1:x*x*(3-2*x),seg=(t,a,b)=>e((t-a)/(b-a)),mix=(a,b,k)=>a+(b-a)*k,t0=performance.now();let sw=0;
   const draw=t=>{const k1=seg(t,950,1700),k2=seg(t,1950,2650),s=mix(1,S1,k1),x=mix(TX,EX,k2),y=mix(TY,EY,k2);
    lg.style.cssText=`left:${x-2.8*s}%;top:${y-2.3*s}%;width:${80*s}%;height:${18*s}%;${bg}fx-logo.webp) 0 0/100% 100%`;
    bx.style.cssText=`left:${x-1.2}%;top:${y-1}%;width:${TW*s+2.4}%;height:${TH*s+2}%;opacity:${t>500&&t<2700?1:0}`;bx.classList.toggle('hold',(t>950&&t<1700)||(t>1950&&t<2650));
    hd.style.top=4+HY*k2+'%';
    let cx,cy;const hx=x+TW*s+1.2,hy=y+TH*s+1,mx=x+TW*s/2,my=y+TH*s/2;
-   if(t<650){const k=seg(t,0,500);cx=mix(104,50,k);cy=mix(88,57,k)}
-   else if(t<950){const k=seg(t,650,950);cx=mix(50,hx,k);cy=mix(57,hy,k)}
+   if(t<650){const k=seg(t,0,500);cx=mix(104,50,k);cy=mix(92,67,k)}
+   else if(t<950){const k=seg(t,650,950);cx=mix(50,hx,k);cy=mix(67,hy,k)}
    else if(t<1700){cx=hx;cy=hy}
    else if(t<1950){const k=seg(t,1700,1950);cx=mix(hx,mx,k);cy=mix(hy,my,k)}
    else if(t<2700){cx=mx;cy=my}
@@ -102,23 +102,24 @@ first();new Image().src='fx-logo.webp';new Image().src='fx-head.webp';['l2','b0'
 
 // Format library: one candle, drawn live in each format
 const can=(css,c='')=>`<div class="can ${c}" style="${css}"><img src="candle.webp" alt="" width="640" height="761">${c?'<span class="plain"></span>':''}</div>`;
+const pic=n=>`<img class="adimg" src="ad-${n}.webp" alt="">`;
 const FORMATS=[
- ['Us vs. them','Use it when people already buy something like it.','#f3dfc0',`<div class="vs" style="left:0"><b>Lumen</b><span>✓ Soy wax</span><span>✓ 50 hours</span><span>✓ Refill the jar</span></div><div class="vs" style="right:0;background:#3a3430;color:#e9e0d4"><b>The usual</b><span>✕ Paraffin</span><span>✕ 20 hours</span><span>✕ Bin the jar</span></div>${can('left:7cqw;bottom:7cqw;width:35cqw')}${can('right:9cqw;bottom:7cqw;width:32cqw','gray')}`],
- ['Pointer callout','Use it when the details sell the product.','#f0c987',`<h3>Look closer.</h3>${can('left:31cqw;bottom:12cqw;width:39cqw')}<p class="pt" style="left:5cqw;top:52cqw;--l:20cqw;--t:3cqw;--w:20cqw">Cotton wick</p><p class="pt" style="right:2cqw;width:22cqw;top:74cqw;--l:-11cqw;--t:3cqw;--w:9cqw">Soy wax</p><p class="pt" style="left:5cqw;width:20cqw;top:90cqw;--l:21cqw;--t:3cqw;--w:9cqw">Jar you can refill</p>`],
- ['Founder’s note','Use it when the reason behind the product is the story.','#fffdf6',`<div class="nt"><small>‹ Notes</small><b>Why only one scent?</b><p>We made 14.</p><p>13 were nice.</p><p>One made us close the laptop.</p><p>So we kept that one.</p></div>${can('right:8cqw;bottom:7cqw;width:27cqw')}`],
- ['Handwritten note','Use it when polished ads get skipped.','#d9a86c',`<div class="sk">Do not light before 4&nbsp;pm. You won’t go back to work.</div>${can('right:9cqw;bottom:8cqw;width:40cqw')}`],
- ['Three reasons','Use it when people need a little more before they buy.','#efd2ae',`<h3>3 reasons it’s on every desk.</h3><ol style="top:42cqw"><li>One wick, no smoke</li><li>Burns for 50 hours</li><li>The jar gets refilled</li></ol>${can('right:6cqw;bottom:9cqw;width:36cqw')}`],
- ['Myth vs. fact','Use it when a wrong belief stops the sale.','#f6e4c8',`<div class="mf" style="top:0;height:50%;background:#3b150f;color:#f6e4c8"><small>Myth</small>Candles are for special nights.</div><div class="mf" style="top:50%;width:62%"><small>Fact</small>Tuesday counts.</div>${can('right:7cqw;bottom:9cqw;width:36cqw')}`],
- ['Don’t buy this if','Use it to turn away the wrong buyer and interest the right one.','#e5712a',`<h3 style="color:#fff4e2">Don’t buy this if you like working late.</h3>${can('left:29cqw;bottom:10cqw;width:42cqw')}`]];
-const hk=(bg,line,col)=>[bg,`<h3${col?` style="color:${col}"`:''}>${line}</h3>${can('left:29cqw;bottom:10cqw;width:42cqw')}`];
+ ['Us vs. them','Use it when people already buy something like it.','#e9c99a',pic('f1')],
+ ['Pointer callout','Use it when the details sell the product.','#e9c99a',pic('f2')],
+ ['Founder’s note','Use it when the reason behind the product is the story.','#e9c99a',pic('f3')],
+ ['Handwritten note','Use it when polished ads get skipped.','#e9c99a',pic('f4')],
+ ['Three reasons','Use it when people need a little more before they buy.','#e9c99a',pic('f5')],
+ ['Myth vs. fact','Use it when a wrong belief stops the sale.','#e9c99a',pic('f6')],
+ ['Don’t buy this if','Use it to turn away the wrong buyer and interest the right one.','#e9c99a',pic('f7')]];
+const hk=n=>['#e9c99a',pic('h'+n)];
 const HOOKT=[
- ['Call-out','Says who the ad is for, so the right people stop.<i>Starts like: “[Who they are]? ...”</i>',...hk('#f0c987','Work from home? This is your 4&nbsp;pm.')],
- ['Question','Asks something they answer in their head.<i>Starts like: “When did you last ...?”</i>',...hk('#f3dfc0','When does your workday really end?')],
- ['Everyday problem','Names an annoyance they already know.<i>Starts like: “Tired of [the annoyance]?”</i>',...hk('#efd2ae','Laptop shut. Head still at work?')],
- ['Curiosity','Holds back one piece, so they look for it.<i>Starts like: “This is what ...”</i>',...hk('#3b150f','This is what 4&nbsp;pm smells like.','#f6e4c8')],
- ['Against the grain','Tells them to stop doing the usual thing.<i>Starts like: “Stop [usual thing].”</i>',...hk('#e5712a','Stop working late. Light this instead.','#fff4e2')],
- ['Number','One real number does the talking.<i>Starts like: “[Number] [thing].”</i>',...hk('#f6e4c8','One wick. 50&nbsp;hours.')],
- ['How to','Teaches one small thing.<i>Starts like: “How to [result] ...”</i>',...hk('#d9a86c','How to end a workday in one step.')]];
+ ['Call-out','Says who the ad is for, so the right people stop.<i>Starts like: “[Who they are]? ...”</i>',...hk(1)],
+ ['Question','Asks something they answer in their head.<i>Starts like: “When did you last ...?”</i>',...hk(2)],
+ ['Everyday problem','Names an annoyance they already know.<i>Starts like: “Tired of [the annoyance]?”</i>',...hk(3)],
+ ['Curiosity','Holds back one piece, so they look for it.<i>Starts like: “This is what ...”</i>',...hk(4)],
+ ['Against the grain','Tells them to stop doing the usual thing.<i>Starts like: “Stop [usual thing].”</i>',...hk(5)],
+ ['Number','One real number does the talking.<i>Starts like: “[Number] [thing].”</i>',...hk(6)],
+ ['How to','Teaches one small thing.<i>Starts like: “How to [result] ...”</i>',...hk(7)]];
 let LIB=FORMATS,fi=-1,fauto=0,ftouched=0,chipsF=[];
 let fTop=$('fad'),fLow=$('fad2'),fEnd=0;
 const fDone=()=>{clearTimeout(fEnd);fEnd=0;const old=fTop;fTop=fLow;fLow=old;old.classList.remove('tuck');old.classList.add('under');old.setAttribute('aria-hidden','true');fTop.classList.remove('under');fTop.removeAttribute('aria-hidden')};
@@ -142,7 +143,7 @@ seen($('fad'),on=>{fshown=on;clearTimeout(ftouched);fplay()},.5);
 const fm=n=>[FORMATS[n][2],FORMATS[n][3]];
 const BUYERS=[
  ['Someone who works late',[[...fm(3),'Built from your best ad','Your quiet ads do well, so this one whispers.'],[...fm(6),'From a rival’s ad, 88 days running','The layout is borrowed. The words are yours.'],[...fm(2),'From a brand outside candles','A founder’s note, the way a coffee brand tells it.']]],
- ['Someone buying a gift',[['#efd2ae',`<h3>She’ll light it before dessert.</h3>${can('left:30cqw;bottom:9cqw;width:40cqw')}`,'Built from your best ad','Gift buyers want the moment, not the jar.'],['#f6e4c8',`<h3>3 reasons it beats flowers.</h3><ol style="top:42cqw"><li>Lasts 50 hours</li><li>No vase needed</li><li>The jar gets refilled</li></ol>${can('right:6cqw;bottom:9cqw;width:36cqw')}`,'From a rival’s ad, 88 days running','A list is easy to read on a phone.'],['#f3dfc0',`<div class="vs" style="left:0"><b>Lumen</b><span>✓ 50 hours</span><span>✓ Keep the jar</span><span>✓ Lit every night</span></div><div class="vs" style="right:0;background:#3a3430;color:#e9e0d4"><b>Flowers</b><span>✕ 5 days</span><span>✕ Bin them</span><span>✕ Need a vase</span></div>${can('left:7cqw;bottom:7cqw;width:35cqw')}`,'From a brand outside candles','Compare it with what they’d buy instead.']]],
+ ['Someone buying a gift',[['#e9c99a',pic('gift'),'Built from your best ad','Gift buyers want the moment, not the jar.'],['#e9c99a',pic('g2'),'From a rival’s ad, 88 days running','A list is easy to read on a phone.'],['#e9c99a',pic('g3'),'From a brand outside candles','Compare it with what they’d buy instead.']]],
  ['Someone not sure about candles',[[...fm(5),'Built from your best ad','It answers the doubt before they scroll on.'],[...fm(1),'From a rival’s ad, 88 days running','The details do the selling.'],[...fm(4),'From a brand outside candles','Three short reasons, no hard sell.']]]];
 $('mchips').innerHTML=BUYERS.map(b=>`<button aria-pressed="false">${b[0]}</button>`).join('');
 let who=-1,idea=0,mauto=0,mwait=0,mshown=false,tabB=[];const whoB=[...$('mchips').children];
