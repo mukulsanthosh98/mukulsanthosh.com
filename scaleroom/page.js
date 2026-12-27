@@ -218,10 +218,10 @@ $('form').onsubmit=async e=>{e.preventDefault();const email=$('email').value.tri
   const step=()=>{if(!on){photo();return}let t=performance.now()-t0;
    if(t<W){const q=t/W;photo(5*Math.sin(q*Math.PI*4)*(1-q*.4));once('w',()=>add(W,u=>ticks(50,50,54,6,[150,165,195,210,-30,-15,15,30],u,ORG,1.8)))}
    else if((t-=W)<HOP){const q=t/HOP,up=22+(RIM-22)*q+B*Math.sin(Math.PI*q),front=up>RIM+2||q>.6,st=1+.08*Math.sin(Math.PI*cl(q/.7));   // one move: up from behind the photo, over the top, down onto the rim
-    photo(0,-1.2*Math.sin(Math.PI*cl(q/.3)),1);f.style.opacity=1;pose(q>.8?0:1);if(front)f.style.zIndex=2;at(0,up,sP,1/st,st);
+    photo(0,-1.2*Math.sin(Math.PI*cl(q/.3)),1);f.style.opacity=1;pose(q>.8?0:1);if(front)f.style.zIndex=2;at(0,up,sP,(q>.8?-1:1)/st,st);
     once('p',()=>add(460,u=>ticks(50,50,53,8,[222,240,258,282,300,318],u,INK,1.7)))}
-   else if((t-=HOP)<PER){const q=t/PER,k=Math.sin(Math.PI*cl(q/.35));pose(0);f.style.zIndex=2;at(0,RIM-1.5*k,sP,1+.05*k,1-.07*k);photo(0,1.2*k,1-.02*k);
-    if(q>.6){const a=(q-.6)/.4;at(0,RIM-2.5*a,sP,1+.05*a,1-.1*a);photo(0,1.4*a,1-.025*a)}}
+   else if((t-=HOP)<PER){const q=t/PER,k=Math.sin(Math.PI*cl(q/.35));pose(0);f.style.zIndex=2;at(0,RIM-1.5*k,sP,-(1+.05*k),1-.07*k);photo(0,1.2*k,1-.02*k);
+    if(q>.6){const a=(q-.6)/.4;at(0,RIM-2.5*a,sP,-(1+.05*a),1-.1*a);photo(0,1.4*a,1-.025*a)}}
    else if((t-=PER)<LP){const q=t/LP,e=q*q*(3-2*q),s=sP+(1-sP)*e,st=1+.07*Math.sin(Math.PI*q);pose(1);at(e,RIM*(1-e)+arc*Math.sin(Math.PI*q),s,1/st,st);photo(0,-1.6*Math.sin(Math.PI*cl(q/.4)),1);
     once('l',()=>{add(1300,u=>confetti(u,1300));add(480,u=>`<circle cx="50" cy="50" r="${51+12*u}" fill="none" stroke="${ORG}" stroke-width="${2.2*(1-u)}" opacity="${cl(1.5-u*1.5)}"/>`+ticks(50,50,55,9,[236,254,272,290,308],u,ORG,2.2))})}
    else if((t-=LP)<LD+ST){const k=Math.sin(Math.PI*Math.min(1,t/170));photo();
