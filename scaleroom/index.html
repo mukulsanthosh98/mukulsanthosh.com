@@ -789,6 +789,7 @@ h1,.room h2,.wait h2{text-shadow:0 -1px 0 rgba(255,255,255,.3),0 2px 0 rgba(0,0,
 .chk .cstrip .cf{cursor:default;transition:translate .25s,opacity .2s}.chk .cstrip .cf.cnow{opacity:1}.chk .cstrip u{transition:none}.chk .cwave s{transition:none}.chk .cwave s.pl{opacity:.6}
 @media(max-width:860px){.chk .cslot{margin:0}.chk .cslot .ctag{height:214px}}
 @media(prefers-reduced-motion:reduce){.chk .cslot .ctag{transition:none}}
+.me .face{position:relative;z-index:1}.me .fig{z-index:2}.mfx{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:3}
 .face.pop{animation:facepop .5s cubic-bezier(.3,1.5,.5,1)}@keyframes facepop{0%{scale:1}30%{scale:.94}60%{scale:1.04}100%{scale:1}}@media(prefers-reduced-motion:reduce){.face.pop{animation:none}}
 </style>
 </head>
@@ -955,7 +956,7 @@ function layout(){
  home=tall.matches?$('homePhone'):$('homeWide');
  const im=home.querySelector('img');
  extra=Math.max(0,W*im.getAttribute('height')/im.getAttribute('width')-H);
- dive=H*1.5;hold=H*4;$('dive').style.height=short?H+'px':(dive+hold+extra+H*1.1)+'px';
+ dive=H*1.5;hold=H*6;$('dive').style.height=short?H+'px':(dive+hold+extra+H*1.1)+'px';
  const nar=W<940;$('board').classList.toggle('narrow',nar);bw=$('board').offsetWidth;bh=$('board').offsetHeight;lift=!nar&&!tall.matches;capH=nar?134:186;fit=Math.min(1.3,(W-24)/bw,(H-capH-(nar?76:92))/bh);
  {const z=W/1512,k=Math.min(600,W*.5)/640,ry=Math.max(52,H*.085);rowB=ry+76*k;capH=nar?150:rowB+58;fit=Math.min(1.3,(W-24)/bw,(H-capH-(nar?76:86))/bh);
   TR=[...$('trows').children].map((e,i)=>({e,a:`translate(${118*z}px,${(249+87*i)*z}px) scale(${z})`,b:`translate(${(W-640*k)/2}px,${ry}px) scale(${k})`}));
@@ -1007,7 +1008,7 @@ function draw(now){
  $('note').style.visibility=b>.05||past>H*.3?'hidden':'';
 $('board').style.opacity=0;
  // Your morning: step 1 on the scoreboard (the ad to stop), steps 2 to 4 as small scenes, then the winner
- const ph=past/H,E=hold/H-.42,CUT=[1.27,1.8,2.23,2.7],step=ph<CUT[0]?0:ph<CUT[1]?1:ph<CUT[2]?2:ph<CUT[3]?3:4;
+ const ph=past/H,E=hold/H-.42,CUT=[1.9,2.7,3.35,4.05],step=ph<CUT[0]?0:ph<CUT[1]?1:ph<CUT[2]?2:ph<CUT[3]?3:4;
  const band=(a,z)=>calm?+(ph>=a&&ph<z):cl((ph-a)/.07)*cl((z-ph)/.07),wb=Math.max(ph<CUT[0]?cl((CUT[0]-ph)/.07)+(calm?1:0):0,ph>=CUT[3]?(calm?1:cl((ph-CUT[3])/.07)):0);
  $('board').style.opacity=cl(b/.12)*cl(wb);$('board').inert=b<.9||wb<.9;
  const su=i=>calm?1:cl((ph-CUT[i-1]-.06)/(CUT[i]-CUT[i-1]-.15));

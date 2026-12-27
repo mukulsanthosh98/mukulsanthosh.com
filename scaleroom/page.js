@@ -194,19 +194,34 @@ $('form').onsubmit=async e=>{e.preventDefault();const email=$('email').value.tri
  // wave eight beats, step in, lean, hold, step back out
  const SEQ=[[0,1,260],[1,1,220],[0,1,220],[1,1,220],[0,1,220],[1,1,220],[0,1,220],[1,1,300],[2,.5,260],[3,0,6500],[2,.5,260]];
  const run=i=>{if(!on)return;const s=SEQ[i%SEQ.length];put(s[0],s[1]);t=setTimeout(run,s[2],i+1)};
- // he jumps out of the photo: crouches inside it, leaps in an arc, lands on his feet, stands up, then waves
- let jr=0;const face=f.parentNode.querySelector('.face'),JP='url(me-jump.webp)';new Image().src='me-jump.webp';
- const pose=k=>{f.style.backgroundImage=JP;f.style.backgroundPosition=k*100/3+'% 0'},
-  at=(e,up,s,sx,sy)=>{f.style.transform=`translate(calc(var(--dx)*${e} + ${-81*(1-e)}%),${-22*(1-e)-up}%) scale(${s*(sx||1)},${s*(sy||1)})`};
- const jump=()=>{const t0=performance.now(),A=300,B=560,C=230,E=260;f.style.transformOrigin='50% 100%';face.classList.remove('pop');void face.offsetWidth;face.classList.add('pop');
-  const step=()=>{if(!on)return;const t=performance.now()-t0;
-   if(t<A){const q=t/A;pose(0);f.style.opacity=Math.min(1,q*4);at(0,6*Math.sin(Math.PI*q*.5),.5,1,1-.1*Math.sin(Math.PI*q))}
-   else if(t<A+B){const q=(t-A)/B,e=q*q*(3-2*q);pose(1);f.style.opacity=1;at(e,30*Math.sin(Math.PI*q)+6*(1-q),.5+.5*e)}
-   else if(t<A+B+C){const k=Math.sin(Math.PI*Math.min(1,(t-A-B)/150));pose(2);at(1,0,1,1+.05*k,1-.07*k)}
-   else if(t<A+B+C+E){pose(3);at(1,0,1)}
-   else{jr=0;f.style.backgroundImage='';run(0);return}
-   jr=requestAnimationFrame(step)};step()};
- if(calm)put(3,0);else{f.style.opacity=0;put(0,1);seen(f,v=>{clearTimeout(t);cancelAnimationFrame(jr);on=v;if(v)jump();else{f.style.opacity=0;f.style.backgroundImage=''}},.5)}}}
+ // he pops up from behind the photo, peeks, leaps over it, lands on his feet, stands up, then waves and leans
+ let jr=0,ht=0;const me=f.parentNode,face=me.querySelector('.face'),JP='url(me-jump.webp)';new Image().src='me-jump.webp';
+ const fx=document.createElementNS('http://www.w3.org/2000/svg','svg');fx.setAttribute('class','mfx');fx.setAttribute('viewBox','0 0 100 100');fx.setAttribute('aria-hidden','true');me.appendChild(fx);
+ const INK='#14100d',ORG='#e5712a',cl=v=>Math.max(0,Math.min(1,v)),
+  rays=(cx,cy,r,len,as,u,col,w)=>as.map(a=>{const c=Math.cos(a*Math.PI/180),s=Math.sin(a*Math.PI/180),r0=r+10*u,r1=r0+len*(1-u*.7);return `<line x1="${cx+c*r0}" y1="${cy+s*r0}" x2="${cx+c*r1}" y2="${cy+s*r1}" stroke="${col}" stroke-width="${w}" stroke-linecap="round" opacity="${cl(2.2-u*2.2)}"/>`}).join(''),
+  pose=k=>{f.style.backgroundImage=JP;f.style.backgroundPosition=k*100/3+'% 0'},
+  // e 0 = feet under the middle of the photo, 1 = his spot beside it; up is in % of his height
+  at=(e,up,s,sx,sy)=>{f.style.transform=`translate(calc(var(--dx)*${e} + ${-74.8*(1-e)}%),${-up}%) scale(${s*(sx||1)},${s*(sy||1)})`},
+  hi=()=>{const dxu=parseFloat(getComputedStyle(me).getPropertyValue('--dx'))*1.026||0,t0=performance.now();cancelAnimationFrame(ht);
+   const go=()=>{const u=(performance.now()-t0)/520;if(u>=1||!on){fx.innerHTML='';return}fx.innerHTML=rays(96+dxu,30,5,5,[150,180,210],u,ORG,1.3);ht=requestAnimationFrame(go)};go()};
+ const jump=()=>{const t0=performance.now(),R=380,PK=460,DK=150,LP=620,LD=250,ST=300,dxu=parseFloat(getComputedStyle(me).getPropertyValue('--dx'))*1.026||0;
+  f.style.transformOrigin='56.7% 100%';f.style.zIndex=0;f.style.opacity=1;
+  const path=q=>{const e=q*q*(3-2*q);return [e,55*(1-e)+17*Math.sin(Math.PI*q),.6+.4*e]},
+   spot=(e,up,s)=>[126.7+dxu*e-76.7*(1-e)+0,114-up*1.3-49*s];
+  const step=()=>{if(!on)return;const t=performance.now()-t0;let g='';
+   if(t<R){const q=t/R,o=1-Math.pow(1-q,3),k=o+.18*Math.sin(Math.PI*q);pose(1);at(0,19+36*k,.6)}
+   else if(t<R+PK){const q=(t-R)/PK;pose(1);at(0,55+1.5*Math.sin(q*Math.PI*2),.6);g=rays(50,50,53,7,[205,222,239,301,318,335],cl(q*1.5),INK,1.1)}
+   else if(t<R+PK+DK){const q=(t-R-PK)/DK;pose(1);at(0,55-9*Math.sin(Math.PI*q*.5),.6,1+.04*q,1-.08*q)}
+   else if(t<R+PK+DK+LP){const q=(t-R-PK-DK)/LP,[e,up,s]=path(q);pose(1);if(q>.22)f.style.zIndex=2;at(e,q<.12?46+(up-46)*(q/.12):up,s);
+    if(!face.classList.contains('pop')){void face.offsetWidth;face.classList.add('pop')}
+    g=rays(50,50,54,9,[250,266,282,298,314,330,346],cl(q*1.7),ORG,1.5);{const u=cl(q*1.5);g+=`<circle cx="50" cy="50" r="${51+13*u}" fill="none" stroke="${ORG}" stroke-width="${1.6*(1-u)}" opacity="${cl(1.4-u*1.4)}"/>`}
+    for(let k=1;k<=6;k++){const qq=q-k*.07;if(qq>.1){const [e2,u2,s2]=path(qq),[x,y]=spot(e2,u2,s2);g+=`<circle cx="${x}" cy="${y}" r="${1.5-k*.17}" fill="${INK}" opacity="${.5-k*.07}"/>`}}}
+   else if(t<R+PK+DK+LP+LD+ST){const tt=t-R-PK-DK-LP,k=Math.sin(Math.PI*Math.min(1,tt/160)),u=cl(tt/420),X=126.7+dxu;f.style.zIndex=2;
+    if(tt<LD){pose(2);at(1,0,1,1+.05*k,1-.07*k)}else{pose(3);at(1,0,1)}
+    g=[-1,1].map(d=>`<ellipse cx="${X+d*(16+16*u)}" cy="${113-3*u}" rx="${4+5*u}" ry="${2.2+2.6*u}" fill="#fffaf1" stroke="rgba(90,50,20,.35)" stroke-width=".5" opacity="${cl(1.6-u*1.6)}"/>`).join('')+rays(X,114,22,5,[188,200,340,352],u,INK,1.1)}
+   else{jr=0;fx.innerHTML='';f.style.backgroundImage='';face.classList.remove('pop');run(0);hi();return}
+   fx.innerHTML=g;jr=requestAnimationFrame(step)};step()};
+ if(calm)put(3,0);else{f.style.opacity=0;put(0,1);seen(f,v=>{clearTimeout(t);cancelAnimationFrame(jr);on=v;if(v)jump();else{f.style.opacity=0;f.style.backgroundImage='';fx.innerHTML='';face.classList.remove('pop')}},.5)}}}
 
 {document.querySelectorAll('.room').forEach(r=>new IntersectionObserver(e=>e.forEach(x=>r.classList.toggle('inview',x.isIntersecting)),{threshold:.08}).observe(r))}
 
