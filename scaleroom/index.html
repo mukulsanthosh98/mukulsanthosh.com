@@ -953,6 +953,11 @@ h1,.room h2,.wait h2{text-shadow:0 -1px 0 rgba(255,255,255,.3),0 2px 0 rgba(0,0,
 .about h2{order:0}.about .me{order:1;margin:34px 0 34px 4px}
 .about .lead.bio{order:2}.about .cols{order:3}.about .links{order:4}
 }
+/* Nothing clips the figure on phones: he may cross into the section above. Photo a bit bigger. */
+@media(max-width:600px){
+.room.about{overflow:visible;z-index:2}
+.about .me{width:clamp(150px,46vw,200px)}
+}
 </style>
 </head>
 <body><i id="svh" aria-hidden="true" style="position:fixed;left:0;top:0;width:0;height:100svh;visibility:hidden;pointer-events:none"></i>
