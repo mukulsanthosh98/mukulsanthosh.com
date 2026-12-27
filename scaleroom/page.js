@@ -212,7 +212,7 @@ $('form').onsubmit=async e=>{e.preventDefault();const email=$('email').value.tri
  const jump=()=>{const t0=performance.now(),dxu=parseFloat(getComputedStyle(me).getPropertyValue('--dx'))*1.026||0,X=126.7+dxu,
    D=me.offsetWidth,room=Math.max(40,me.getBoundingClientRect().top-sec.getBoundingClientRect().top-10)/D,   // free space above the photo, in photo widths
    sP=Math.max(.36,Math.min(.72,room/1.12)),RIM=86,arc=Math.max(4,Math.min(20,(room/1.3-(.83*(sP+.3*(1-sP))-.05))*100*.8)),
-   W=520,HOP=640,PER=460,B=Math.max(6,Math.min(30,room*77-82.7*sP))+(RIM-22)*.25,LP=640,LD=260,ST=340;let fired={};
+   QP=[.32,.3,.28,.26,.24,.22,.2].find(k=>((RIM+RIM*k*k/(1-2*k)-87.7)/100*1.3+.705*1.3*(sP+(1-sP)*.25))*D<=room*D+56)||.2,W=520,HOP=640,PER=460,B=Math.max(6,Math.min(30,room*77-82.7*sP))+(RIM-22)*.25,LP=780,LD=260,ST=340;let fired={};
   const once=(k,fn)=>{if(!fired[k]){fired[k]=1;fn()}};
   f.style.transformOrigin='56.7% 100%';f.style.zIndex=0;f.style.opacity=0;fxs=[];
   const step=()=>{if(!on){photo();return}let t=performance.now()-t0;
@@ -222,14 +222,14 @@ $('form').onsubmit=async e=>{e.preventDefault();const email=$('email').value.tri
     once('p',()=>add(460,u=>ticks(50,50,53,8,[222,240,258,282,300,318],u,INK,1.7)))}
    else if((t-=HOP)<PER){const q=t/PER,k=Math.sin(Math.PI*cl(q/.35));pose(0);f.style.zIndex=2;at(0,RIM-1.5*k,sP,-(1+.05*k),1-.07*k);photo(0,1.2*k,1-.02*k);
     if(q>.6){const a=(q-.6)/.4;at(0,RIM-2.5*a,sP,-(1+.05*a),1-.1*a);photo(0,1.4*a,1-.025*a)}}
-   else if((t-=PER)<LP){const q=t/LP,e=q*q*(3-2*q),s=sP+(1-sP)*e,st=1+.04*Math.sin(Math.PI*q);pose(q<.26?0:1,1);at(e,RIM*(1-e)+arc*Math.sin(Math.PI*q),s,1/st,st);photo(0,-1.6*Math.sin(Math.PI*cl(q/.4)),1);
+   else if((t-=PER)<LP){const q=t/LP,e=q,s=sP+(1-sP)*q*q*(3-2*q),bb=-RIM/(1-2*QP),up=Math.max(0,RIM-2*bb*QP*q+bb*q*q),st=1+.04*Math.sin(Math.PI*q);pose(q<.2?0:1,1);at(e,up,s,1/st,st);photo(0,-1.6*Math.sin(Math.PI*cl(q/.4)),1);
     once('l',()=>{add(1300,u=>confetti(u,1300));add(480,u=>`<circle cx="50" cy="50" r="${51+12*u}" fill="none" stroke="${ORG}" stroke-width="${2.2*(1-u)}" opacity="${cl(1.5-u*1.5)}"/>`+ticks(50,50,55,9,[236,254,272,290,308],u,ORG,2.2))})}
    else if((t-=LP)<LD+ST){const k=Math.sin(Math.PI*Math.min(1,t/170));photo();
     if(t<LD){pose(2,1);at(1,0,1,1+.06*k,1-.08*k)}else{pose(3);at(1,0,1)}
     once('d',()=>add(520,u=>[-1,1].map(d=>`<ellipse cx="${X+d*(15+17*u)}" cy="${113.5-3.5*u}" rx="${4+6*u}" ry="${2.4+3*u}" fill="${CRM}" stroke="rgba(90,50,20,.35)" stroke-width=".5" opacity="${cl(1.7-u*1.7)}"/>`).join('')+ticks(X,114,24,6,[190,204,336,350],u,INK,1.5)))}
    else{f.style.backgroundImage='';run(0);const hx=X-34,hy=22;add(1900,u=>bubble(hx,hy,u<.16?back(u/.16):u>.88?1-(u-.88)/.12:1,u>.88?cl(1-(u-.88)/.12):1));tail();return}
    paint();jr=requestAnimationFrame(step)};step()};
- if(calm)put(3,0);else{f.style.opacity=0;put(0,1);seen(f,v=>{clearTimeout(t);cancelAnimationFrame(jr);on=v;if(v)jump();else{f.style.opacity=0;f.style.backgroundImage='';fxs=[];fx.innerHTML='';photo()}},.5)}}}
+ if(calm)put(3,0);else{f.style.opacity=0;put(0,1);seen(me,v=>{clearTimeout(t);cancelAnimationFrame(jr);on=v;if(v)jump();else{f.style.opacity=0;f.style.backgroundImage='';fxs=[];fx.innerHTML='';photo()}},.5)}}}
 
 {document.querySelectorAll('.room').forEach(r=>new IntersectionObserver(e=>e.forEach(x=>r.classList.toggle('inview',x.isIntersecting)),{threshold:.08}).observe(r))}
 
