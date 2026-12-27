@@ -29,6 +29,7 @@ html,body{margin:0;background:var(--room)}
 body{font:500 17px/1.5 Figtree,system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
 .dive{position:relative}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--dark)}
+@media(max-width:860px){@supports(height:100lvh){.stage{height:100lvh;--sb:calc(100lvh - 100svh)}}}
 .desk{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;display:block;will-change:transform}
 .lid{position:absolute;left:0;top:0;width:0;height:0;transform-origin:0 0;pointer-events:none}
 .lid img{position:absolute;left:0;top:0;max-width:none;display:block}.lid .lf{opacity:0}.lid.wide .lw{display:none}
@@ -63,11 +64,11 @@ h1 span{display:table;margin:0 auto;white-space:nowrap}
 .say p{margin:min(2.2vh,20px) auto 0;font-size:clamp(17px,2.2vh,22px);line-height:1.4;max-width:27em;text-wrap:balance}
 .lit .top,.lit .say{color:var(--ink)}
 .pill{border:0;font:600 17px/1 Figtree,system-ui,sans-serif;color:var(--cream);background:#14100d;border-radius:99px;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 2px 3px rgba(60,20,0,.4),0 10px 20px rgba(70,24,0,.3)}
-.go{position:absolute;left:50%;bottom:clamp(18px,3vh,30px);height:52px;padding:0 26px;transform:translateX(-50%);cursor:pointer;opacity:0;transition:opacity .5s .3s,translate .2s,box-shadow .2s}
+.go{position:absolute;left:50%;bottom:calc(clamp(18px,3vh,30px) + var(--sb,0px));height:52px;padding:0 26px;transform:translateX(-50%);cursor:pointer;opacity:0;transition:opacity .5s .3s,translate .2s,box-shadow .2s}
 .open .go{opacity:1}
 .go:hover{translate:0 -2px}.go:active{translate:0 2px;box-shadow:inset 0 2px 4px rgba(0,0,0,.6)}
 .go:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.note{position:absolute;left:50%;bottom:clamp(16px,3vh,28px);margin:0;padding:15px 24px;line-height:1.35;transform:translate(-50%,90px);opacity:0;transition:transform .5s cubic-bezier(.2,1.2,.4,1),opacity .3s;white-space:nowrap;pointer-events:none}
+.note{position:absolute;left:50%;bottom:calc(clamp(16px,3vh,28px) + var(--sb,0px));margin:0;padding:15px 24px;line-height:1.35;transform:translate(-50%,90px);opacity:0;transition:transform .5s cubic-bezier(.2,1.2,.4,1),opacity .3s;white-space:nowrap;pointer-events:none}
 .landed .note{transform:translate(-50%,0);opacity:1}
 .phone{display:none}
 @media(max-aspect-ratio:9/10){
@@ -664,7 +665,7 @@ h1,.room h2,.wait h2{text-shadow:0 -1px 0 rgba(255,255,255,.3),0 2px 0 rgba(0,0,
 .mhk i{padding:15px 22px;border-radius:99px;font-style:normal;font-size:19px;font-weight:700;white-space:nowrap;color:#14100d;background:#fffaf1 url(clay.webp) center/240px;background-blend-mode:multiply;box-shadow:inset 0 2px 1px rgba(255,255,255,.7),inset 0 -3px 4px rgba(60,40,20,.22),0 4px 0 #8d8272,0 12px 16px rgba(0,0,0,.4);transition:transform .3s cubic-bezier(.3,1.5,.4,1),background-color .2s,box-shadow .2s}
 .mhk i.on{transform:translateX(14px);background-color:#f6b25f;box-shadow:inset 0 2px 1px rgba(255,255,255,.45),inset 0 -3px 4px rgba(120,60,0,.35),0 4px 0 #9a5a17,0 12px 16px rgba(0,0,0,.4)}
 #ms4 figure{opacity:0;transform:translateX(-30px) scale(.8)}#ms4 figure.st{opacity:1;transform:rotate(3deg)}#ms4 figure img{width:140px}
-.mrail{position:absolute;left:0;right:0;bottom:18px;display:flex;justify-content:center;align-items:center;gap:10px;opacity:0;pointer-events:none;font-family:Figtree,system-ui,sans-serif}
+.mrail{position:absolute;left:0;right:0;bottom:calc(18px + var(--sb,0px));display:flex;justify-content:center;align-items:center;gap:10px;opacity:0;pointer-events:none;font-family:Figtree,system-ui,sans-serif}
 .mrail i{display:flex;align-items:center;gap:8px;height:44px;border-radius:99px;font-style:normal;font-weight:700;font-size:16px;color:#14100d}
 .mrail b{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;font-size:14px;color:var(--cream);background:#4a382b url(clay.webp) center/200px;background-blend-mode:multiply;box-shadow:inset 0 2px 1px rgba(255,255,255,.2),inset 0 -3px 4px rgba(0,0,0,.4),0 3px 0 #1d140d}
 .mrail span{display:none}
@@ -806,8 +807,96 @@ h1,.room h2,.wait h2{text-shadow:0 -1px 0 rgba(255,255,255,.3),0 2px 0 rgba(0,0,
 .room.about{overflow:clip;overflow-clip-margin:64px}
 .face.pop{animation:facepop .5s cubic-bezier(.3,1.5,.5,1)}@keyframes facepop{0%{scale:1}30%{scale:.94}60%{scale:1.04}100%{scale:1}}@media(prefers-reduced-motion:reduce){.face.pop{animation:none}}
 </style>
+<style id="phone">
+/* Phones: every section fits one screen. Sizes follow the small viewport height (browser bars showing). */
+@media(max-width:600px){
+.room:not(.night){padding:24px 20px;min-height:100svh;display:grid;align-content:center}
+.room:not(.night) .in{gap:16px;width:100%}
+.room:not(.night) h2{font-size:clamp(30px,8.7vw,40px);line-height:1}
+.room:not(.night) .lead{font-size:16px;line-height:1.4;margin-top:9px}
+/* Make an ad: the ad sits beside its reason */
+.room.make{padding-top:24px;padding-bottom:24px}
+.make .in{gap:14px}
+.make .mrow{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"who who" "ad why";gap:16px 16px;align-items:center;justify-items:stretch}
+.make .mwho{grid-area:who}.mwho>span{margin-bottom:8px}
+.make .mlist{gap:9px;width:min(100%,330px)}
+.make .mlist button,.make .mlist [aria-pressed=true]{min-height:44px;padding:4px 16px 4px 6px;font-size:16px}
+.make .mlist button::before,.make .mlist [aria-pressed=true]::before{width:32px;height:32px}
+.make .mone{grid-area:ad;width:clamp(128px,27svh*.8,190px)}
+.make .mone>.fad{border-width:6px;border-radius:14px}
+.make .mwhy{grid-area:why;text-align:left}
+.make .mn{margin-bottom:3px}
+.make .msrc{margin:0;min-height:7.2em;font-size:16px;line-height:1.35}.make .msrc b{font-size:19px;margin-bottom:4px}
+.make .itabs{justify-content:flex-start;margin-top:8px;gap:10px}.make .itabs button{width:44px}
+/* Talk to an ad: the ad sits beside the headline, the chat gets the rest */
+.talk .in{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"ad head" "chat chat";gap:16px 16px;align-items:center}
+.talk .shotad{width:clamp(124px,24svh*.8,180px);border-width:6px;border-radius:14px}.talk .shotad img{border-radius:8px}
+.talk .talkhead{align-self:center}
+.talk .in>.chat{height:clamp(330px,52svh,400px)}
+/* Approve or kill: a narrower, taller card so the ad and its reason both fit */
+.pick .deckbox{margin-top:14px;gap:12px}
+.pick .deck{width:clamp(190px,(100svh - 336px)/1.66,330px);aspect-ratio:1/1.66}
+.pick .ad{padding:9px;border-radius:20px}.pick .ad img{border-radius:12px}
+.pick .ad p{margin:9px 5px 0;font-size:16px;line-height:1.3}
+.pick .ad i{font-size:34px;padding:9px 15px 11px}
+.pick .two{min-height:48px}.pick .two .pill{height:48px;padding:0 26px;font-size:17px}
+.pick .tally{margin:-2px 0 -4px;font-size:16px}
+.pick .sum{inset:0 auto 0 50%;width:min(350px,calc(100vw - 40px));translate:-50% 0;padding:16px 18px;border-radius:20px}
+.pick .sum b{font-size:27px}.pick .sum p{margin-top:9px;font-size:16px;line-height:1.35}
+.pick .sum .minis{margin-top:12px;gap:8px}.pick .sum .minis img{width:42px}
+.pick .sum .send{margin-top:12px;gap:8px}.pick .sum .send button{min-height:44px;padding:0 13px}
+.pick .sum .sent{margin-top:9px;min-height:43px}
+/* Format shelf: the ad sits beside its index card */
+.room.lib{padding-top:20px;padding-bottom:20px}
+.lib .in{gap:13px}
+.lib .fcol{grid-template-columns:auto minmax(0,1fr);gap:0 20px;align-items:center;justify-items:stretch;padding-top:6px}
+.lib .fcol .fwrap{width:clamp(112px,21svh*.8,170px)}
+.lib .fwrap::before,.lib .fwrap::after{border-radius:14px;translate:7px 4px}.lib .fwrap::after{translate:4px 2px}
+.lib .fcol .when{order:1;width:auto;margin:0;min-height:128px;padding:11px 14px 13px;font-size:16px;line-height:1.35}
+.lib .when b{font-size:18px}
+.lib .fsw{gap:8px}.lib .fsw button{min-height:44px;padding:0 17px}
+.lib .fchips{--w:35px;margin-top:8px;padding-top:24px}
+/* Ad check */
+.room.chk{padding-top:20px;padding-bottom:20px}
+.chk .in{gap:13px}
+.chk h2{font-size:clamp(30px,8.7vw,40px)}
+.chk .lead{font-size:16px}
+.chk .cbeads li{width:30px;height:30px}
+.chk .cs{grid-template-columns:minmax(0,.62fr) minmax(0,1fr);width:100%}
+.chk .cadw{width:clamp(104px,19svh,160px);justify-self:center}
+.chk .cad{border-width:5px;border-radius:15px}
+.chk .cslot .ctag{height:198px;padding:12px 13px 13px}
+.chk .ctag p{font-size:16px;margin-top:9px}.chk .ctag em{margin-top:9px;padding-top:9px;font-size:16px;gap:6px}
+.chk .cnote{margin-top:8px}
+.chk .cgo{gap:8px;margin-top:0}.chk .cgo .pill{height:48px;font-size:17px}
+.chk .cfor{min-height:44px}.chk .cfor i{width:30px;height:30px}
+/* About: small photo with room above it for the jump, lists side by side */
+.room.about{padding-top:20px;padding-bottom:24px;overflow:hidden;overflow:clip visible;z-index:1}
+.about .in{gap:0}
+.about .me{width:clamp(118px,34vw,150px);--dx:4%;margin:54px 0 30px 4px}
+.about .face{padding:9px}
+.about .lead.bio{margin-top:9px}
+.about .cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 18px;margin-top:14px}
+.about .cols .facts li{padding:7px 0}
+.about .aih{margin-bottom:6px;font-size:13px}
+.about .links{margin-top:16px;gap:10px;flex-wrap:nowrap}
+.about .links .pill{height:48px;padding:0 16px;font-size:16px;flex:1;justify-content:center;white-space:nowrap}
+/* Waitlist */
+.wait .head{padding-top:26px}
+.wait h2{font-size:clamp(30px,8.7vw,40px);line-height:1}
+.wait .lead{font-size:16px;line-height:1.4;margin-top:9px}
+.wait .form{padding:20px 22px;align-content:center}
+.wait .form .big{width:24%;margin:0 auto 14px}
+.wait .form small{margin-top:10px}
+/* Approve or kill: the fanned cards need a little air above */
+.pick .deckbox{margin-top:22px}
+.pick .deck{width:clamp(190px,(100svh - 346px)/1.66,330px)}
+}
+/* The figure may pass over the section's top edge while he jumps */
+.room.about{overflow:hidden;overflow:clip visible;z-index:1}
+</style>
 </head>
-<body>
+<body><i id="svh" aria-hidden="true" style="position:fixed;left:0;top:0;width:0;height:100svh;visibility:hidden;pointer-events:none"></i>
 <main>
 <section class="dive" id="dive" aria-label="Scaleroom">
  <div class="stage" id="stage">
@@ -955,12 +1044,13 @@ const top0=()=>{if(!touched)scrollTo(0,0)};top0();for(const e of ['load','pagesh
 document.querySelector('.join').onclick=e=>{e.preventDefault();const w=$('waitlist');touched=true;scrollTo(0,w.getBoundingClientRect().top+scrollY);w.focus({preventScroll:true})};
 const OPEN=1.55,LID=1.3,h1=document.querySelector('h1');let big=1,rise=0,lid;
 const alive=DeskLive($('live1'),$('glow1'));
-let whyTwo=null,rowB=0,lift=false,TR=[],stepWas=-9,capH=0,bw,bh,fit,P,W,H,s0,s1,ox,oy,cx,cy,dive,extra,home,cards=[],p=0,q=0,mx=0,my=0,tx=0,ty=0,t0=0,running=false,landed=false,hold=0,short=false,idle=0,played=false;
+const coarse=matchMedia('(pointer:coarse)').matches; // on touch screens the fold waits until a flick has fully stopped
+let whyTwo=null,rowB=0,lift=false,TR=[],stepWas=-9,capH=0,bw,bh,fit,P,W,H,Hl,s0,s1,ox,oy,cx,cy,dive,extra,home,cards=[],p=0,q=0,mx=0,my=0,tx=0,ty=0,t0=0,running=false,landed=false,hold=0,short=false,idle=0,played=false;
 
 function layout(){
- P=tall.matches?TALL:WIDE;W=$('stage').clientWidth;H=$('stage').clientHeight;
- s0=Math.max(W/P.w,H/(P.h-P.wall))*1.012;s1=Math.max(W/P.sw,H/P.sh)*1.02;
- ox=(W-P.w*s0)/2;oy=Math.min(0,Math.max(H-P.h*s0,$('say').offsetTop+$('say').offsetHeight+Math.max(18,H*.03)-P.top*s0));
+ P=tall.matches?TALL:WIDE;W=$('stage').clientWidth;Hl=$('stage').clientHeight;H=Math.min(Hl,$('svh').offsetHeight||Hl); // on phones the stage is as tall as the screen with the browser bars hidden (Hl); everything is placed inside the part that shows with the bars up (H)
+ s0=Math.max(W/P.w,Hl/(P.h-P.wall))*1.012;s1=Math.max(W/P.sw,Hl/P.sh)*1.02;
+ ox=(W-P.w*s0)/2;oy=Math.min(0,Math.max(Hl-P.h*s0,$('say').offsetTop+$('say').offsetHeight+Math.max(18,H*.03)-P.top*s0));
  cx=ox+(P.x+P.sw/2)*s0;cy=oy+(P.y+P.sh/2)*s0;
  $('desk').style.width=P.w+'px';
  // Before the laptop opens the headline is as big as the space between the lamp and the plant allows
@@ -969,8 +1059,8 @@ function layout(){
   lid=document.querySelector(T?'.lid.phone':'.lid.wide')}
  home=tall.matches?$('homePhone'):$('homeWide');
  const im=home.querySelector('img');
- extra=Math.max(0,W*im.getAttribute('height')/im.getAttribute('width')-H);
- dive=H*1.5;hold=H*6;$('dive').style.height=short?H+'px':(dive+hold+extra+H*1.1)+'px';
+ extra=Math.max(0,W*im.getAttribute('height')/im.getAttribute('width')-Hl);
+ dive=H*1.5;hold=H*6;$('dive').style.height=short?Hl+'px':(dive+hold+extra+H*1.1)+'px';
  const nar=W<940;$('board').classList.toggle('narrow',nar);bw=$('board').offsetWidth;bh=$('board').offsetHeight;lift=!nar&&!tall.matches;capH=nar?134:186;fit=Math.min(1.3,(W-24)/bw,(H-capH-(nar?76:92))/bh);
  {const z=W/1512,k=Math.min(600,W*.5)/640,ry=Math.max(52,H*.085);rowB=ry+76*k;capH=nar?150:rowB+58;fit=Math.min(1.3,(W-24)/bw,(H-capH-(nar?76:86))/bh);
   TR=[...$('trows').children].map((e,i)=>({e,a:`translate(${118*z}px,${(249+87*i)*z}px) scale(${z})`,b:`translate(${(W-640*k)/2}px,${ry}px) scale(${k})`}));
@@ -981,6 +1071,8 @@ function layout(){
   const d=document.createElement('div'),g=new Image(),w=c.s*(tall.matches?W:Math.min(H*1.12,W*.72));
   d.className='card';d.style.width=w+'px';d.style.borderWidth=Math.max(4,w*.035)+'px';g.src=c.f+'.webp';g.alt='';d.append(g);$('cards').append(d);
   return{...c,d,w,h:w*(c.f[0]==='p'?.85:1.25),i}});
+ // On a short phone screen the pinned ads start below the opening lines instead of over them
+ if(tall.matches&&cards.length){const d=Math.max(0,$('say').offsetTop+$('say').offsetHeight+12-Math.min(...cards.map(c=>c.y*H-c.h/2)));cards.forEach(c=>c.y+=d/H)}
  {const sl=$('slot');put(sl,820,345,584,584*bh/bw+2);}
  wake();
 }
@@ -1009,7 +1101,7 @@ function draw(now){
 
  // Scaleroom, clipped to the laptop screen until the screen fills the view
  const sw=P.sw*s,sh=P.sh*s,L=X-sw/2,T=Y-sh/2,hw=mix(sw,W,cl((e-.8)/.2)),hs=hw/W;
- $('win').style.clipPath=e>=1?'none':`inset(${Math.max(0,T)}px ${Math.max(0,W-L-sw)}px ${Math.max(0,H-T-sh)}px ${Math.max(0,L)}px round ${P.r*s*(1-e)}px)`;
+ $('win').style.clipPath=e>=1?'none':`inset(${Math.max(0,T)}px ${Math.max(0,W-L-sw)}px ${Math.max(0,Hl-T-sh)}px ${Math.max(0,L)}px round ${P.r*s*(1-e)}px)`;
  const past=(p-1)*dive,more=cl(past-hold,0,extra);
  home.style.transform=`translate(${X-hw/2}px,${mix(T,0,cl((e-.8)/.2))-more}px) scale(${hs})`;
 
@@ -1087,13 +1179,13 @@ $('go').onclick=()=>{fold(false);glide($('dive').offsetTop+dive*.93,3000)};
 function fold(v){
  if(v===short||!H)return;
  const next=$('dive').nextElementSibling,was=next.getBoundingClientRect().top;
- short=v;$('dive').style.height=v?H+'px':(dive+hold+extra+H*1.1)+'px';
+ short=v;$('dive').style.height=v?Hl+'px':(dive+hold+extra+H*1.1)+'px';
  if(v){scrollBy(0,next.getBoundingClientRect().top-was);p=q=0}
  wake();
 }
 addEventListener('scroll',()=>{clearTimeout(idle);idle=setTimeout(()=>{
  if(!short&&$('dive').getBoundingClientRect().bottom<=0)fold(true);else if(short&&scrollY<=2)fold(false);
-},160)},{passive:true});
+},coarse?420:160)},{passive:true});
 
 // The scoreboard
 const LIST=[['The Quiet Hour',1.42,'43 joins on $61.06',.86,'#58c78a'],['First Snow',1.94,'30 joins on $58.20',.69,'#58c78a'],['Cabin Smoke',2.78,'23 joins on $63.92',.41,'#f0b43c']];
@@ -1163,7 +1255,7 @@ $('copy').onclick=()=>{
  (navigator.clipboard?.writeText(text)||Promise.reject()).then(()=>$('copy').textContent='Copied',()=>$('copy').hidden=true);
 };
 addEventListener('scroll',wake,{passive:true});
-addEventListener('resize',()=>{const w=$('stage').clientWidth;if(w!==W||Math.abs($('stage').clientHeight-H)>120)layout()});
+addEventListener('resize',()=>{const w=$('stage').clientWidth;if(w!==W||Math.abs($('stage').clientHeight-Hl)>120)layout()});
 tall.addEventListener('change',layout);
 if(!calm&&matchMedia('(hover:hover)').matches)addEventListener('pointermove',e=>{tx=e.clientX/W*2-1;ty=e.clientY/H*2-1;wake()},{passive:true});
 Promise.all([$('desk'),...document.querySelectorAll(tall.matches?'.lid.phone img':'.lid.wide img')].map(i=>i.decode().catch(()=>{})).concat(document.fonts.ready)).then(()=>{layout();top0()});

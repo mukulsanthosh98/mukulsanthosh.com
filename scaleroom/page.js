@@ -163,7 +163,9 @@ const alive2=DeskLive($('live2'),$('glow2'));
 const seat=()=>{const P=tall.matches?T:D,W=$('waitlist').clientWidth,s=tall.matches?Math.min(.8*W,430)/P.sw:Math.max(W/P.w*1.12,innerHeight/1560,560/P.sw),k=Math.max(s,W/P.w),x=W/2-(P.x+P.sw/2)*k,y=Math.min(0,$('head2').offsetHeight+34-P.top*k);
  const im=$('desk2');im.style.width=P.w+'px';im.src=tall.matches?'desk-phone.webp':'desk.webp';im.style.transform=`translate(${x}px,${y}px) scale(${k})`;alive2.place(tall.matches,x,y,k);
  $('keys').hidden=tall.matches;$('keys').style.transform=`translate(${x+850*k}px,${y+1770*k}px) scale(${k})`;
- Object.assign($('formbox').style,{left:x+P.x*k-1+'px',top:y+P.y*k-1+'px',width:P.sw*k+2+'px',height:P.sh*k+2+'px',borderRadius:P.r*k+'px'});$('waitlist').style.height=y+P.end*k+'px'};
+ // On a phone the clay phone runs off the bottom of the section, so the whole section fits one screen
+ const cut=tall.matches&&W<=600?Math.min(P.sh*k,Math.max(430,innerHeight-$('head2').offsetHeight-34-56)):0;
+ Object.assign($('formbox').style,{left:x+P.x*k-1+'px',top:y+P.y*k-1+'px',width:P.sw*k+2+'px',height:(cut?cut+28:P.sh*k+2)+'px',borderRadius:cut?P.r*k+'px '+P.r*k+'px 0 0':P.r*k+'px'});$('waitlist').style.height=(cut?y+P.y*k+cut+26:y+P.end*k)+'px'};
 document.fonts.ready.then(seat);addEventListener('resize',seat);tall.addEventListener('change',seat);
 // The clay keys go down as you type
 const KEYS=[[950,1780,59,21],[1018,1780,55,21],[1085,1780,54,21],[1151,1780,53,21],[1216,1780,53,21],[1280,1780,55,21],[1346,1780,54,21],[1410,1780,51,21],[1472,1780,51,21],[1534,1780,53,21],[1595,1780,51,21],[1656,1780,57,21],[935,1834,68,25],[1011,1834,67,25],[1456,1834,111,25],[1577,1834,73,25],[1658,1834,80,25]],kg=$('keys').getContext('2d');
@@ -324,7 +326,7 @@ const draw=()=>{const r=b.getBoundingClientRect(),vh=innerHeight;let q=rm.matche
  const g=ez(cl(q/.6)),w=r.width,h=r.height,s=64;const R=(w-s)*(1-g),B=(h-s)*(1-g),rad=32-8*g;
  b.style.opacity=q<=0?0:1;b.style.clipPath=`inset(0 ${R}px ${B}px 0 round ${rad}px)`;
  hd.style.opacity=cl((q-.2)/.25);const m=cl((q-.55)/.25);lg.style.opacity=m;lg.style.translate=`0 ${(1-m)*18}px`;const c=cl((q-.75)/.25);cp.style.opacity=c;cp.style.translate=`0 ${(1-c)*18}px`};
-b.addEventListener('click',()=>{b.dataset.used=1;draw()});addEventListener('scroll',draw,{passive:true});addEventListener('resize',draw);draw()})();
+let due=0;b.addEventListener('click',()=>{b.dataset.used=1;draw()});addEventListener('scroll',()=>{if(!due)due=requestAnimationFrame(()=>{due=0;draw()})},{passive:true});addEventListener('resize',draw);draw()})();
 
 // Ad check: one made-up ad plays, the glass hovers, it pauses on the line that breaks a rule, then the result pops up
 {const $=i=>document.getElementById(i),st=$('cstrip');if(st){const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,fr=[...st.querySelectorAll('.cf')],wv=$('cwave'),aw=$('cadw'),mg=$('cmag'),mc=$('cmc'),sp=$('cspin'),tg=$('ctag'),sc=$('cscan');
@@ -342,3 +344,5 @@ b.addEventListener('click',()=>{b.dataset.used=1;draw()});addEventListener('scro
  const tick=()=>{let t=performance.now()-t0;if(t>=END){t0=performance.now();t=0}draw(t);raf=vis?requestAnimationFrame(tick):0};
  if(calm)draw(PLAY+SPIN+1);else{draw(0);new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis&&!raf){t0=performance.now();raf=requestAnimationFrame(tick)}},{threshold:.35}).observe(st.closest('.room'))}
  addEventListener('resize',()=>{if(calm)draw(PLAY+SPIN+1)})}}
+
+addEventListener('load',()=>setTimeout(()=>{[...document.images].forEach(i=>{if(i.currentSrc&&i.decode&&i.getClientRects().length)i.decode().catch(()=>{})})},1200));
