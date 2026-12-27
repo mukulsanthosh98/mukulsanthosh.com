@@ -290,3 +290,21 @@ const draw=()=>{const r=b.getBoundingClientRect(),vh=innerHeight;let q=rm.matche
  b.style.opacity=q<=0?0:1;b.style.clipPath=`inset(0 ${R}px ${B}px 0 round ${rad}px)`;
  hd.style.opacity=cl((q-.2)/.25);const m=cl((q-.55)/.25);lg.style.opacity=m;lg.style.translate=`0 ${(1-m)*18}px`;const c=cl((q-.75)/.25);cp.style.opacity=c;cp.style.translate=`0 ${(1-c)*18}px`};
 b.addEventListener('click',()=>{b.dataset.used=1;draw()});addEventListener('scroll',draw,{passive:true});addEventListener('resize',draw);draw()})();
+
+// Ad check: the scan steps through the four moments of one made-up ad, a magnifying glass finds the line
+{const $=i=>document.getElementById(i),st=$('cstrip');if(st){const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,fr=[...st.querySelectorAll('.cf')],wv=$('cwave'),aw=$('cadw'),mg=$('cmag'),mc=$('cmc');
+ const M=[['0:00','Can’t sleep because of your anxiety?','It points at the viewer’s health. Platforms reject that.',[2,3,4,5]],['0:02','Cured my insomnia in 3 nights','A cure claim. Health claims like this get ads rejected.',[14,15,16,17]],['0:09','#1 sleep candle in America','A ranking with no proof on the screen.',[26,27,28,29]],['0:11','70% OFF ends tonight','The small print adds $49.99 a month until cancelled.',[37,38,39,40]]];
+ let h='';for(let i=0;i<44;i++)h+=`<s style="height:${22+Math.abs(Math.sin(i*1.7)*Math.cos(i*.45))*70}%"></s>`;wv.innerHTML=h;const bars=[...wv.children];
+ fr.forEach((f,i)=>f.setAttribute('aria-label',`Moment ${M[i][0]}`));
+ const Z=1.14,PATH=[[.7,.78],[.34,.6],[.64,.4],[.5,.175]],ROAM=1500;let at=-1,tm=0,raf=0,t0=0,vis=false,held=false;
+ const glass=(u,v)=>{const W=aw.offsetWidth,H=aw.offsetHeight,B=8,D=W*.62,x=u*W,y=v*H;mg.style.width=mg.style.height=D+'px';mg.style.transform=`translate(${x-D/2}px,${y-D/2}px)`;
+  mc.style.width=W-2*B+'px';mc.style.height=H-2*B+'px';mc.style.transform=`translate(${D/2-(x-B)*Z}px,${D/2-(y-B)*Z}px) scale(${Z})`};
+ const tag=m=>{$('ctt').textContent=m[0]+' · Fail';$('ctq').textContent='“'+m[1]+'”';$('ctr').textContent=m[2]};
+ const roam=()=>{const t=performance.now()-t0,n=PATH.length-1,q=Math.min(1,t/ROAM)*n,k=Math.min(n-1,Math.floor(q)),f=q-k,e=f*f*(3-2*f),a=PATH[k],b=PATH[k+1];glass(a[0]+(b[0]-a[0])*e,a[1]+(b[1]-a[1])*e);
+  if(t<ROAM)raf=requestAnimationFrame(roam);else{raf=0;tag(M[at])}};
+ const set=(i,now)=>{at=i;const m=M[i];fr.forEach((f,k)=>{f.classList.toggle('hit',k===i);f.setAttribute('aria-pressed',k===i)});const f=fr[i];$('cscan').style.left=f.offsetLeft+f.offsetWidth/2-1.5+'px';
+  bars.forEach((b,k)=>b.classList.toggle('on',m[3].includes(k)));$('cadh').textContent=$('cadh2').textContent=m[1];cancelAnimationFrame(raf);raf=0;
+  if(calm||now){const e=PATH[PATH.length-1];glass(e[0],e[1]);tag(m)}else{t0=performance.now();roam()}};
+ const run=()=>{clearInterval(tm);if(vis&&!calm&&!held)tm=setInterval(()=>set((at+1)%4),3600)};
+ fr.forEach((f,i)=>f.onclick=()=>{held=true;set(i);run()});
+ set(1,1);addEventListener('resize',()=>set(at,1));new IntersectionObserver(e=>{vis=e[0].isIntersecting;run()},{threshold:.35}).observe(st.closest('.room'))}}

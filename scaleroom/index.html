@@ -750,6 +750,37 @@ h1,.room h2,.wait h2{text-shadow:0 -1px 0 rgba(255,255,255,.3),0 2px 0 rgba(0,0,
 .wk i:nth-child(2){animation-delay:.2s}.wk i:nth-child(3){animation-delay:.4s}
 @keyframes wkd{0%,40%{opacity:1}41%,100%{opacity:.25}}
 .clog.over{-webkit-mask-image:none;mask-image:none}
+.chk{--c:#1d4b57}
+.chk .in{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.chk h2{font-size:clamp(40px,5.2vw,78px)}
+.chk .lead{max-width:22em}
+.cgo{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;margin-top:30px}
+.cgo .pill{display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 28px;font-size:18px;text-decoration:none;background:#fffaf1;color:var(--ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 3px 0 #8d8272,0 12px 20px rgba(0,20,30,.4)}
+.cgo .pill svg{width:22px;height:22px;fill:currentColor}
+.cgo span{font-size:17px;font-weight:600;opacity:.86}
+.cs{position:relative;width:min(100%,620px);justify-self:center;display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr);gap:0 clamp(20px,2.6vw,40px);align-items:center}
+.cf{position:relative;aspect-ratio:9/16;overflow:hidden;background:#3a2a20 center/cover;container-type:inline-size}
+.cf b{position:absolute;left:7%;right:7%;top:8%;text-align:center;font:800 11cqw/1.04 Figtree;letter-spacing:-.035em;color:#fdf1e1;text-wrap:balance;text-shadow:0 2px 10px rgba(30,10,0,.5)}
+.cadw{position:relative;rotate:-2deg}.cad{border-radius:22px;border:8px solid #fffaf1;box-shadow:0 5px 7px rgba(0,20,30,.35),0 26px 40px rgba(0,20,30,.5)}.cmag{position:absolute;left:0;top:0;pointer-events:none;will-change:transform}.cml{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:#3a2a20}.cml .cf{position:absolute;aspect-ratio:auto;transform-origin:0 0}.cmr{position:absolute;inset:-7px;border-radius:50%;border:7px solid #fffaf1;background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.28),transparent 42%);box-shadow:inset 0 3px 6px rgba(0,0,0,.45),0 2px 0 #8d8272,0 12px 18px rgba(0,10,20,.55)}.cmh{position:absolute;left:84%;top:84%;width:16%;height:58%;border-radius:99px;transform-origin:50% 0;rotate:-45deg;background:#8a4a2a url(clay.webp) center/300px;background-blend-mode:multiply;box-shadow:inset 0 2px 1px rgba(255,255,255,.3),inset 0 -3px 5px rgba(0,0,0,.3),0 8px 12px rgba(0,10,20,.5)}
+.cright{position:relative}
+.cstrip{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:12px 10px;border-radius:14px;background:#12303a;box-shadow:inset 0 2px 5px rgba(0,0,0,.5),0 2px 0 rgba(255,255,255,.08)}
+.cstrip .cf{border-radius:7px;opacity:.5;border:0;padding:0;cursor:pointer;display:block;width:100%;transition:translate .25s,opacity .25s}
+.cstrip .cf b{font-size:13cqw;top:9%}
+.cstrip .cf.hit{opacity:1;outline:4px solid #ff7a5b;outline-offset:0;translate:0 -14px;box-shadow:0 14px 18px rgba(0,10,20,.55)}
+.cstrip u{position:absolute;top:-10px;bottom:-10px;left:37.4%;transition:left .35s;pointer-events:none;width:3px;border-radius:3px;background:#ff7a5b;box-shadow:0 0 12px 3px rgba(255,122,91,.55)}
+.ctag{position:relative;margin:22px 0 0;min-height:150px;background:#fffaf1 url(clay.webp) center/900px;background-blend-mode:multiply;border-radius:18px;color:#17100b;padding:16px 18px 17px;box-shadow:0 5px 7px rgba(0,20,30,.35),0 20px 34px rgba(0,20,30,.45);rotate:1.2deg}
+.ctag::before{content:"";position:absolute;left:36%;top:-9px;width:20px;height:20px;background:inherit;rotate:45deg;border-radius:4px}
+.ctag i{position:relative;display:inline-block;font:800 15px/1 Figtree;font-style:normal;padding:8px 13px;border-radius:99px;background:#ff7a5b url(clay.webp) center/300px;background-blend-mode:multiply;box-shadow:inset 0 2px 1px rgba(255,255,255,.45),inset 0 -3px 5px rgba(0,0,0,.22),0 3px 0 #9c3320}
+.ctag p{position:relative;margin:11px 0 0;font:700 clamp(18px,1.55vw,21px)/1.2 Figtree;letter-spacing:-.01em}
+.ctag small{position:relative;display:block;margin-top:6px;font:600 16px/1.3 Figtree;color:#5d4c3d}
+.cwave{display:flex;align-items:center;justify-content:space-between;height:44px;margin-top:16px}
+.cwave s{display:block;flex:none;width:1.3%;border-radius:9px;background:#fffaf1;opacity:.26}
+.cwave s.on{opacity:1;background:#ff7a5b}
+.cnote{grid-column:1/-1;margin:26px 0 0;font-size:16px;font-weight:600;opacity:.75;text-align:center}
+@media(max-width:860px){.chk .in{grid-template-columns:minmax(0,1fr);gap:26px}.chk h2{font-size:clamp(38px,10.6vw,60px)}.chk .lead{font-size:17px;margin-top:12px}.chk .lead .wide{display:none}
+ .cs{grid-template-columns:minmax(0,.7fr) minmax(0,1fr);gap:0 16px;order:2}.cstrip,.cwave{display:none}.ctag{margin:0;padding:13px 14px 14px;min-height:132px}.ctag::before{left:-8px;top:42%}.ctag p{font-size:17px}.ctag small{display:none}.cnote{margin-top:16px;font-size:15px}
+ .cgo{margin-top:0;order:3;justify-content:center}.cgo .pill{width:100%;justify-content:center}.chk .in>div:first-child{display:contents}.chk .in{display:flex;flex-direction:column}.chk h2{order:0}.chk .lead{order:1;margin-bottom:0}}
+@media(prefers-reduced-motion:reduce){.cstrip .cf,.cstrip u{transition:none}}
 </style>
 </head>
 <body>
@@ -849,6 +880,19 @@ h1,.room h2,.wait h2{text-shadow:0 -1px 0 rgba(255,255,255,.3),0 2px 0 rgba(0,0,
  <div class="ft"><div><h2 id="hL">One candle. Every format, every hook.</h2><p class="lead">196 ad types in 45 formats, and 15 hook types. Built from research. Pull one off the shelf to see the same candle in it.</p></div>
  <div class="fctl"><div class="fsw" id="fsw" role="group" aria-label="Which library"><button aria-pressed="true">Ad formats</button><button aria-pressed="false">Hook types</button></div><div class="fchips" id="fchips"></div></div></div>
  <div class="fcol"><div class="fwrap"><div class="fad" id="fad" role="img"></div><div class="fad under" id="fad2" role="img" aria-hidden="true"></div></div><p class="when" id="when" aria-live="polite"></p></div>
+</div></section>
+<section class="room chk" aria-labelledby="hC"><div class="in">
+ <div><h2 id="hC">Will your ad get rejected? Check it first.</h2><p class="lead">A free skill that watches your video, reads the screen and hears every line.<span class="wide"> Then it names the second that breaks a platform rule.</span></p>
+ <div class="cgo"><a class="pill" href="https://github.com/mukulsanthosh98/scaleroom-ad-check" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>Get the free skill on GitHub</a><span>Free. Built for Claude.</span></div></div>
+ <div class="cs">
+  <div class="cadw" id="cadw"><div class="cf cad" role="img" aria-label="A made-up candle ad that breaks rules on purpose" style="background-image:url(ad-tall.webp)"><b id="cadh">Cured my insomnia in 3 nights</b></div><div class="cmag" id="cmag" aria-hidden="true"><div class="cml"><div class="cf" id="cmc" style="background-image:url(ad-tall.webp)"><b id="cadh2">Cured my insomnia in 3 nights</b></div></div><div class="cmr"></div><div class="cmh"></div></div></div>
+  <div class="cright">
+   <div class="cstrip" id="cstrip"><button class="cf" style="background-image:url(ad-tall.webp)"><b>Can’t sleep?</b></button><button class="cf hit" style="background-image:url(ad-tall.webp)"><b>Cured my insomnia</b></button><button class="cf" style="background-image:url(ad-tall.webp)"><b>#1 in America</b></button><button class="cf" style="background-image:url(ad-tall.webp)"><b>70% OFF</b></button><u id="cscan"></u></div>
+   <div class="cwave" id="cwave" aria-hidden="true"></div>
+   <div class="ctag" aria-live="polite"><i id="ctt">0:02 · Fail</i><p id="ctq">“Cured my insomnia in 3 nights”</p><small id="ctr">A cure claim. Health claims like this get ads rejected.</small></div>
+  </div>
+  <p class="cnote">A made-up 14 second ad. The check found four problems in it.</p>
+ </div>
 </div></section>
 <section class="room about" aria-labelledby="hM"><div class="in">
  <div class="me"><div class="face"><img src="mukul.webp" width="900" height="900" alt="Mukul Santhosh"></div><div class="fig" id="fig" aria-hidden="true"></div></div>
