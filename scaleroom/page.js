@@ -329,7 +329,7 @@ const draw=()=>{const r=b.getBoundingClientRect(),vh=innerHeight;let q=rm.matche
 let due=0;b.addEventListener('click',()=>{b.dataset.used=1;draw()});addEventListener('scroll',()=>{if(!due)due=requestAnimationFrame(()=>{due=0;draw()})},{passive:true});addEventListener('resize',draw);draw()})();
 
 // Ad check: one made-up ad plays, the glass hovers, it pauses on the line that breaks a rule, then the result pops up
-{const $=i=>document.getElementById(i),st=$('cstrip');if(st){const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,fr=[...st.querySelectorAll('.cf')],wv=$('cwave'),aw=$('cadw'),mg=$('cmag'),mc=$('cmc'),sp=$('cspin'),tg=$('ctag'),sc=$('cscan');
+{const $=i=>document.getElementById(i),st=$('cstrip');if(st){const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,fr=[...st.querySelectorAll('.cf')],wv=$('cwave'),aw=$('cadw'),mg=$('cmag'),mc=$('cmc'),sp=$('cspin'),tg=$('ctag'),sc=$('cscan'),cad=aw.querySelector('.cad');
  const F=['Meet Lumen.','Lit every night.','Cured my insomnia in 3 nights','Shop Lumen.'],BAD=2,N=44;
  let h='';for(let i=0;i<N;i++)h+='<s></s>';wv.innerHTML=h;const bars=[...wv.children],base=bars.map((b,i)=>22+Math.abs(Math.sin(i*1.7)*Math.cos(i*.45))*70);
  const Z=1.7,PATH=[[.72,.8],[.3,.66],[.68,.5],[.36,.36],[.62,.24],[.5,.175]],PLAY=3600,SPIN=1300,HOLD=5200,END=PLAY+SPIN+HOLD;let raf=0,t0=0,vis=false,idx=-1;
@@ -337,7 +337,7 @@ let due=0;b.addEventListener('click',()=>{b.dataset.used=1;draw()});addEventList
   mc.style.width=W-2*B+'px';mc.style.height=H-2*B+'px';mc.style.transform=`translate(${D/2-(x-B)*Z}px,${D/2-(y-B)*Z}px) scale(${Z})`};
  const head=i=>{if(i===idx)return;idx=i;$('cadh').textContent=$('cadh2').textContent=F[i];fr.forEach((f,k)=>f.classList.toggle('cnow',k===i))};
  const draw=t=>{const q=Math.min(1,t/PLAY),c=fr.map(f=>f.offsetLeft+f.offsetWidth/2),x=c[0]+(c[BAD]-c[0])*q,W=st.clientWidth||1,paused=t>=PLAY;
-  sc.style.left=x-1.5+'px';head(Math.min(BAD,Math.floor(q*BAD+.5)));fr[BAD].classList.toggle('hit',paused);
+  aw.style.setProperty('--q',q.toFixed(3));if(cad)cad.dataset.t='0:0'+Math.floor(q*6)+' / 0:11';cad&&cad.classList.toggle('stop',paused);sc.style.left=x-1.5+'px';head(Math.min(BAD,Math.floor(q*BAD+.5)));fr[BAD].classList.toggle('hit',paused);
   const kp=Math.round(x/W*(N-1)),tt=Math.min(t,PLAY);bars.forEach((b,k)=>{b.style.height=base[k]*(.62+.38*Math.sin(tt/110+k*1.3))+'%';b.className=paused&&Math.abs(k-kp)<2?'on':k<=kp?'pl':''});
   const n=PATH.length-1,g=q*n,k=Math.min(n-1,Math.floor(g)),f=g-k,e=f*f*(3-2*f),a=PATH[k],b=PATH[k+1];glass(a[0]+(b[0]-a[0])*e,a[1]+(b[1]-a[1])*e);
   sp.classList.toggle('on',t>=PLAY&&t<PLAY+SPIN);tg.classList.toggle('show',t>=PLAY+SPIN&&t<END-350)};

@@ -894,6 +894,22 @@ h1,.room h2,.wait h2{text-shadow:0 -1px 0 rgba(255,255,255,.3),0 2px 0 rgba(0,0,
 }
 /* The figure may pass over the section's top edge while he jumps */
 .room.about{overflow:hidden;overflow:clip visible;z-index:1}
+/* Ad check: the ad plays like a video (slow push in, progress bar, timecode, pause mark) */
+.cadw .cf{background-size:auto calc(100% + var(--q,0)*13%);background-position:50% 60%}
+.cad::after{content:"";position:absolute;left:6%;right:6%;bottom:3.4%;height:4px;border-radius:4px;background:linear-gradient(90deg,#fffaf1 calc(var(--q,0)*54.5%),rgba(255,250,241,.34) 0)}
+.cad.stop::after{background:linear-gradient(90deg,#ff7a5b 54.5%,rgba(255,250,241,.34) 0)}
+.cad::before{content:attr(data-t);position:absolute;left:6%;bottom:6%;font:700 clamp(11px,6cqw,14px)/1 Figtree,sans-serif;color:#fffaf1;text-shadow:0 1px 3px rgba(0,0,0,.6);font-variant-numeric:tabular-nums}
+@media(max-width:860px){
+/* On phones the frames and the sound wave show while it plays; the result card then takes their place */
+.chk .cright{display:grid;align-content:center;gap:12px;min-height:214px}
+.chk .cstrip{display:grid;gap:5px;padding:9px 7px;transition:opacity .25s}
+.chk .cwave{display:flex;height:38px;margin-top:0;transition:opacity .25s}
+.chk .cstrip .cf.hit{translate:0 -7px;outline-width:3px}
+.chk .cslot{position:absolute;inset:0;margin:0;display:grid;align-content:center}
+.chk .cright:has(.ctag.show) :is(.cstrip,.cwave){opacity:0}
+.chk .cright:has(.cspin.on) :is(.cstrip,.cwave){opacity:.25}
+}
+@media(max-width:600px){.chk .cright{min-height:198px}}
 </style>
 </head>
 <body><i id="svh" aria-hidden="true" style="position:fixed;left:0;top:0;width:0;height:100svh;visibility:hidden;pointer-events:none"></i>
