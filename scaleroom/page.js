@@ -194,34 +194,43 @@ $('form').onsubmit=async e=>{e.preventDefault();const email=$('email').value.tri
  // wave eight beats, step in, lean, hold, step back out
  const SEQ=[[0,1,260],[1,1,220],[0,1,220],[1,1,220],[0,1,220],[1,1,220],[0,1,220],[1,1,300],[2,.5,260],[3,0,6500],[2,.5,260]];
  const run=i=>{if(!on)return;const s=SEQ[i%SEQ.length];put(s[0],s[1]);t=setTimeout(run,s[2],i+1)};
- // he pops up from behind the photo, peeks, leaps over it, lands on his feet, stands up, then waves and leans
- let jr=0,ht=0;const me=f.parentNode,face=me.querySelector('.face'),JP='url(me-jump.webp)';new Image().src='me-jump.webp';
+ // the photo shakes, he pops up behind it, hops onto the rim, leaps off with confetti, lands, stands, waves "Hi!", then leans
+ let jr=0;const me=f.parentNode,face=me.querySelector('.face'),sec=me.closest('section'),JP='url(me-jump.webp)';new Image().src='me-jump.webp';
  const fx=document.createElementNS('http://www.w3.org/2000/svg','svg');fx.setAttribute('class','mfx');fx.setAttribute('viewBox','0 0 100 100');fx.setAttribute('aria-hidden','true');me.appendChild(fx);
- const INK='#14100d',ORG='#e5712a',cl=v=>Math.max(0,Math.min(1,v)),
-  rays=(cx,cy,r,len,as,u,col,w)=>as.map(a=>{const c=Math.cos(a*Math.PI/180),s=Math.sin(a*Math.PI/180),r0=r+10*u,r1=r0+len*(1-u*.7);return `<line x1="${cx+c*r0}" y1="${cy+s*r0}" x2="${cx+c*r1}" y2="${cy+s*r1}" stroke="${col}" stroke-width="${w}" stroke-linecap="round" opacity="${cl(2.2-u*2.2)}"/>`}).join(''),
+ const ORG='#e5712a',NAVY='#22305a',CRM='#fffaf1',GOLD='#f3b445',INK='#14100d',cl=v=>Math.max(0,Math.min(1,v)),
+  back=u=>{const c=1.9;return 1+(c+1)*Math.pow(u-1,3)+c*Math.pow(u-1,2)},
+  ticks=(cx,cy,r,len,as,u,col,w)=>as.map(a=>{const c=Math.cos(a*Math.PI/180),s=Math.sin(a*Math.PI/180),r0=r+9*u,r1=r0+len*(1-u*.6);return `<line x1="${cx+c*r0}" y1="${cy+s*r0}" x2="${cx+c*r1}" y2="${cy+s*r1}" stroke="${col}" stroke-width="${w}" stroke-linecap="round" opacity="${cl(2.4-u*2.4)}"/>`}).join(''),
+  CONF=Array.from({length:18},(_, i)=>{const r=n=>{const x=Math.sin(i*12.9898+n*78.233)*43758.5453;return x-Math.floor(x)};return {a:(205+r(1)*130)*Math.PI/180,v:70+r(2)*70,rot:r(3)*360,sp:(r(4)-.5)*900,c:[ORG,NAVY,CRM,GOLD][i%4],w:2.6+r(5)*2,h:1.3+r(6)*.9}}),
+  confetti=(u,T)=>CONF.map(c=>{const t=u*T/1000,x=50+Math.cos(c.a)*c.v*t*.62,y=3+Math.sin(c.a)*c.v*t*.62+95*t*t;return `<rect x="${-c.w/2}" y="${-c.h/2}" width="${c.w}" height="${c.h}" rx=".5" fill="${c.c}" stroke="rgba(60,30,10,.35)" stroke-width=".25" opacity="${cl(3-u*3)}" transform="translate(${x} ${y}) rotate(${c.rot+c.sp*t})"/>`}).join(''),
+  bubble=(x,y,k,o)=>`<g transform="translate(${x} ${y}) scale(${k})" opacity="${o}"><path d="M-11 -15h22a4 4 0 0 1 4 4v9a4 4 0 0 1-4 4h-6l-4 5-1-5h-11a4 4 0 0 1-4-4v-9a4 4 0 0 1 4-4z" fill="rgba(60,30,10,.28)" transform="translate(.5 1.3)"/><path d="M-11 -15h22a4 4 0 0 1 4 4v9a4 4 0 0 1-4 4h-6l-4 5-1-5h-11a4 4 0 0 1-4-4v-9a4 4 0 0 1 4-4z" fill="${CRM}"/><text x="0" y="-2.6" text-anchor="middle" font-family="Figtree,system-ui,sans-serif" font-weight="800" font-size="9.5" fill="${INK}">Hi!</text></g>`,
   pose=k=>{f.style.backgroundImage=JP;f.style.backgroundPosition=k*100/3+'% 0'},
   // e 0 = feet under the middle of the photo, 1 = his spot beside it; up is in % of his height
   at=(e,up,s,sx,sy)=>{f.style.transform=`translate(calc(var(--dx)*${e} + ${-74.8*(1-e)}%),${-up}%) scale(${s*(sx||1)},${s*(sy||1)})`},
-  hi=()=>{const dxu=parseFloat(getComputedStyle(me).getPropertyValue('--dx'))*1.026||0,t0=performance.now();cancelAnimationFrame(ht);
-   const go=()=>{const u=(performance.now()-t0)/520;if(u>=1||!on){fx.innerHTML='';return}fx.innerHTML=rays(96+dxu,30,5,5,[150,180,210],u,ORG,1.3);ht=requestAnimationFrame(go)};go()};
- const jump=()=>{const t0=performance.now(),R=380,PK=460,DK=150,LP=620,LD=250,ST=300,dxu=parseFloat(getComputedStyle(me).getPropertyValue('--dx'))*1.026||0;
-  f.style.transformOrigin='56.7% 100%';f.style.zIndex=0;f.style.opacity=1;
-  const path=q=>{const e=q*q*(3-2*q);return [e,55*(1-e)+17*Math.sin(Math.PI*q),.6+.4*e]},
-   spot=(e,up,s)=>[126.7+dxu*e-76.7*(1-e)+0,114-up*1.3-49*s];
-  const step=()=>{if(!on)return;const t=performance.now()-t0;let g='';
-   if(t<R){const q=t/R,o=1-Math.pow(1-q,3),k=o+.18*Math.sin(Math.PI*q);pose(1);at(0,19+36*k,.6)}
-   else if(t<R+PK){const q=(t-R)/PK;pose(1);at(0,55+1.5*Math.sin(q*Math.PI*2),.6);g=rays(50,50,53,7,[205,222,239,301,318,335],cl(q*1.5),INK,1.1)}
-   else if(t<R+PK+DK){const q=(t-R-PK)/DK;pose(1);at(0,55-9*Math.sin(Math.PI*q*.5),.6,1+.04*q,1-.08*q)}
-   else if(t<R+PK+DK+LP){const q=(t-R-PK-DK)/LP,[e,up,s]=path(q);pose(1);if(q>.22)f.style.zIndex=2;at(e,q<.12?46+(up-46)*(q/.12):up,s);
-    if(!face.classList.contains('pop')){void face.offsetWidth;face.classList.add('pop')}
-    g=rays(50,50,54,9,[250,266,282,298,314,330,346],cl(q*1.7),ORG,1.5);{const u=cl(q*1.5);g+=`<circle cx="50" cy="50" r="${51+13*u}" fill="none" stroke="${ORG}" stroke-width="${1.6*(1-u)}" opacity="${cl(1.4-u*1.4)}"/>`}
-    for(let k=1;k<=6;k++){const qq=q-k*.07;if(qq>.1){const [e2,u2,s2]=path(qq),[x,y]=spot(e2,u2,s2);g+=`<circle cx="${x}" cy="${y}" r="${1.5-k*.17}" fill="${INK}" opacity="${.5-k*.07}"/>`}}}
-   else if(t<R+PK+DK+LP+LD+ST){const tt=t-R-PK-DK-LP,k=Math.sin(Math.PI*Math.min(1,tt/160)),u=cl(tt/420),X=126.7+dxu;f.style.zIndex=2;
-    if(tt<LD){pose(2);at(1,0,1,1+.05*k,1-.07*k)}else{pose(3);at(1,0,1)}
-    g=[-1,1].map(d=>`<ellipse cx="${X+d*(16+16*u)}" cy="${113-3*u}" rx="${4+5*u}" ry="${2.2+2.6*u}" fill="#fffaf1" stroke="rgba(90,50,20,.35)" stroke-width=".5" opacity="${cl(1.6-u*1.6)}"/>`).join('')+rays(X,114,22,5,[188,200,340,352],u,INK,1.1)}
-   else{jr=0;fx.innerHTML='';f.style.backgroundImage='';face.classList.remove('pop');run(0);hi();return}
-   fx.innerHTML=g;jr=requestAnimationFrame(step)};step()};
- if(calm)put(3,0);else{f.style.opacity=0;put(0,1);seen(f,v=>{clearTimeout(t);cancelAnimationFrame(jr);on=v;if(v)jump();else{f.style.opacity=0;f.style.backgroundImage='';fx.innerHTML='';face.classList.remove('pop')}},.5)}}}
+  photo=(r,dy,sy)=>{face.style.transform=r||dy||sy?`translateY(${dy||0}%) rotate(${r||0}deg) scaleY(${sy||1})`:''};
+ let fxs=[];const add=(dur,fn)=>fxs.push({t0:performance.now(),dur,fn}),paint=()=>{const n=performance.now();fxs=fxs.filter(x=>n-x.t0<x.dur);fx.innerHTML=fxs.map(x=>x.fn((n-x.t0)/x.dur)).join('')};
+ const tail=()=>{if(!on||!fxs.length){fxs=[];fx.innerHTML='';return}paint();jr=requestAnimationFrame(tail)};
+ const jump=()=>{const t0=performance.now(),dxu=parseFloat(getComputedStyle(me).getPropertyValue('--dx'))*1.026||0,X=126.7+dxu,
+   D=me.offsetWidth,room=Math.max(40,me.getBoundingClientRect().top-sec.getBoundingClientRect().top-10)/D,   // free space above the photo, in photo widths
+   sP=Math.max(.36,Math.min(.72,room/1.12)),RIM=86,arc=Math.max(4,Math.min(20,(room/1.3-(.83*(sP+.3*(1-sP))-.05))*100*.8)),
+   W=520,R=340,PK=420,HOP=360,PER=460,LP=640,LD=260,ST=340;let fired={};
+  const once=(k,fn)=>{if(!fired[k]){fired[k]=1;fn()}};
+  f.style.transformOrigin='56.7% 100%';f.style.zIndex=0;f.style.opacity=0;fxs=[];
+  const step=()=>{if(!on){photo();return}let t=performance.now()-t0;
+   if(t<W){const q=t/W;photo(5*Math.sin(q*Math.PI*4)*(1-q*.4));once('w',()=>add(W,u=>ticks(50,50,54,6,[150,165,195,210,-30,-15,15,30],u,ORG,1.8)))}
+   else if((t-=W)<R){const q=t/R;photo();f.style.opacity=1;pose(1);at(0,22+40*back(q),sP)}
+   else if((t-=R)<PK){const q=t/PK;pose(1);at(0,62+1.6*Math.sin(q*Math.PI*2),sP);once('p',()=>add(PK,u=>ticks(50,50,53,7,[212,228,244,296,312,328],u,INK,1.5)))}
+   else if((t-=PK)<HOP){const q=t/HOP;   // dips behind, then hops up and over onto the rim
+    if(q<.3){pose(1);at(0,62-22*(q/.3),sP,1,1-.06*(q/.3))}else{const k=(q-.3)/.7,up=40+(RIM-40)*k+34*Math.sin(Math.PI*k)*(1-k*.25);pose(up>RIM+6||k>.5?0:1);if(up>RIM+2||k>.5)f.style.zIndex=2;at(0,up,sP)}}
+   else if((t-=HOP)<PER){const q=t/PER,k=Math.sin(Math.PI*cl(q/.35));pose(0);f.style.zIndex=2;at(0,RIM-1.5*k,sP,1+.05*k,1-.07*k);photo(0,1.2*k,1-.02*k);
+    if(q>.6){const a=(q-.6)/.4;at(0,RIM-2.5*a,sP,1+.05*a,1-.1*a);photo(0,1.4*a,1-.025*a)}}
+   else if((t-=PER)<LP){const q=t/LP,e=q*q*(3-2*q),s=sP+(1-sP)*e,st=1+.07*Math.sin(Math.PI*q);pose(1);at(e,RIM*(1-e)+arc*Math.sin(Math.PI*q),s,1/st,st);photo(0,-1.6*Math.sin(Math.PI*cl(q/.4)),1);
+    once('l',()=>{add(1300,u=>confetti(u,1300));add(480,u=>`<circle cx="50" cy="50" r="${51+12*u}" fill="none" stroke="${ORG}" stroke-width="${2.2*(1-u)}" opacity="${cl(1.5-u*1.5)}"/>`+ticks(50,50,55,9,[236,254,272,290,308],u,ORG,2.2))})}
+   else if((t-=LP)<LD+ST){const k=Math.sin(Math.PI*Math.min(1,t/170));photo();
+    if(t<LD){pose(2);at(1,0,1,1+.06*k,1-.08*k)}else{pose(3);at(1,0,1)}
+    once('d',()=>add(520,u=>[-1,1].map(d=>`<ellipse cx="${X+d*(15+17*u)}" cy="${113.5-3.5*u}" rx="${4+6*u}" ry="${2.4+3*u}" fill="${CRM}" stroke="rgba(90,50,20,.35)" stroke-width=".5" opacity="${cl(1.7-u*1.7)}"/>`).join('')+ticks(X,114,24,6,[190,204,336,350],u,INK,1.5)))}
+   else{f.style.backgroundImage='';run(0);const hx=X-34,hy=22;add(1900,u=>bubble(hx,hy,u<.16?back(u/.16):u>.88?1-(u-.88)/.12:1,u>.88?cl(1-(u-.88)/.12):1));tail();return}
+   paint();jr=requestAnimationFrame(step)};step()};
+ if(calm)put(3,0);else{f.style.opacity=0;put(0,1);seen(f,v=>{clearTimeout(t);cancelAnimationFrame(jr);on=v;if(v)jump();else{f.style.opacity=0;f.style.backgroundImage='';fxs=[];fx.innerHTML='';photo()}},.5)}}}
 
 {document.querySelectorAll('.room').forEach(r=>new IntersectionObserver(e=>e.forEach(x=>r.classList.toggle('inview',x.isIntersecting)),{threshold:.08}).observe(r))}
 
