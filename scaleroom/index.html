@@ -69,7 +69,10 @@ body{font:500 17px/1.5 Figtree,system-ui,sans-serif;color:var(--ink);-webkit-fon
 .brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:20px;letter-spacing:-.02em}
 .brand img{width:40px;height:40px;display:block}
 .join{display:inline-flex;align-items:center;height:46px;padding:0 22px;font-size:16px;text-decoration:none;pointer-events:auto}
-.join:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.join:focus-visible,.tme:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.tnav{display:flex;align-items:center;gap:26px}.tme{display:inline-flex;align-items:center;height:46px;font:600 16px/1 Figtree,system-ui,sans-serif;color:inherit;text-decoration:none;white-space:nowrap;pointer-events:auto}.tme:hover{text-decoration:underline;text-underline-offset:5px}.about:focus{outline:none}
+@media(max-width:600px){.tnav{gap:12px}.tme{height:44px;font-size:14px}.tnav .join{padding:0 14px;font-size:14px;white-space:nowrap}.top .brand{gap:8px;font-size:17px}.top .brand img{width:32px;height:32px}}
+@media(max-width:389px){.top.top{padding-left:14px;padding-right:14px}.tnav{gap:10px}.tme{font-size:13px}.tnav .join{padding:0 11px;font-size:13px}.top .brand{gap:7px;font-size:16px}.top .brand img{width:28px;height:28px}}
 .say{position:absolute;left:0;right:0;top:clamp(84px,10.4vh,120px);text-align:center;padding:0 20px;color:var(--cream);transition:color .35s}
 h1{margin:0;font-weight:800;font-size:min(7vw,10.6vh,124px);line-height:.96;letter-spacing:-.045em}
 h1 span{display:table;margin:0 auto;white-space:nowrap}
@@ -1181,7 +1184,7 @@ h1,.room h2,.wait h2{text-shadow:0 -1px 0 rgba(255,255,255,.3),0 2px 0 rgba(0,0,
   <i class="mcur" id="mcur" aria-hidden="true"></i>
   <div class="mrail" id="mrail" aria-hidden="true"><i><b>1</b><span>Check the numbers</span></i><i><b>2</b><span>Approve or kill</span></i><i><b>3</b><span>Main block</span></i><i><b>4</b><span>Make ads</span></i></div>
   <div class="shade" id="shade"></div>
-  <header class="top" id="top"><div class="brand"><img src="logo.webp" alt="">Scaleroom</div><a class="pill join" href="#waitlist">Join the waitlist</a></header>
+  <header class="top" id="top"><div class="brand"><img src="logo.webp" alt="">Scaleroom</div><nav class="tnav"><a class="tme" href="#about">About me</a><a class="pill join" href="#waitlist">Join the waitlist</a></nav></header>
   <div class="say" id="say"><h1><span>Wake up to ads</span><span>ready to approve.</span></h1><p>The research, making and checking happen overnight. You spend the morning deciding what runs.</p></div>
   <button class="pill go" id="go">See inside</button>
   <p class="pill note" id="note"><span class="wide">Sample data from a made-up candle brand.</span><span class="phone">Sample data, made-up candle brand.</span></p>
@@ -1253,10 +1256,10 @@ h1,.room h2,.wait h2{text-shadow:0 -1px 0 rgba(255,255,255,.3),0 2px 0 rgba(0,0,
   </div>
   <p class="cnote">A made-up ad for a made-up brand.</p>
  </div></section>
-<section class="room about" aria-labelledby="hM"><div class="in">
+<section class="room about" id="about" tabindex="-1" aria-labelledby="hM"><div class="in">
  <div class="me"><div class="face"><img src="mukul.webp" width="900" height="900" alt="Mukul Santhosh"></div><div class="fig" id="fig" aria-hidden="true"></div></div>
  <div><h2 id="hM">I built it for my own desk.</h2>
- <div class="cols"><div class="biow"><p class="lead bio">I am a Performance Marketer and Creative Strategist who owns creative strategy and paid social. I plan the funnel, build the landing pages, make the ads, run them on Meta and Google, and measure them with attribution. Business acumen, Content production and a taste for good design are added perks I bring to the table.</p></div><div><h3 class="aih">Background</h3><ul class="facts"><li>Over 3 years in paid social and growth</li><li>Founded and ran my own D2C brand</li><li>MSc in Marketing, University of Birmingham</li></ul></div>
+ <div class="cols"><div class="biow"><p class="lead bio">I am a Performance Marketer and Creative Strategist who owns creative strategy and paid social. I plan the funnel, build the landing pages, make the ads, run them on Meta and Google, and measure them with attribution. Business acumen, content production and a taste for good design are added perks I bring to the table.</p></div><div><h3 class="aih">Background</h3><ul class="facts"><li>Over 3 years in paid social and growth</li><li>Founded and ran my own D2C brand</li><li>MSc in Marketing, University of Birmingham</li></ul></div>
  <div><h3 class="aih">Where I use AI</h3><ul class="facts"><li>Research and planning</li><li>Product visuals and video for ads</li><li>Hooks, headlines and variations</li><li>Agents, landing pages and tools</li></ul></div></div>
  <div class="shufn" id="shufn" role="group" aria-label="About cards"></div><div class="links"><a class="pill" href="https://www.linkedin.com/in/mukulsanthosh" target="_blank" rel="noopener">Find me on LinkedIn</a><a class="pill alt" href="https://mukulsanthosh.com" target="_blank" rel="noopener">mukulsanthosh.com</a></div></div>
 </div></section>
@@ -1293,7 +1296,7 @@ try{history.scrollRestoration='manual';if(location.hash)history.replaceState(nul
 const BL=96,BUILD='v7';let held=false,V=0,Vend=0,finger=false; // held: iPhone Safari. V: how far the opening has played, in the same pixels as a scroll
 let touched=false;for(const e of ['wheel','touchstart','keydown','pointerdown'])addEventListener(e,()=>touched=true,{once:true,passive:true});
 const top0=()=>{if(!touched)scrollTo(0,held?BL:0)};top0();for(const e of ['load','pageshow'])addEventListener(e,()=>{top0();requestAnimationFrame(top0)});
-document.querySelector('.join').onclick=e=>{e.preventDefault();clearTimeout(hop);cancelAnimationFrame(ride);ride=0;aim=-1;const w=$('waitlist');touched=true;scrollTo(0,w.getBoundingClientRect().top+scrollY);w.focus({preventScroll:true})};
+for(const [link,to] of [['.join','waitlist'],['.tme','about']])document.querySelector(link).onclick=e=>{e.preventDefault();clearTimeout(hop);cancelAnimationFrame(ride);ride=0;aim=-1;const w=$(to);touched=true;scrollTo(0,w.getBoundingClientRect().top+scrollY);w.focus({preventScroll:true})};
 const OPEN=1.55,LID=1.3,h1=document.querySelector('h1');let big=1,rise=0,lid;
 const alive=DeskLive($('live1'),$('glow1'));
 const coarse=matchMedia('(pointer:coarse)').matches; // on touch screens the fold waits until a flick has fully stopped
