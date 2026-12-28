@@ -45,6 +45,15 @@ body{font:500 17px/1.5 Figtree,system-ui,sans-serif;color:var(--ink);-webkit-fon
 .held .room.chk{padding-top:calc(20px + var(--gt));padding-bottom:calc(18px + var(--gb))}
 .held .wait .head{padding-top:calc(26px + var(--gt))}
 .held .nrun .room.night{height:calc(var(--glass) + 6px);padding-top:calc(90px + var(--gt))} /* the last swipe lands 68 px into it */
+/* the height behind the bars goes between the groups, not into two empty bands. Measure with checks/spacing.js. Safari only */
+@media(max-width:600px){
+.held .room:not(.night):not(.chk) .in .lead:not(.bio),.held .wait .lead{margin-top:14px}.held .room.talk .in .lead{margin-top:0!important}
+.held .room.make .in{gap:30px}.held .make .mwho>span{margin-bottom:14px}.held .make .mlist{gap:16px}.held .make .mlist button,.held .make .mlist button[aria-pressed=true]{translate:none}.held .make .mrow{row-gap:34px}.held .make .mone{width:min(52vw,calc((var(--vh) - 494px)*.8))}
+.held .room.talk .in{row-gap:clamp(20px,calc((var(--vh) - 690px)*.38),32px)}
+.held .pick .deckbox{margin-top:40px}.held .pick .deck{width:min(66vw,(var(--vh) - 362px)/1.6)}.held .pick .two{margin-top:-2px}
+.held .room.chk .in .lead{margin-top:-2px}.held .chk .cbeads{margin-top:6px}.held .chk .cs{margin-top:2px}.held .chk .cnote{margin-top:14px}.held .chk .cfor{margin-top:4px}
+.held .about .me{margin-top:20px;margin-bottom:14px}.held .about .links{margin-top:16px}
+}
 .held .dsk{bottom:var(--gb)}.held .dsk::after{content:"";position:absolute;left:0;right:0;top:100%;height:var(--gb);background:url(nh-desk.webp) center bottom/auto var(--sh);transform:scaleY(-1)}
 .held footer{padding-bottom:148px} /* 38 + END: this part runs behind the address bar */
 .held .dim,.held .shade{inset:calc(-1*var(--bl)) 0}
@@ -239,6 +248,10 @@ html{overflow-anchor:none}
 @media(max-width:860px){.lib .in{grid-template-columns:minmax(0,1fr);gap:28px}.fwrap{width:min(86%,380px);order:1}.when{min-height:5.6em}.fchips{margin-top:0}.lib .ft{display:contents}.lib .fctl{order:2}
  .score canvas{top:236px;height:calc(100% - 236px)}.duel{top:236px;padding-bottom:70px}.duel button{height:auto;width:min(44%,300px);padding:8px;border-radius:17px}.score .hd{gap:14px}}
 .live,.glow{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none}
+.fore{display:none}@media(max-aspect-ratio:9/10){.fore{display:block;position:absolute;left:0;top:0;width:0;height:0;transform-origin:0 0;pointer-events:none;will-change:transform}}
+.fore img{position:absolute;max-width:none;display:block}.fore b{position:absolute;left:1130px;top:1877px;width:487px;height:508px;overflow:hidden}.fore b img{left:0;top:0;animation:sway 2s steps(8) infinite}@keyframes sway{to{transform:translateX(-3896px)}}
+.fore i{position:absolute;left:-190px;top:1580px;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(255,226,150,.5),rgba(255,190,90,.2) 36%,rgba(255,170,70,0) 70%);opacity:.6;animation:lampf 3.5s steps(1) infinite}@keyframes lampf{0%{opacity:.6}14%{opacity:.72}28%{opacity:.55}43%{opacity:.68}57%{opacity:.5}71%{opacity:.7}86%{opacity:.62}}
+.fore.off b img,.fore.off i{animation-play-state:paused}@media(prefers-reduced-motion:reduce){.fore b img,.fore i{animation:none}}
 .glow{border-radius:50%;background:radial-gradient(circle,rgba(255,226,150,.62),rgba(255,190,90,.26) 36%,rgba(255,170,70,0) 70%);opacity:.5}
 .plain{left:20%;top:31%;width:68%;height:49%;background:#d9d9d9;position:absolute}
 @media(max-width:860px){.duel{top:150px}}
@@ -1157,10 +1170,11 @@ h1,.room h2,.wait h2{text-shadow:0 -1px 0 rgba(255,255,255,.3),0 2px 0 rgba(0,0,
 <main>
 <section class="dive" id="dive" aria-label="Scaleroom">
  <div class="pin"><div class="stage" id="stage">
-  <picture><source media="(max-aspect-ratio:9/10)" srcset="desk-tall5.webp"><img class="desk" id="desk" src="desk.webp" alt="A clay desk with a lamp, a stack of paper, a coffee mug and Scaleroom open on the screen"></picture>
+  <picture><source media="(max-aspect-ratio:9/10)" srcset="desk-tall4.webp"><img class="desk" id="desk" src="desk.webp" alt="A clay desk with a lamp, a stack of paper, a coffee mug and Scaleroom open on the screen"></picture>
   <div class="glow" id="glow1"></div><canvas class="live" id="live1" aria-hidden="true"></canvas>
   <div class="lid wide" aria-hidden="true"><img class="lw" src="lid-wall.webp" alt=""><img class="lf" src="lap0.webp" alt="" style="left:690px;top:1080px"><img class="lf" src="lap1.webp" alt="" style="left:690px;top:1080px"><img class="lf" src="lap2.webp" alt="" style="left:690px;top:1080px"><img class="lf" src="lap3.webp" alt="" style="left:690px;top:1080px"><img class="lf" src="lap4.webp" alt="" style="left:690px;top:1080px"><img class="lf" src="lap5.webp" alt="" style="left:690px;top:1080px"></div>
-  <div class="lid phone" aria-hidden="true"><img class="lf" src="lapx0.webp" alt="" style="left:50px;top:1361px"><img class="lf" src="lapx1.webp" alt="" style="left:50px;top:1361px"><img class="lf" src="lapx2.webp" alt="" style="left:50px;top:1361px"><img class="lf" src="lapx3.webp" alt="" style="left:50px;top:1361px"><img class="lf" src="lapx4.webp" alt="" style="left:50px;top:1361px"><img class="lf" src="lapx5.webp" alt="" style="left:50px;top:1361px"></div>
+  <div class="lid phone" aria-hidden="true"><img class="lf" src="lapv0.webp" alt="" style="left:50px;top:1361px"><img class="lf" src="lapv1.webp" alt="" style="left:50px;top:1361px"><img class="lf" src="lapv2.webp" alt="" style="left:50px;top:1361px"><img class="lf" src="lapv3.webp" alt="" style="left:50px;top:1361px"><img class="lf" src="lapv4.webp" alt="" style="left:50px;top:1361px"><img class="lf" src="lapv5.webp" alt="" style="left:50px;top:1361px"></div>
+  <div class="fore" id="fore" aria-hidden="true"><img src="ph-lamp.webp" alt="" style="left:-269px;top:1662px"><i id="fglow"></i><b><img src="ph-plant.webp" alt=""></b></div>
   <div class="cards" id="cards" aria-hidden="true"></div>
   <div class="win" id="win">
    <div class="home wide" id="homeWide">
@@ -1285,7 +1299,7 @@ const $=i=>document.getElementById(i),root=document.documentElement;
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,tall=matchMedia('(max-aspect-ratio:9/10)');
 // Where the blank screen and the lamp bulb sit in each desk picture, in picture pixels
 const WIDE={w:2688,h:2040,wall:520,x:861,y:1222,top:1180,sw:963,sh:521,r:7,lamp:[448,1352]};
-const TALL={w:1405,h:3240,x:221,y:1521,top:1479,sw:963,sh:622,r:7,base:2375,lap:1210,lamp:[450,1733]};
+const TALL={w:1405,h:3240,x:221,y:1521,top:1479,sw:963,sh:622,r:7,base:2375,lap:1210,lamp:[110,1879]};
 // The papers on the wall. x, y: centre, as a share of the screen. s: width against the smaller side. a: tilt.
 const WALL=[
  {f:'ad-flash',x:.075,y:.235,s:.158,a:-7},{f:'ad-quiet',x:.185,y:.27,s:.15,a:4},{f:'ad-final',x:.27,y:.49,s:0,a:-3},
@@ -1300,7 +1314,7 @@ const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,io=t=>t<.
 const back=t=>t<=0?0:t>=1?1:1+2.7*(t-1)**3+1.7*(t-1)**2;
 // A reload always starts at the top, never part way down
 try{history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search)}catch{}
-const BL=96,END=110,BUILD='v11';let gt=62,held=false,V=0,Vend=0,finger=false; // held: iPhone Safari. V: how far the opening has played, in the same pixels as a scroll
+const BL=96,END=110,BUILD='v12';let gt=62,held=false,V=0,Vend=0,finger=false; // held: iPhone Safari. V: how far the opening has played, in the same pixels as a scroll
 let touched=false;for(const e of ['wheel','touchstart','keydown','pointerdown'])addEventListener(e,()=>touched=true,{once:true,passive:true});
 const top0=()=>{if(!touched)scrollTo(0,held?BL:0)};top0();for(const e of ['load','pageshow'])addEventListener(e,()=>{top0();requestAnimationFrame(top0)});
 for(const [link,to] of [['.join','waitlist'],['.tme','about']])document.querySelector(link).onclick=e=>{e.preventDefault();clearTimeout(hop);cancelAnimationFrame(ride);ride=0;aim=-1;const w=$(to);touched=true;scrollTo(0,w.getBoundingClientRect().top+scrollY+(held?gt:0));w.focus({preventScroll:true})};
@@ -1319,8 +1333,9 @@ function layout(){
  s0=Math.max(W/P.w,Hl/(P.h-P.wall))*1.012;s1=Math.max(W/P.sw,Hl/P.sh)*1.02;const T0=tall.matches;if(T0){s0=W*.965/P.lap;s1=(W-28)/(584*PU)}
  ox=(W-P.w*s0)/2;oy=Math.min(0,Math.max(Hl-P.h*s0,$('say').offsetTop+$('say').offsetHeight+Math.max(18,H*.03)-P.top*s0));if(T0){const e=$('say');e.style.top='';const y=e.offsetTop,sb=y+e.offsetHeight,full=(P.base-P.top)*s0;
   // short screens (browser bars showing): the laptop gives way a little so the three ads always fit
-  s0*=Math.max(.8,Math.min(1,(H-sb+22-240)/full));ox=(W-P.w*s0)/2;const free=H-(P.base-P.top)*s0-sb+22;adH=Math.min((W-72)/3*1.25,free-Math.min(128,Math.max(70,free*.55)));if(adH<76)adH=0;
-  gapU=(free-adH)/(adH?4:3.2);e.style.top=y+gapU-22+'px';oy=H-gapU*(adH?1:1.2)-P.base*s0}
+  // Safari on iPhone: the laptop stands just above the address pill (it covers roughly the last 23 points), so the gaps go between text, ads and laptop
+  const floor=held?Math.min(H,Hl-40)+4:H;s0*=Math.max(.8,Math.min(1,(floor-sb+22-(held?225:240))/full));ox=(W-P.w*s0)/2;const free=floor-(P.base-P.top)*s0-sb+22;adH=Math.min((W-72)/3*1.25,free-Math.min(128,Math.max(70,free*(held?.48:.55))));if(adH<76)adH=0;
+  gapU=(free-adH)/(held?(adH?3:2):adH?4:3.2);e.style.top=y+gapU-22+'px';oy=floor-(held?0:gapU*(adH?1:1.2))-P.base*s0}
  cx=ox+(P.x+P.sw/2)*s0;cy=oy+(P.y+P.sh/2)*s0;
  {const d=$('desk'),e=T0?110:0;d.style.width=P.w+2*e+'px';d.style.left=-e+'px';d.style.top=T0?'-600px':0;d.style.transformOrigin=e+'px '+(T0?'600px':0)} // the phone picture carries 110 px of extra desk on each side and 600 px of extra wall on top
  // Before the laptop opens the headline is as big as the space between the lamp and the plant allows
@@ -1420,7 +1435,7 @@ function draw(now){
  if(T1){const u=(1/s0-1/s)/(1/s0-1/C1.s),room=Math.max(0,P.sw/2*s-W/2),sx=Math.min((W/2-C1.X)/C1.s*s,room);X=W/2-sx+(cx-W/2)*(1-e);Y=mix(cy/s0,C1.Y/C1.s,u)*s;X=mix(X,C2.X,pan);Y=mix(Y,C2.Y,pan);s=mix(s,C2.s,pan)}
  const px=X-(P.x+P.sw/2)*s,py=Y-(P.y+P.sh/2)*s;
  $('desk').style.transform=`translate(${px}px,${py}px) scale(${s})`;
- $('desk').style.visibility=e>=1&&!T1?'hidden':'';if(lidOn)lid.style.transform=$('desk').style.transform;
+ $('desk').style.visibility=e>=1&&!T1?'hidden':'';if(T1){$('fore').style.transform=$('desk').style.transform;$('fore').classList.toggle('off',e>.6)}if(lidOn)lid.style.transform=$('desk').style.transform;
  alive.place(false,px,py,s,T1||e>=1);
 
  // Scaleroom, clipped to the laptop screen until the screen fills the view
