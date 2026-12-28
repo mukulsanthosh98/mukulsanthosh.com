@@ -128,13 +128,17 @@ const setF=i=>{const f=LIB[i],put=c=>{c.style.background=f[2];c.innerHTML=f[3];c
  if(fEnd)fDone();
  if(fi===-1||calm)put(fTop);else if(i!==fi){put(fLow);fTop.classList.add('tuck');fEnd=setTimeout(fDone,820)}fi=i};
 let fshown=false;const fplay=()=>{clearInterval(fauto);if(fshown&&!calm)fauto=setInterval(()=>setF((fi+1)%LIB.length),2800)};
+const fitBooks=()=>requestAnimationFrame(()=>chipsF.forEach(c=>{c.style.fontSize='';const cs=getComputedStyle(c),room=c.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)-2,r=document.createRange();r.selectNodeContents(c);
+ let f=parseFloat(cs.fontSize);while(f>10.5&&r.getBoundingClientRect().height>room){f-=.5;c.style.fontSize=f+'px'}}));
 const swB=[...$('fsw').children];
 const setLib=m=>{LIB=m?HOOKT:FORMATS;swB.forEach((b,k)=>b.setAttribute('aria-pressed',k===m));
  $('fchips').innerHTML=LIB.map(f=>`<button class="bk" aria-pressed="false">${f[0]}</button>`).join('')+`<i class="bk bmore">+${m?8:38} more</i>`;
  chipsF=[...$('fchips').querySelectorAll('button')];chipsF.forEach((c,i)=>c.onclick=()=>{clearInterval(fauto);clearTimeout(ftouched);setF(i);ftouched=setTimeout(fplay,8000)});
- if(fEnd)fDone();const was=fi;fi=-1;if(was<0||calm){setF(0)}else{fi=-2;setF(0)}};
+ fitBooks();if(fEnd)fDone();const was=fi;fi=-1;if(was<0||calm){setF(0)}else{fi=-2;setF(0)}};
 swB.forEach((b,m)=>b.onclick=()=>{clearInterval(fauto);clearTimeout(ftouched);setLib(m);ftouched=setTimeout(fplay,8000)});
-setLib(0);
+setLib(0);document.fonts.ready.then(fitBooks);addEventListener('resize',fitBooks);
+// the hook and format photos are fetched ahead, so a card never opens blank
+addEventListener('load',()=>setTimeout(()=>{window._pre=[...FORMATS,...HOOKT].map(f=>{const m=/src="([^"]+)"/.exec(f[3]);if(!m)return 0;const i=new Image();i.src=m[1];if(i.decode)i.decode().catch(()=>{});return i})},300));
 seen($('fad'),on=>{fshown=on;clearTimeout(ftouched);fplay()},.5);
 
 
@@ -164,7 +168,7 @@ const seat=()=>{const P=tall.matches?T:D,W=$('waitlist').clientWidth,s=tall.matc
  const im=$('desk2');im.style.width=P.w+'px';im.src=tall.matches?'desk-phone.webp':'desk.webp';im.style.transform=`translate(${x}px,${y}px) scale(${k})`;alive2.place(tall.matches,x,y,k);
  $('keys').hidden=tall.matches;$('keys').style.transform=`translate(${x+850*k}px,${y+1770*k}px) scale(${k})`;
  // On a phone the clay phone runs off the bottom of the section, so the whole section fits one screen
- const cut=tall.matches&&W<=600?Math.min(P.sh*k,Math.max(400,(($('svh')||{}).offsetHeight||innerHeight)-26-(y+P.y*k))):0;
+ const cut=tall.matches&&W<=600?Math.min(P.sh*k,Math.max(400,(($('lvh')||$('svh')||{}).offsetHeight||innerHeight)-26-(y+P.y*k))):0;
  Object.assign($('formbox').style,{left:x+P.x*k-1+'px',top:y+P.y*k-1+'px',width:P.sw*k+2+'px',height:(cut?cut+28:P.sh*k+2)+'px',borderRadius:cut?P.r*k+'px '+P.r*k+'px 0 0':P.r*k+'px'});$('waitlist').style.height=(cut?y+P.y*k+cut+26:y+P.end*k)+'px'};
 document.fonts.ready.then(seat);addEventListener('resize',seat);tall.addEventListener('change',seat);
 // The clay keys go down as you type
@@ -346,3 +350,13 @@ let due=0;b.addEventListener('click',()=>{b.dataset.used=1;draw()});addEventList
  addEventListener('resize',()=>{if(calm)draw(PLAY+SPIN+1)})}}
 
 addEventListener('load',()=>setTimeout(()=>{[...document.images].forEach(i=>{if(i.currentSrc&&i.decode&&i.getClientRects().length)i.decode().catch(()=>{})})},1200));
+
+// About on phones: the story and the two lists are cards that shuffle by themselves
+{const cols=document.querySelector('.about .cols'),nav=document.getElementById('shufn'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,nar=matchMedia('(max-width:600px)');
+if(cols&&nav){const cards=[...cols.children],names=['About me','Background','Where I use AI'];let at=0,t=0,inview=false;
+ nav.innerHTML=names.map((n,i)=>`<button aria-pressed="${i===0}">${n}</button>`).join('');const bs=[...nav.children];
+ const show=i=>{cards.forEach((c,k)=>{c.classList.toggle('was',k===at&&k!==i);c.classList.toggle('on',k===i);if(k!==at&&k!==i)c.classList.remove('was');c.inert=k!==i});at=i;bs.forEach((b,k)=>b.setAttribute('aria-pressed',k===i))};
+ const plan=()=>{clearTimeout(t);if(inview&&!calm&&nar.matches)t=setTimeout(()=>{show((at+1)%cards.length);plan()},at===0?7000:4500)};
+ const mode=()=>{const on=nar.matches;cols.classList.toggle('shuf',on);if(on)show(at);else cards.forEach(c=>{c.classList.remove('on','was');c.inert=false});plan()};
+ bs.forEach((b,i)=>b.onclick=()=>{show(i);plan()});cols.addEventListener('click',()=>{if(nar.matches){show((at+1)%cards.length);plan()}});
+ nar.addEventListener('change',mode);mode();new IntersectionObserver(e=>{inview=e[0].isIntersecting;plan()},{threshold:.4}).observe(cols)}}

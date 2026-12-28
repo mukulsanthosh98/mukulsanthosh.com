@@ -809,9 +809,12 @@ h1,.room h2,.wait h2{text-shadow:0 -1px 0 rgba(255,255,255,.3),0 2px 0 rgba(0,0,
 .face.pop{animation:facepop .5s cubic-bezier(.3,1.5,.5,1)}@keyframes facepop{0%{scale:1}30%{scale:.94}60%{scale:1.04}100%{scale:1}}@media(prefers-reduced-motion:reduce){.face.pop{animation:none}}
 </style>
 <style id="phone">
+:root{--vh:100vh}@supports(height:100svh){:root{--vh:100svh}}
+/* Phones: sections fill the screen as it is with the browser bar tucked away */
+@supports(height:100lvh){@media(max-width:600px){:root{--vh:100lvh}}}
 /* Phones: every section fits one screen. Sizes follow the small viewport height (browser bars showing). */
 @media(max-width:600px){
-.room:not(.night){padding:24px 20px;min-height:100svh;display:grid;align-content:center}
+.room:not(.night){padding:24px 20px;min-height:var(--vh);display:grid;align-content:center}
 .room:not(.night) .in{gap:16px;width:100%}
 .room:not(.night) h2{font-size:clamp(30px,8.7vw,40px);line-height:1}
 .room:not(.night) .lead{font-size:16px;line-height:1.4;margin-top:9px}
@@ -836,7 +839,7 @@ h1,.room h2,.wait h2{text-shadow:0 -1px 0 rgba(255,255,255,.3),0 2px 0 rgba(0,0,
 .talk .in>.chat{height:clamp(330px,52svh,400px)}
 /* Approve or kill: a narrower, taller card so the ad and its reason both fit */
 .pick .deckbox{margin-top:14px;gap:12px}
-.pick .deck{width:clamp(190px,(100svh - 336px)/1.66,330px);aspect-ratio:1/1.66}
+.pick .deck{width:clamp(190px,(var(--vh) - 336px)/1.66,330px);aspect-ratio:1/1.66}
 .pick .ad{padding:9px;border-radius:20px}.pick .ad img{border-radius:12px}
 .pick .ad p{margin:9px 5px 0;font-size:16px;line-height:1.3}
 .pick .ad i{font-size:34px;padding:9px 15px 11px}
@@ -891,7 +894,7 @@ h1,.room h2,.wait h2{text-shadow:0 -1px 0 rgba(255,255,255,.3),0 2px 0 rgba(0,0,
 .wait .form small{margin-top:10px}
 /* Approve or kill: the fanned cards need a little air above */
 .pick .deckbox{margin-top:22px}
-.pick .deck{width:clamp(190px,(100svh - 346px)/1.66,330px)}
+.pick .deck{width:clamp(190px,(var(--vh) - 346px)/1.66,330px)}
 }
 /* The figure may pass over the section's top edge while he jumps */
 .room.about{overflow:hidden;overflow:clip visible;z-index:1}
@@ -963,7 +966,7 @@ h1,.room h2,.wait h2{text-shadow:0 -1px 0 rgba(255,255,255,.3),0 2px 0 rgba(0,0,
 .lead .ph{display:none}
 @media(max-width:600px){
 .lead .dk{display:none}.lead .ph{display:inline}
-.room:not(.night){padding-top:26px;padding-bottom:26px;min-height:100svh}
+.room:not(.night){padding-top:26px;padding-bottom:26px;min-height:var(--vh)}
 .room:not(.night) .in{gap:12px}
 .room:not(.night) h2,.chk h2,.wait h2{font-size:clamp(34px,10.4vw,46px)}
 .room:not(.night) .lead{margin-top:8px}
@@ -971,31 +974,31 @@ h1,.room h2,.wait h2{text-shadow:0 -1px 0 rgba(255,255,255,.3),0 2px 0 rgba(0,0,
 .lib .fctl,.lib .fcol{display:contents}
 .lib .in{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"head head" "ad when" "sw sw" "shelf shelf";gap:12px 12px;align-items:center}
 .lib .ft>div:first-child{grid-area:head}
-.lib .fcol .fwrap,.lib .fwrap{grid-area:ad;order:0;width:clamp(150px,(100svh - 430px)*.8,50vw);justify-self:start;margin:4px 0 4px 2px}
+.lib .fcol .fwrap,.lib .fwrap{grid-area:ad;order:0;width:clamp(150px,(var(--vh) - 430px)*.8,50vw);justify-self:start;margin:4px 0 4px 2px}
 .lib .fwrap .fad{border-width:8px;border-radius:18px}
-.lib .fcol .when,.lib .when{grid-area:when;order:0;width:auto;margin:0;height:clamp(180px,(100svh - 430px),250px);min-height:0;padding:11px 12px;font-size:16px;line-height:1.3;overflow:hidden;align-self:center}
+.lib .fcol .when,.lib .when{grid-area:when;order:0;width:auto;margin:0;height:clamp(180px,(var(--vh) - 430px),250px);min-height:0;padding:11px 12px;font-size:16px;line-height:1.3;overflow:hidden;align-self:center}
 .lib .when b{font-size:17px;line-height:1.15;margin-bottom:4px}.lib .when i{display:block;margin-top:5px}
 .lib .fsw{grid-area:sw;margin-top:2px}
 .lib .fchips{grid-area:shelf;--w:32px;margin-top:0;padding-top:22px;margin-bottom:20px}
 /* Approve or kill */
 .pick .deckbox{margin-top:16px;gap:10px}
-.pick .deck{width:min(60vw,(100svh - 316px)/1.6);aspect-ratio:1/1.6}
+.pick .deck{width:min(60vw,(var(--vh) - 316px)/1.6);aspect-ratio:1/1.6}
 /* Change by chat: headline, ad beside its line, chat under */
 .talk .talkhead{display:contents}
 .talk .in{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"head head" "ad lead" "chat chat";gap:12px 14px;align-items:center}
 .talk h2{grid-area:head}
 .talk .talkhead .lead{grid-area:lead;margin:0;font-size:17px}
 .talk .talkhead .psend{display:flex;width:max-content;margin:12px 0 0}
-.talk .shotad{grid-area:ad;width:clamp(140px,(100svh - 452px)*.8,50vw);border-width:7px;border-radius:16px;justify-self:start}
+.talk .shotad{grid-area:ad;width:clamp(140px,(var(--vh) - 452px)*.8,50vw);border-width:7px;border-radius:16px;justify-self:start}
 .talk .in>.chat{grid-area:chat;height:280px}
 /* Ad check */
 .chk .cbeads{margin-top:10px;gap:6px}
 .chk .cs{row-gap:0}
-.chk .cadw{width:min(38vw,(100svh - 404px)*.5625)}
+.chk .cadw{width:min(38vw,(var(--vh) - 404px)*.5625)}
 .chk .cnote{margin-top:6px}
 .chk .cgo{margin-top:0;gap:6px}
 /* About */
-.about .me{width:clamp(110px,100svh - 556px,185px);margin:10px 0 14px 4px}
+.about .me{width:clamp(110px,var(--vh) - 556px,185px);margin:10px 0 14px 4px}
 .about .lead.bio{margin-top:0}
 .about .cols{display:flex;gap:14px;margin:12px -20px 0;padding:0 20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .about .cols::-webkit-scrollbar{display:none}
@@ -1007,70 +1010,107 @@ h1,.room h2,.wait h2{text-shadow:0 -1px 0 rgba(255,255,255,.3),0 2px 0 rgba(0,0,
 }
 @media(max-width:600px){
 .pick .deckbox{margin-top:30px}
-.pick .deck{width:min(60vw,(100svh - 334px)/1.6)}
+.pick .deck{width:min(60vw,(var(--vh) - 334px)/1.6)}
 .lib .fchips{--w:29px;padding-top:20px;margin-bottom:18px}
 .lib .fchips .bk,.lib .fchips .bk:nth-child(n){font-size:15px}
-.lib .fcol .fwrap,.lib .fwrap{width:clamp(150px,(100svh - 436px)*.8,50vw)}
+.lib .fcol .fwrap,.lib .fwrap{width:clamp(150px,(var(--vh) - 436px)*.8,50vw)}
 .chk .in{gap:10px}
 .chk .lead{margin-top:6px;line-height:1.35}
-.chk .cadw{width:min(38vw,(100svh - 462px)*.5625)}
+.chk .cadw{width:min(38vw,(var(--vh) - 462px)*.5625)}
 .chk .cright{min-height:0}
 .chk .cslot .ctag{height:auto;min-height:0}
-.about .me{width:clamp(104px,100svh - 580px,185px);margin:8px 0 12px 4px}
+.about .me{width:clamp(104px,var(--vh) - 580px,185px);margin:8px 0 12px 4px}
 .about .lead.bio{line-height:1.36}
 .about .cols>div{flex:0 0 90%}
 .about .cols{margin-top:10px}
 .about .links{margin-top:10px}
 }
 @media(max-width:600px){
-.lib .in{--ah:clamp(160px,100svh - 442px,62.5vw)}
+.lib .in{--ah:clamp(160px,var(--vh) - 442px,62.5vw)}
 .lib .fcol .fwrap,.lib .fwrap{width:calc(var(--ah)*.8)}
 .lib .fcol .when,.lib .when{height:var(--ah)}
-.chk .cadw{width:min(38vw,(100svh - 476px)*.5625)}
+.chk .cadw{width:min(38vw,(var(--vh) - 476px)*.5625)}
 /* About: big photo; the story and the two lists are cards you swipe */
-.about .me{width:clamp(120px,100svh - 452px,200px);margin:8px 0 14px 4px}
+.about .me{width:clamp(120px,var(--vh) - 452px,200px);margin:8px 0 14px 4px}
 .about .cols .biow{margin:0}
 .about .cols>div{flex:0 0 91%}
 .about .cols{align-items:flex-start;margin-top:8px}
 .about .cols .facts li{padding:7px 0}
 }
 @media(max-width:600px){
-.lib .in{--ah:clamp(160px,100svh - 446px,62.5vw)}
+.lib .in{--ah:clamp(160px,var(--vh) - 446px,62.5vw)}
 .lib .fchips .bmore{white-space:nowrap}
 }
 @media(max-width:600px){
 .lib .fchips{--w:31px}
-.lib .in{--ah:clamp(160px,100svh - 456px,62.5vw)}
+.lib .in{--ah:clamp(160px,var(--vh) - 456px,62.5vw)}
 }
 @media(max-width:600px){
 .talk .chd{padding:7px 14px}.talk .chd .cth{width:34px;height:34px}
-.talk .in>.chat{height:clamp(270px,100svh - 372px,330px)}
-.talk .shotad{width:clamp(140px,(100svh - 462px)*.8,50vw)}
+.talk .in>.chat{height:clamp(270px,var(--vh) - 372px,330px)}
+.talk .shotad{width:clamp(140px,(var(--vh) - 462px)*.8,50vw)}
 .lib .fchips .bk,.lib .fchips .bk:nth-child(n),.lib .fchips .bk[aria-pressed=true]{font-size:14px;letter-spacing:-.01em}
-.chk .cadw{width:min(38vw,(100svh - 452px)*.5625)}
+.chk .cadw{width:min(38vw,(var(--vh) - 452px)*.5625)}
 .chk .cslot .ctag{padding:9px 12px 10px}.chk .ctag p{margin-top:6px;font-size:16px;line-height:1.25}.chk .ctag em{margin-top:7px;padding-top:7px;gap:4px;line-height:1.25}
 }
 @media(max-width:600px){
 .talk .hk>span{display:none}
 .talk .in>.chat{height:262px}
-.talk .shotad{width:clamp(140px,(100svh - 440px)*.8,50vw)}
+.talk .shotad{width:clamp(140px,(var(--vh) - 440px)*.8,50vw)}
 .room.chk{padding-top:20px;padding-bottom:18px}
 .chk .cfor{min-height:32px}.chk .cfor i{width:26px;height:26px}
-.chk .cadw{width:min(38vw,(100svh - 424px)*.5625)}
+.chk .cadw{width:min(38vw,(var(--vh) - 424px)*.5625)}
 }
 @media(max-width:600px){
 .talk .chd{padding:5px 14px}.talk .chd .cth{width:32px;height:32px}
 .talk .hk button{min-height:40px;height:40px}.talk .hk{gap:5px}
 .talk .in>.chat{height:276px}
-.talk .shotad{width:clamp(140px,(100svh - 454px)*.8,50vw)}
+.talk .shotad{width:clamp(140px,(var(--vh) - 454px)*.8,50vw)}
 .chk .cright{align-self:stretch}
 .chk .cright .cslot .ctag{height:auto!important}
 .chk .ctag small{display:block;margin-top:5px;font-size:15px;line-height:1.25}
 }
 @media(max-width:860px){.chk .lead .dk{display:none}}
+/* Mukul, 28 Dec (3): full-height sections on phones, bigger cards in the extra room */
+@media(max-width:600px){
+.nrun .room.night{height:var(--vh)}
+.room.night{--sh:calc(var(--vh)*.46);--ah:clamp(210px,calc(var(--vh)*.35),320px)}
+/* every state of a book keeps one label size (a tapped book counted as hovered and grew) */
+.lib .fchips .bk,.lib .fchips .bk:nth-child(n),.lib .fchips .bk[aria-pressed=true],.lib .fchips .bk[aria-pressed=true]:hover,.lib .fchips .bk:hover{font-size:14px;letter-spacing:-.01em}
+/* About: one card at a time, shuffled by itself */
+.about .cols.shuf{display:grid;overflow:visible;margin:10px 0 0;padding:0;scroll-snap-type:none}
+.about .cols.shuf>div{grid-area:1/1;flex:none;opacity:0;transform:translateX(46px) rotate(2.5deg) scale(.96);transition:opacity .3s,transform .5s cubic-bezier(.2,1.25,.4,1);pointer-events:none}
+.about .cols.shuf>div.on{opacity:1;transform:none;pointer-events:auto}
+.about .cols.shuf>div.was{transform:translateX(-46px) rotate(-2.5deg) scale(.96)}
+.about .shufn{display:flex;justify-content:flex-start;gap:8px;margin:8px 0 0}
+.about .shufn button{border:0;cursor:pointer;min-height:36px;padding:0 13px;border-radius:99px;font:700 14px/1 Figtree,sans-serif;color:#17100b;background:rgba(23,16,11,.09);transition:background-color .25s,color .25s}
+.about .shufn button[aria-pressed=true]{background:#17100b;color:#fffaf1}
+}
+.shufn{display:none}
+@media(prefers-reduced-motion:reduce){.about .cols.shuf>div{transition:none}}
+@media(max-width:600px){
+.room:not(.night) .in{gap:clamp(12px,calc((var(--vh) - 610px)*.12),26px)}
+.make .mrow{gap:clamp(16px,calc((var(--vh) - 610px)*.16),34px) 16px}
+.make .mlist{gap:clamp(9px,calc((var(--vh) - 610px)*.07),14px)}
+.make .mlist button,.make .mlist [aria-pressed=true]{min-height:clamp(44px,calc(var(--vh)*.066),52px)}
+.make .mone{width:min(47vw,calc((var(--vh) - 470px)*.8));max-width:none}
+.talk .in{--ch:clamp(276px,var(--vh) - 450px,330px)}
+.talk .in>.chat{height:var(--ch)}
+.talk .shotad{width:clamp(140px,(var(--vh) - 186px - var(--ch))*.8,50vw)}
+.pick .deck{width:min(66vw,(var(--vh) - 344px)/1.6)}
+.chk .cadw{width:min(42vw,(var(--vh) - 430px)*.5625)}
+.lib .fchips{--w:35px}
+.lib .in{--ah:clamp(160px,var(--vh) - 482px,62.5vw)}
+.about .cols.shuf{grid-template-columns:minmax(0,1fr)}
+.about .shufn{order:2;margin:0 0 2px}
+.about .me{margin-bottom:10px;width:clamp(120px,var(--vh) - 500px,200px)}
+}
+@media(max-width:600px){.about .cols.shuf{overflow:hidden}}
+@media(max-width:600px){.about .cols.shuf{overflow:clip}}
+@media(max-width:600px){.about .cols.shuf .aih{display:none}.about .cols.shuf .facts li:first-child{border-top:0}}
 </style>
 </head>
-<body><i id="svh" aria-hidden="true" style="position:fixed;left:0;top:0;width:0;height:100svh;visibility:hidden;pointer-events:none"></i>
+<body><i id="lvh" aria-hidden="true" style="position:fixed;left:0;top:0;width:0;height:100vh;height:100lvh;visibility:hidden;pointer-events:none"></i><i id="svh" aria-hidden="true" style="position:fixed;left:0;top:0;width:0;height:100svh;visibility:hidden;pointer-events:none"></i>
 <main>
 <section class="dive" id="dive" aria-label="Scaleroom">
  <div class="stage" id="stage">
@@ -1186,7 +1226,7 @@ h1,.room h2,.wait h2{text-shadow:0 -1px 0 rgba(255,255,255,.3),0 2px 0 rgba(0,0,
  <div><h2 id="hM">I built it for my own desk.</h2>
  <div class="cols"><div class="biow"><p class="lead bio">I am a Performance and Growth Strategist who owns Creative Strategy and Paid Socials. I plan the funnel, build the landing pages, make the ads, run them on Meta and Google, and measure them with attribution. Business acumen, Content production and a taste for good design are added perks I bring along.</p></div><div><h3 class="aih">Background</h3><ul class="facts"><li>Over 3 years in paid social and growth</li><li>Founded and ran my own D2C brand</li><li>MSc in Marketing, University of Birmingham</li></ul></div>
  <div><h3 class="aih">Where I use AI</h3><ul class="facts"><li>Research and planning</li><li>Product visuals and video for ads</li><li>Hooks, headlines and variations</li><li>Agents, landing pages and tools</li></ul></div></div>
- <div class="links"><a class="pill" href="https://www.linkedin.com/in/mukulsanthosh" target="_blank" rel="noopener">Find me on LinkedIn</a><a class="pill alt" href="https://mukulsanthosh.com" target="_blank" rel="noopener">mukulsanthosh.com</a></div></div>
+ <div class="shufn" id="shufn" role="group" aria-label="About cards"></div><div class="links"><a class="pill" href="https://www.linkedin.com/in/mukulsanthosh" target="_blank" rel="noopener">Find me on LinkedIn</a><a class="pill alt" href="https://mukulsanthosh.com" target="_blank" rel="noopener">mukulsanthosh.com</a></div></div>
 </div></section>
 <section class="wait" id="waitlist" tabindex="-1" aria-labelledby="hW"><img id="desk2" alt="" src="desk.webp"><div class="glow" id="glow2"></div><canvas class="live" id="live2" aria-hidden="true"></canvas><canvas class="live" id="keys" width="1000" height="110" aria-hidden="true"></canvas><div class="head" id="head2"><h2 id="hW">Get it on your desk.</h2><p class="lead">Scaleroom isn’t open yet. Leave your email and I’ll write to you when it is.</p></div>
  <div class="form" id="formbox"><form id="form" novalidate><img class="big" src="ic-nightly.webp" alt="" width="280" height="280"><div class="brand"><img src="logo.webp" alt="">Scaleroom</div><label for="email">Your email</label>
