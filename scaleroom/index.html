@@ -40,6 +40,7 @@ body{font:500 17px/1.5 Figtree,system-ui,sans-serif;color:var(--ink);-webkit-fon
 .held .pin{visibility:visible;pointer-events:auto;position:absolute;top:0;left:0;width:100%;height:100%;margin:0;overflow:hidden}
 .held .stage{top:var(--bl);width:100%;overflow:visible}
 .held .nrun .room.night{height:calc(100lvh + 68px);padding-top:152px} /* starts 68 px higher, under the clock */
+.held footer{padding-bottom:148px} /* 38 + END: this part runs behind the address bar */
 .held .dim,.held .shade{inset:calc(-1*var(--bl)) 0}
 .ver{position:absolute;right:12px;bottom:calc(var(--sb,0px) + 14px);z-index:9;padding:3px 9px;border-radius:99px;background:#17100b;color:#fdf1e1;font-size:12px;pointer-events:none}
 .desk{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;display:block;will-change:transform}
@@ -1293,7 +1294,7 @@ const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,io=t=>t<.
 const back=t=>t<=0?0:t>=1?1:1+2.7*(t-1)**3+1.7*(t-1)**2;
 // A reload always starts at the top, never part way down
 try{history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search)}catch{}
-const BL=96,BUILD='v7';let held=false,V=0,Vend=0,finger=false; // held: iPhone Safari. V: how far the opening has played, in the same pixels as a scroll
+const BL=96,END=110,BUILD='v8';let held=false,V=0,Vend=0,finger=false; // held: iPhone Safari. V: how far the opening has played, in the same pixels as a scroll
 let touched=false;for(const e of ['wheel','touchstart','keydown','pointerdown'])addEventListener(e,()=>touched=true,{once:true,passive:true});
 const top0=()=>{if(!touched)scrollTo(0,held?BL:0)};top0();for(const e of ['load','pageshow'])addEventListener(e,()=>{top0();requestAnimationFrame(top0)});
 for(const [link,to] of [['.join','waitlist'],['.tme','about']])document.querySelector(link).onclick=e=>{e.preventDefault();clearTimeout(hop);cancelAnimationFrame(ride);ride=0;aim=-1;const w=$(to);touched=true;scrollTo(0,w.getBoundingClientRect().top+scrollY);w.focus({preventScroll:true})};
@@ -1349,7 +1350,7 @@ const stepping=()=>P===TALL&&coarse&&!calm&&!short;
 function stops(){const o=$('dive').offsetTop;return[...STOPS.map(r=>o+dive+r*H),held?Vend+Hl+BL+68:o+$('dive').offsetHeight]}
 // Some stops are a pause, not a swipe: they move on by themselves. [next stop, wait, ride time]
 // Everywhere: List to Club. iPhone Safari also: Approve or kill to Main block, and Make ads to the winner. So Safari takes 4 swipes, the last one leaves the opening
-const AUTO=()=>held?{1:[2,1500,1800],3:[4,2300,1400],5:[6,2300,1800]}:{1:[2,1500,1800]},byItself=i=>Object.values(AUTO()).some(a=>a[0]===i);
+const AUTO=()=>held?{1:[2,1500,1800],3:[4,2300,1400]}:{1:[2,1500,1800]},byItself=i=>Object.values(AUTO()).some(a=>a[0]===i);
 function rideTo(i,slow){clearTimeout(hop);const S=stops(),next=sy()<S[i]-6&&AUTO()[i],a=sy(),b=S[i],ms=slow||Math.min(i>6?(held?1500:2100):1500,600+Math.abs(b-a)/H*520),st=performance.now();aim=i;cancelAnimationFrame(ride);
  (function step(now){const k=cl((now-st)/ms);to(mix(a,b,k<.5?2*k*k:1-(-2*k+2)**2/2));if(k<1)ride=requestAnimationFrame(step);else{ride=0;aim=-1;if(next)hop=setTimeout(()=>{if(stepping()&&!ride&&Math.abs(sy()-stops()[i])<6)rideTo(next[0],next[2])},next[1])}})(st)}
 addEventListener('touchstart',e=>{const t=e.touches[0];fy=t.clientY;fx=t.clientX;spent=false;ours=stepping()&&e.touches.length===1&&(ride||(held?scrollY<BL+3:sy()<stops().pop()-4));if(ours)swipes++;note()},{passive:true});
@@ -1367,7 +1368,12 @@ let swipes=0;const note=()=>{const b=document.querySelector('.ver');if(b)b.textC
 // Below the opening the page scrolls as normal. Coming back up lands on the first picture, ready to play again
 addEventListener('scroll',()=>{if(!held||ride)return;const d=scrollY-BL;if(d>2&&V<Vend&&d<H*.25){}else if(d>2){clearTimeout(hop);V=Vend+d;p=q=V/dive;wake()}else if(V>Vend){V=p=q=0;wake()}clearTimeout(idle);idle=setTimeout(settle,140)},{passive:true});
 // the strip above the opening is only there for the clock: a pull that uncovers it eases back
-function settle(){if(!held||ride||finger||Math.abs(scrollY-BL)<=1||(scrollY>BL&&(V>=Vend||scrollY-BL>=H*.25)))return;scrollTo({top:BL,behavior:'smooth'})}
+// The end of the page: Safari shows the page background behind its address bar below the last pixel, and that same colour tints the clock.
+// So the footer is END px longer and the page rests that much before its real end, with the footer behind the bar
+const past=()=>scrollY-(root.scrollHeight-innerHeight-END),typing=()=>/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||'')||(window.visualViewport?.scale||1)>1.01;
+let easing=0;function endRest(){if(!held||ride||finger||typing()||past()<=1||performance.now()-easing<500)return;easing=performance.now();scrollTo({top:scrollY-past(),behavior:'smooth'})}
+addEventListener('scroll',endRest,{passive:true});addEventListener('focusout',()=>setTimeout(endRest,400));
+function settle(){endRest();if(!held||ride||finger||Math.abs(scrollY-BL)<=1||(scrollY>BL&&(V>=Vend||scrollY-BL>=H*.25)))return;scrollTo({top:BL,behavior:'smooth'})}
 addEventListener('touchstart',()=>finger=true,{passive:true});for(const e of ['touchend','touchcancel'])addEventListener(e,ev=>{finger=ev.touches.length>0;clearTimeout(idle);idle=setTimeout(settle,140)},{passive:true});
 // Behind the clock Safari only ever draws the part of the page that scrolls, never the pinned scene. So the section behind the scene carries the scene's own top and bottom colours
 let backWas='';function bars(b){const k=short?0:Math.round(b*12)/12,c=v=>`rgb(${v.map((n,i)=>Math.round(mix(n,[31,16,6][i],k)))})`,y=held?BL+Hl/2:Math.round((scrollY-$('dive').offsetTop)/(H*.2))*H*.2+Hl/2,g=`linear-gradient(${c([235,117,43])} ${y}px,${c([208,95,24])} ${y}px)`;if(g!==backWas)$('dive').style.background=backWas=g}
@@ -1376,10 +1382,11 @@ let backWas='';function bars(b){const k=short?0:Math.round(b*12)/12,c=v=>`rgb(${
 const UNDER=[['dive'],['night','40,66,116','217,102,48',.76],['.make','47,32,25'],['.talk','47,94,73'],['.pick','225,167,64'],['.lib','153,64,41'],['.chk','27,69,80'],['.about','223,209,189'],['waitlist','232,120,49'],['footer','20,16,13']].map(([k,top,low,at])=>({e:$(k)||document.querySelector(k),top:top&&top.split(',').map(Number),low:low&&low.split(',').map(Number),at}));
 let clockWas='',clockB=0,clockQ=0;
 function clock(){clockQ=0;if(!held){if(clockWas)clockWas=root.style.backgroundColor=document.body.style.backgroundColor='';return}
- const R=UNDER.map(u=>u.e.getBoundingClientRect()),at=y=>{let i=R.findIndex(r=>y<r.bottom);if(i<0)i=R.length-1;const u=UNDER[i],r=R[i],f=(y-r.top)/r.height;
+ // pulled past the resting end: only then can the background show below the footer
+ const over=past()>END-98,R=UNDER.map(u=>u.e.getBoundingClientRect()),at=y=>{let i=R.findIndex(r=>y<r.bottom);if(i<0)i=R.length-1;const u=UNDER[i],r=R[i],f=(y-r.top)/r.height;
   if(!u.top)return[235,117,43].map((n,j)=>mix(n,[31,16,6][j],V<Vend?clockB:0));
   return u.low&&f>u.at?u.low:u.e.classList.contains('day')?[225,167,64]:u.top};
- const c=[-60,-48,-36,-24].map(at),g=`rgb(${[0,1,2].map(j=>Math.round(c.reduce((a,v)=>a+v[j],0)/4))})`;
+ const c=over?[[20,16,13],[20,16,13],[20,16,13],[20,16,13]]:[-60,-48,-36,-24].map(at),g=`rgb(${[0,1,2].map(j=>Math.round(c.reduce((a,v)=>a+v[j],0)/4))})`;
  if(g!==clockWas)root.style.backgroundColor=document.body.style.backgroundColor=clockWas=g}
 const clockSoon=()=>{clockQ=clockQ||requestAnimationFrame(clock)};
 addEventListener('scroll',clockSoon,{passive:true});new MutationObserver(clockSoon).observe($('night'),{attributes:true,attributeFilter:['class']});
