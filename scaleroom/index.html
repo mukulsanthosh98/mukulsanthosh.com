@@ -1337,8 +1337,8 @@ addEventListener('touchmove',e=>{if(!ours||e.touches.length>1)return;
  if(e.cancelable)e.preventDefault();
  if(spent||Math.abs(dy)<18||Math.abs(dy)<Math.abs(dx))return;spent=true;
  const at=ride?S[aim]:scrollY;let i=dy>0?S.findIndex(v=>v>at+6):S.findLastIndex((v,j)=>j!==1&&v<at-6);if(i===2&&dy>0)i=3;if(i>=0)rideTo(i)},{passive:false});
-// Safari's own bars take the page's background colour: brown while the brown steps play, orange again after
-let barWas=0;function bars(b){const n=short?0:Math.round(b*10);if(n===barWas)return;barWas=n;const c=n?`rgb(${mix(229,31,n/10)|0},${mix(113,16,n/10)|0},${mix(42,6,n/10)|0})`:'';root.style.backgroundColor=document.body.style.backgroundColor=c}
+// Safari's bars take the page's background colour, other browsers may take theme-color: both go brown while the brown steps play, orange again after
+let barWas=0;function bars(b){const n=short?0:Math.round(b*10);if(n===barWas)return;barWas=n;const c=n?`rgb(${mix(229,31,n/10)|0},${mix(113,16,n/10)|0},${mix(42,6,n/10)|0})`:'';root.style.backgroundColor=document.body.style.backgroundColor=c;document.querySelector('meta[name=theme-color]').content=c||'#e5712a'}
 function draw(now){
  if(p>.015&&now-t0<4600)t0-=90; // scrolling early hurries the opening along
  const t=calm?9:(now-t0)/1000;
