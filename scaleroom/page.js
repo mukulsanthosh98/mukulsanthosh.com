@@ -319,9 +319,9 @@ eq();addEventListener('load',eq);document.fonts.ready.then(eq);addEventListener(
 // The scroll mark: only inside the opening and the agents section, which play as you scroll
 {const m=document.createElement('div');m.id='sgo';m.setAttribute('aria-hidden','true');m.innerHTML='<i></i>';document.body.append(m);
  const secs=['dive','nrun'].map(i=>document.getElementById(i)).filter(Boolean);let tick=0;
- const upd=()=>{tick=0;const H=innerHeight;let k=-1;for(const s of secs){const r=s.getBoundingClientRect(),run=r.height-H;if(run>H*.5&&r.top<=H*.2&&r.bottom>=H*.8){k=Math.min(1,Math.max(0,-r.top/run));break}}
+ const upd=()=>{tick=0;const H=innerHeight;const hk=window.heroK?.();let k=hk??-1;if(!(k>=0))for(const s of secs){if(hk!=null&&s.id==='dive')continue;const r=s.getBoundingClientRect(),run=r.height-H;if(run>H*.5&&r.top<=H*.2&&r.bottom>=H*.8){k=Math.min(1,Math.max(0,-r.top/run));break}}
   m.classList.toggle('on',k>=0);if(k>=0){m.firstChild.style.transform=`translateY(${k*54}px)`;m.classList.toggle('end',k>.985)}};
- addEventListener('scroll',()=>{if(!tick)tick=requestAnimationFrame(upd)},{passive:true});addEventListener('resize',upd);upd()}
+ addEventListener('scroll',()=>{if(!tick)tick=requestAnimationFrame(upd)},{passive:true});addEventListener('heromove',()=>{if(!tick)tick=requestAnimationFrame(upd)});addEventListener('resize',upd);upd()}
 
 (()=>{const b=document.getElementById('tbox');b.classList.remove('shut');const hd=b.querySelector('.chd'),lg=b.querySelector('.clog'),cp=b.querySelector('.ccomp');
 const rm=matchMedia('(prefers-reduced-motion:reduce)');const cl=x=>x<0?0:x>1?1:x,ez=x=>1-Math.pow(1-x,3);let was=-1;

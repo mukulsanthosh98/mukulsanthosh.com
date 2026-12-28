@@ -33,6 +33,15 @@ body{font:500 17px/1.5 Figtree,system-ui,sans-serif;color:var(--ink);-webkit-fon
 /* Safari swaps the page behind its bars for a flat colour, and keeps it all the way down, when it finds something pinned that is visible and spans about 90% of the screen's width OR height.
    So on phones the pinned box is hidden and small in both directions, and the visible scene hangs out of it. Never add a full-width or full-height fixed or sticky element here */
 @media(max-width:860px){@supports(height:100lvh){.pin{display:block;visibility:hidden;pointer-events:none;position:sticky;top:30lvh;width:40%;height:40lvh;margin-bottom:30lvh}.stage{visibility:visible;pointer-events:auto;position:absolute;top:-30lvh;left:0;width:250%;height:100lvh;--sb:calc(100lvh - 100svh)}}}
+/* iPhone Safari only. It crops anything pinned (fixed or sticky) to the area between its bars, so a pinned scene always leaves a flat band behind the clock and the address pill.
+   Here nothing is pinned: the page stands still while the steps play, and the scene is ordinary page content with --bl of extra picture above and below for the bars */
+.held{--bl:96px}
+.held .dive{height:calc(100lvh + 2*var(--bl))!important}
+.held .pin{visibility:visible;pointer-events:auto;position:absolute;top:0;left:0;width:100%;height:100%;margin:0;overflow:hidden}
+.held .stage{top:var(--bl);width:100%;overflow:visible}
+.held .nrun .room.night{height:calc(100lvh + 60px);padding-top:144px} /* starts 60 px higher, under the clock */
+.held .dim,.held .shade{inset:calc(-1*var(--bl)) 0}
+.ver{position:absolute;right:12px;bottom:calc(var(--sb,0px) + 14px);z-index:9;padding:3px 9px;border-radius:99px;background:#17100b;color:#fdf1e1;font-size:12px;pointer-events:none}
 .desk{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;display:block;will-change:transform}
 .lid{position:absolute;left:0;top:0;width:0;height:0;transform-origin:0 0;pointer-events:none}
 .lid img{position:absolute;left:0;top:0;max-width:none;display:block}.lid .lf{opacity:0}.lid.wide .lw{display:none}
@@ -1258,7 +1267,7 @@ h1,.room h2,.wait h2{text-shadow:0 -1px 0 rgba(255,255,255,.3),0 2px 0 rgba(0,0,
 </section>
 </main>
 <footer><p><b>Designed and built by Mukul Santhosh</b>Performance Marketer and Creative Strategist | Paid Social</p><p>The candle brand and its numbers are made up.<br>Scaleroom © 2026 Mukul</p></footer>
-<script src="showart.js" defer></script><script src="show.js" defer></script><script src="page.js" defer></script>
+<script src="showart.js" defer></script><script src="show.js" defer></script><script src="page.js?v=6" defer></script>
 <script src="live.js"></script>
 <script>
 {
@@ -1281,15 +1290,21 @@ const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,io=t=>t<.
 const back=t=>t<=0?0:t>=1?1:1+2.7*(t-1)**3+1.7*(t-1)**2;
 // A reload always starts at the top, never part way down
 try{history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search)}catch{}
+const BL=96,BUILD='v6';let held=false,V=0,Vend=0,finger=false; // held: iPhone Safari. V: how far the opening has played, in the same pixels as a scroll
 let touched=false;for(const e of ['wheel','touchstart','keydown','pointerdown'])addEventListener(e,()=>touched=true,{once:true,passive:true});
-const top0=()=>{if(!touched)scrollTo(0,0)};top0();for(const e of ['load','pageshow'])addEventListener(e,()=>{top0();requestAnimationFrame(top0)});
-document.querySelector('.join').onclick=e=>{e.preventDefault();const w=$('waitlist');touched=true;scrollTo(0,w.getBoundingClientRect().top+scrollY);w.focus({preventScroll:true})};
+const top0=()=>{if(!touched)scrollTo(0,held?BL:0)};top0();for(const e of ['load','pageshow'])addEventListener(e,()=>{top0();requestAnimationFrame(top0)});
+document.querySelector('.join').onclick=e=>{e.preventDefault();clearTimeout(hop);cancelAnimationFrame(ride);ride=0;aim=-1;const w=$('waitlist');touched=true;scrollTo(0,w.getBoundingClientRect().top+scrollY);w.focus({preventScroll:true})};
 const OPEN=1.55,LID=1.3,h1=document.querySelector('h1');let big=1,rise=0,lid;
 const alive=DeskLive($('live1'),$('glow1'));
 const coarse=matchMedia('(pointer:coarse)').matches; // on touch screens the fold waits until a flick has fully stopped
 let win4=null,sk=0,adH=0,gapU=0,whyTwo=null,rowB=0,lift=false,TR=[],stepWas=-9,subWas=0,capH=0,bw,bh,fit,P,W,H,Hl,s0,s1,ox,oy,cx,cy,dive,extra,home,cards=[],p=0,q=0,mx=0,my=0,tx=0,ty=0,t0=0,running=false,landed=false,hold=0,short=false,idle=0,played=false;
 
+const sy=()=>held?V:scrollY;
+function to(v){if(!held)return scrollTo(0,v);V=v;scrollTo(0,BL+Math.max(0,v-Vend));wake();dispatchEvent(new Event('heromove'))}
+window.heroK=()=>held?(V>1&&V<Vend?V/Vend:-1):null; // for the scroll mark
+const IPHONE=/iP(hone|od)/.test(navigator.userAgent)&&/Version\/[\d.]+.*Safari\//.test(navigator.userAgent)&&!/CriOS|FxiOS|EdgiOS|OPT\/|DuckDuckGo/.test(navigator.userAgent);
 function layout(){
+ {const h=IPHONE&&coarse&&!calm&&tall.matches;if(h!==held){held=h;root.classList.toggle('held',h);short=false;V=p=q=0;top0()}}
  P=tall.matches?TALL:WIDE;W=$('stage').clientWidth;Hl=$('stage').clientHeight;H=Math.min(Hl,$('svh').offsetHeight||Hl); // on phones the stage is as tall as the screen with the browser bars hidden (Hl); everything is placed inside the part that shows with the bars up (H)
  s0=Math.max(W/P.w,Hl/(P.h-P.wall))*1.012;s1=Math.max(W/P.sw,Hl/P.sh)*1.02;const T0=tall.matches;if(T0){s0=W*.965/P.lap;s1=(W-28)/(584*PU)}
  ox=(W-P.w*s0)/2;oy=Math.min(0,Math.max(Hl-P.h*s0,$('say').offsetTop+$('say').offsetHeight+Math.max(18,H*.03)-P.top*s0));if(T0){const e=$('say');e.style.top='';const y=e.offsetTop,sb=y+e.offsetHeight,full=(P.base-P.top)*s0;
@@ -1305,7 +1320,7 @@ function layout(){
  home=tall.matches?$('homePhone'):$('homeWide');
  const im=home.querySelector('img');
  extra=T0?0:Math.max(0,W*im.getAttribute('height')/im.getAttribute('width')-Hl);
- dive=H*1.5;hold=H*(T0?6+2*GAP:6);if(T0){C1=view([820,584],28);C2=view([112,652],10)}$('dive').style.height=short?Hl+'px':(dive+hold+extra+H*(tall.matches?1.35+OUT:1.1))+'px';
+ dive=H*1.5;hold=H*(T0?6+2*GAP:6);if(T0){C1=view([820,584],28);C2=view([112,652],10)}$('dive').style.height=short?Hl+'px':(dive+hold+extra+H*(tall.matches?1.35+OUT:1.1))+'px';Vend=dive+hold+extra+H*(1.35+OUT)-Hl;
  const nar=W<940&&!/wide/.test(location.search);$('board').classList.toggle('narrow',nar);bw=$('board').offsetWidth;bh=$('board').offsetHeight;lift=!nar||T0;capH=nar?134:186;fit=Math.min(1.3,(W-24)/bw,(H-capH-(nar?76:92))/bh);
  {const z=W/1512,k=(T0?W-24:Math.min(600,W*.5))/(T0?TWR:640),ry=Math.max(52,H*.085);rowB=ry+76*k;capH=T0?rowB+74:nar?150:rowB+58;fit=Math.min(1.3,(W-24)/bw,(H-capH-(nar?76:86))/bh);
   const capL=2*parseFloat(getComputedStyle($('mP')).lineHeight)+10||54;let ryT=ry;win4=null;if(T0){const cap=.84*(W-24)/bw;fit=Math.min(fit,cap,(H-capH-98)/bh);const mz=Math.min(1.3,(W-20)/350,(H-capH-76)/430),left=Math.max(0,H-62-capH-Math.max(bh*fit,430*mz));ryT=ry+left*.4;rowB+=left*.4;capH+=left*.4;
@@ -1327,26 +1342,31 @@ function layout(){
 // Phones: inside the opening one swipe plays one step and stops on the finished picture. Below it the page scrolls as normal.
 const STOPS=[-1.5,.3,1.8,2.62,3.28,3.97,5.52];let hop=0,ride=0,aim=-1,fy=0,fx=0,spent=false,ours=false;
 const stepping=()=>P===TALL&&coarse&&!calm&&!short;
-function stops(){const o=$('dive').offsetTop;return[...STOPS.map(r=>o+dive+r*H),o+$('dive').offsetHeight]}
+function stops(){const o=$('dive').offsetTop;return[...STOPS.map(r=>o+dive+r*H),held?Vend+Hl+BL+60:o+$('dive').offsetHeight]}
 // stop 1 (List) is a pause, not a swipe: it moves on to Club by itself
-function rideTo(i,slow){clearTimeout(hop);const down=i===1&&scrollY<stops()[1]-6,S=stops(),a=scrollY,b=S[i],ms=slow||Math.min(i>6?2100:1500,600+Math.abs(b-a)/H*520),st=performance.now();aim=i;cancelAnimationFrame(ride);
- (function step(now){const k=cl((now-st)/ms);scrollTo(0,mix(a,b,k<.5?2*k*k:1-(-2*k+2)**2/2));if(k<1)ride=requestAnimationFrame(step);else{ride=0;aim=-1;if(down)hop=setTimeout(()=>{if(stepping()&&!ride&&Math.abs(scrollY-stops()[1])<6)rideTo(2,1800)},1500)}})(st)}
-addEventListener('touchstart',e=>{const t=e.touches[0];fy=t.clientY;fx=t.clientX;spent=false;ours=stepping()&&e.touches.length===1&&(ride||scrollY<stops().pop()-4)},{passive:true});
+function rideTo(i,slow){clearTimeout(hop);const down=i===1&&sy()<stops()[1]-6,S=stops(),a=sy(),b=S[i],ms=slow||Math.min(i>6?2100:1500,600+Math.abs(b-a)/H*520),st=performance.now();aim=i;cancelAnimationFrame(ride);
+ (function step(now){const k=cl((now-st)/ms);to(mix(a,b,k<.5?2*k*k:1-(-2*k+2)**2/2));if(k<1)ride=requestAnimationFrame(step);else{ride=0;aim=-1;if(down)hop=setTimeout(()=>{if(stepping()&&!ride&&Math.abs(sy()-stops()[1])<6)rideTo(2,1800)},1500)}})(st)}
+addEventListener('touchstart',e=>{const t=e.touches[0];fy=t.clientY;fx=t.clientX;spent=false;ours=stepping()&&e.touches.length===1&&(ride||(held?V<Vend&&Math.abs(scrollY-BL)<3:sy()<stops().pop()-4))},{passive:true});
 addEventListener('touchmove',e=>{if(!ours||e.touches.length>1)return;
  const dy=fy-e.touches[0].clientY,dx=fx-e.touches[0].clientX,S=stops();
- if(!ride&&!spent&&dy<0&&scrollY<=S[0]+4)return; // already at the very top: leave pull to refresh alone
+ if(!ride&&!spent&&dy<0&&sy()<=S[0]+4)return; // already at the very top: leave pull to refresh alone
  if(e.cancelable)e.preventDefault();
  if(spent||Math.abs(dy)<18||Math.abs(dy)<Math.abs(dx))return;spent=true;
- const at=ride?S[aim]:scrollY;let i=dy>0?S.findIndex(v=>v>at+6):S.findLastIndex((v,j)=>j!==1&&v<at-6);if(i===2&&dy>0)i=3;if(i>=0)rideTo(i)},{passive:false});
+ const at=ride?S[aim]:sy();let i=dy>0?S.findIndex(v=>v>at+6):S.findLastIndex((v,j)=>j!==1&&v<at-6);if(i===2&&dy>0)i=3;if(i>=0)rideTo(i)},{passive:false});
+// held: below the opening the page scrolls as normal. Coming back up lands on the first picture, ready to play again
+addEventListener('scroll',()=>{if(!held||ride)return;const d=scrollY-BL;if(d>2){clearTimeout(hop);V=Vend+d;p=q=V/dive;wake()}else if(V>Vend){V=p=q=0;wake()}clearTimeout(idle);idle=setTimeout(settle,140)},{passive:true});
+// the strip above the opening is only there for the clock: a pull that uncovers it eases back
+function settle(){if(!held||ride||finger||scrollY>=BL-1)return;scrollTo({top:BL,behavior:'smooth'})}
+addEventListener('touchstart',()=>finger=true,{passive:true});for(const e of ['touchend','touchcancel'])addEventListener(e,ev=>{finger=ev.touches.length>0;clearTimeout(idle);idle=setTimeout(settle,140)},{passive:true});
 // Behind the clock Safari only ever draws the part of the page that scrolls, never the pinned scene. So the section behind the scene carries the scene's own top and bottom colours
-let backWas='';function bars(b){const k=short?0:Math.round(b*12)/12,c=v=>`rgb(${v.map((n,i)=>Math.round(mix(n,[31,16,6][i],k)))})`,y=Math.round((scrollY-$('dive').offsetTop)/(H*.2))*H*.2+Hl/2,g=`linear-gradient(${c([235,117,43])} ${y}px,${c([208,95,24])} ${y}px)`;if(g!==backWas)$('dive').style.background=backWas=g}
+let backWas='';function bars(b){const k=short?0:Math.round(b*12)/12,c=v=>`rgb(${v.map((n,i)=>Math.round(mix(n,[31,16,6][i],k)))})`,y=held?BL+Hl/2:Math.round((scrollY-$('dive').offsetTop)/(H*.2))*H*.2+Hl/2,g=`linear-gradient(${c([235,117,43])} ${y}px,${c([208,95,24])} ${y}px)`;if(g!==backWas)$('dive').style.background=backWas=g}
 function draw(now){
  if(p>.015&&now-t0<4600)t0-=90; // scrolling early hurries the opening along
  const t=calm?9:(now-t0)/1000;
  // the lamp: two flickers, then on
  const on=t>.95||(t>.45&&t<.52)||(t>.66&&t<.76),grow=on?(t>.95?cl((t-.95)/.9):.12):0,g=1-(1-grow)**3;
  const lx=ox+P.lamp[0]*s0,ly=oy+P.lamp[1]*s0,far=Math.hypot(W,H);
- $('shade').style.background=g>=1?'none':`radial-gradient(circle at ${lx}px ${ly}px,rgba(26,12,4,${on?0:.9}) ${g*far*.5}px,rgba(26,12,4,${.9*(1-cl((g-.6)/.38))}) ${g*far*1.25+(on?90:0)}px)`;
+ $('shade').style.background=g>=1?'none':`radial-gradient(circle at ${lx}px ${ly+(held?BL:0)}px,rgba(26,12,4,${on?0:.9}) ${g*far*.5}px,rgba(26,12,4,${.9*(1-cl((g-.6)/.38))}) ${g*far*1.25+(on?90:0)}px)`;
  if(t>1.3)root.classList.add('lit');
  // the laptop opens in stop-motion frames while the headline shrinks into place
  const u=cl((t-OPEN)/LID),st=Math.floor(u*13)/13,turn=1-st*st*(3-2*st),up1=io(cl((t-OPEN+.1)/1.25)),shut=u<1,lidOn=t<OPEN+LID;
@@ -1369,7 +1389,7 @@ function draw(now){
 
  // Scaleroom, clipped to the laptop screen until the screen fills the view
  const sw=P.sw*s,sh=P.sh*s,L=X-sw/2,T=Y-sh/2,hw=mix(sw,W,cl((e-.8)/.2)),hs=hw/W;
- const k2=cl((e-.72)/.28);$('win').style.clipPath=T1?(`inset(${Math.max(0,T)}px ${Math.max(0,W-L-sw)}px ${Math.max(0,Hl-T-sh)}px ${Math.max(0,L)}px round ${P.r*s}px)`):e>=1?'none':`inset(${Math.max(0,T)}px ${Math.max(0,W-L-sw)}px ${Math.max(0,Hl-T-sh)}px ${Math.max(0,L)}px round ${P.r*s*(1-e)}px)`;
+ const k2=cl((e-.72)/.28);$('win').style.clipPath=T1?(`inset(${Math.max(held?-BL:0,T)}px ${Math.max(0,W-L-sw)}px ${Math.max(held?-BL:0,Hl-T-sh)}px ${Math.max(0,L)}px round ${P.r*s}px)`):e>=1?'none':`inset(${Math.max(0,T)}px ${Math.max(0,W-L-sw)}px ${Math.max(0,Hl-T-sh)}px ${Math.max(0,L)}px round ${P.r*s*(1-e)}px)`;
  if(T1)$('lapscr').style.transform=`translate(${L}px,${T}px) scale(${sw/963})`;
  const past=(p-1)*dive,more=cl(past-hold,0,extra);
  home.style.transform=`translate(${X-hw/2}px,${mix(T,0,cl((e-.8)/.2))-more}px) scale(${hs})`;
@@ -1429,7 +1449,7 @@ $('board').style.opacity=0;
 }
 function frame(now){if(!P){running=false;return}
  t0=t0||now;
- q=short?0:cl(-$('dive').getBoundingClientRect().top/dive,0,9);
+ q=short?0:cl((held?V:-$('dive').getBoundingClientRect().top)/dive,0,9);
  p=calm||short?q:mix(p,q,.16);if(Math.abs(p-q)<.0004)p=q;
  mx=mix(mx,tx,.07);my=mix(my,ty,.07);
  draw(now);
@@ -1454,14 +1474,14 @@ $('go').onclick=()=>{fold(false);stepping()?rideTo(1):glide($('dive').offsetTop+
 // Once you are below it, the opening folds down to one screen, so scrolling back up lands on it at once.
 // Back at the very top it unfolds again. Nothing on screen moves either time.
 function fold(v){
- if(v===short||!H)return;
+ if(held||v===short||!H)return;
  const next=$('dive').nextElementSibling,was=next.getBoundingClientRect().top;
  short=v;$('dive').style.height=v?Hl+'px':(dive+hold+extra+H*(tall.matches?1.35+OUT:1.1))+'px';
  if(v){scrollBy(0,next.getBoundingClientRect().top-was);p=q=0}
  wake();
 }
-addEventListener('scroll',()=>{clearTimeout(idle);idle=setTimeout(()=>{
- if(!short&&$('dive').getBoundingClientRect().bottom<=0)fold(true);else if(short&&scrollY<=2)fold(false);
+addEventListener('scroll',()=>{if(held)return;clearTimeout(idle);idle=setTimeout(()=>{
+ if(held)return;if(!short&&$('dive').getBoundingClientRect().bottom<=0)fold(true);else if(short&&scrollY<=2)fold(false);
 },coarse?420:160)},{passive:true});
 
 // The scoreboard
@@ -1522,11 +1542,11 @@ function loop(now){
   const d=T-Tc;Tc=calm?T:Tc+Math.max(-dt*4,Math.min(dt*1.5,d*(1-Math.exp(-dt*10))));paint(k,Tc)}
  scrub=requestAnimationFrame(loop)}
 function follow(kind,u){
- if(manual&&Math.abs(scrollY-manual.y)>40){manual=null;if(cur)Tc=cur.kind===kind?Math.min(total(kind),(performance.now()-0)/1e9+Tc):Tc}
+ if(manual&&Math.abs(sy()-manual.y)>40){manual=null;if(cur)Tc=cur.kind===kind?Math.min(total(kind),(performance.now()-0)/1e9+Tc):Tc}
  goal={kind,T:calm?total(kind):cl(u/.9)*total(kind)};
  if(!scrub){was=performance.now();scrub=requestAnimationFrame(loop)}}
 function rest(){manual=null;goal={kind:'list',T:total('list'),rest:true};if(!scrub){was=performance.now();scrub=requestAnimationFrame(loop)}}
-function play(kind){manual={kind,t0:performance.now(),y:scrollY};cur=null;if(!scrub){was=performance.now();scrub=requestAnimationFrame(loop)}}
+function play(kind){manual={kind,t0:performance.now(),y:sy()};cur=null;if(!scrub){was=performance.now();scrub=requestAnimationFrame(loop)}}
 $('slam').onclick=()=>{if(manual)manual.t0=performance.now()-total(manual.kind)*1000};
 $('tList').onclick=()=>play('list');$('tClub').onclick=()=>play('club');
 $('copy').onclick=()=>{
@@ -1538,7 +1558,9 @@ addEventListener('scroll',wake,{passive:true});
 addEventListener('resize',()=>{const w=$('stage').clientWidth;if(w!==W||Math.abs($('stage').clientHeight-Hl)>120)layout()});
 tall.addEventListener('change',layout);
 if(!calm&&matchMedia('(hover:hover)').matches)addEventListener('pointermove',e=>{tx=e.clientX/W*2-1;ty=e.clientY/H*2-1;wake()},{passive:true});
-Promise.all([$('desk'),...document.querySelectorAll(tall.matches?'.lid.phone img':'.lid.wide img')].map(i=>i.decode().catch(()=>{})).concat(document.fonts.ready)).then(()=>{layout();top0()});
+Promise.all([$('desk'),...document.querySelectorAll(tall.matches?'.lid.phone img':'.lid.wide img')].map(i=>i.decode().catch(()=>{})).concat(document.fonts.ready)).then(()=>{layout();top0();if(/[?&]check/.test(location.search)){const b=document.createElement('b');b.className='ver';b.textContent=BUILD+(held?' Safari':' standard');$('stage').append(b)}});
+// the page layout for Safari is set before the first picture shows, so nothing shifts
+layout();
 }
 </script>
 </body>
