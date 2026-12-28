@@ -1151,10 +1151,10 @@ h1,.room h2,.wait h2{text-shadow:0 -1px 0 rgba(255,255,255,.3),0 2px 0 rgba(0,0,
 <main>
 <section class="dive" id="dive" aria-label="Scaleroom">
  <div class="pin"><div class="stage" id="stage">
-  <picture><source media="(max-aspect-ratio:9/10)" srcset="desk-tall3.webp"><img class="desk" id="desk" src="desk.webp" alt="A clay desk with a lamp, a stack of paper, a coffee mug and Scaleroom open on the screen"></picture>
+  <picture><source media="(max-aspect-ratio:9/10)" srcset="desk-tall4.webp"><img class="desk" id="desk" src="desk.webp" alt="A clay desk with a lamp, a stack of paper, a coffee mug and Scaleroom open on the screen"></picture>
   <div class="glow" id="glow1"></div><canvas class="live" id="live1" aria-hidden="true"></canvas>
   <div class="lid wide" aria-hidden="true"><img class="lw" src="lid-wall.webp" alt=""><img class="lf" src="lap0.webp" alt="" style="left:690px;top:1080px"><img class="lf" src="lap1.webp" alt="" style="left:690px;top:1080px"><img class="lf" src="lap2.webp" alt="" style="left:690px;top:1080px"><img class="lf" src="lap3.webp" alt="" style="left:690px;top:1080px"><img class="lf" src="lap4.webp" alt="" style="left:690px;top:1080px"><img class="lf" src="lap5.webp" alt="" style="left:690px;top:1080px"></div>
-  <div class="lid phone" aria-hidden="true"><img class="lf" src="lapt0.webp" alt="" style="left:50px;top:1361px"><img class="lf" src="lapt1.webp" alt="" style="left:50px;top:1361px"><img class="lf" src="lapt2.webp" alt="" style="left:50px;top:1361px"><img class="lf" src="lapt3.webp" alt="" style="left:50px;top:1361px"><img class="lf" src="lapt4.webp" alt="" style="left:50px;top:1361px"><img class="lf" src="lapt5.webp" alt="" style="left:50px;top:1361px"></div>
+  <div class="lid phone" aria-hidden="true"><img class="lf" src="lapv0.webp" alt="" style="left:50px;top:1361px"><img class="lf" src="lapv1.webp" alt="" style="left:50px;top:1361px"><img class="lf" src="lapv2.webp" alt="" style="left:50px;top:1361px"><img class="lf" src="lapv3.webp" alt="" style="left:50px;top:1361px"><img class="lf" src="lapv4.webp" alt="" style="left:50px;top:1361px"><img class="lf" src="lapv5.webp" alt="" style="left:50px;top:1361px"></div>
   <div class="cards" id="cards" aria-hidden="true"></div>
   <div class="win" id="win">
    <div class="home wide" id="homeWide">
@@ -1294,7 +1294,7 @@ const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,io=t=>t<.
 const back=t=>t<=0?0:t>=1?1:1+2.7*(t-1)**3+1.7*(t-1)**2;
 // A reload always starts at the top, never part way down
 try{history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search)}catch{}
-const BL=96,END=110,BUILD='v8';let held=false,V=0,Vend=0,finger=false; // held: iPhone Safari. V: how far the opening has played, in the same pixels as a scroll
+const BL=96,END=110,BUILD='v9';let held=false,V=0,Vend=0,finger=false; // held: iPhone Safari. V: how far the opening has played, in the same pixels as a scroll
 let touched=false;for(const e of ['wheel','touchstart','keydown','pointerdown'])addEventListener(e,()=>touched=true,{once:true,passive:true});
 const top0=()=>{if(!touched)scrollTo(0,held?BL:0)};top0();for(const e of ['load','pageshow'])addEventListener(e,()=>{top0();requestAnimationFrame(top0)});
 for(const [link,to] of [['.join','waitlist'],['.tme','about']])document.querySelector(link).onclick=e=>{e.preventDefault();clearTimeout(hop);cancelAnimationFrame(ride);ride=0;aim=-1;const w=$(to);touched=true;scrollTo(0,w.getBoundingClientRect().top+scrollY);w.focus({preventScroll:true})};
