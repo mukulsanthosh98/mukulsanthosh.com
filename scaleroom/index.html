@@ -17,7 +17,7 @@
 <meta name="twitter:title" content="Scaleroom">
 <meta name="twitter:description" content="Wake up to ads ready to approve. Scaleroom helps with the research, making and checking behind every ad. You decide what runs.">
 <meta name="twitter:image" content="https://mukulsanthosh.com/scaleroom/og.jpg?v=2">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#e5712a">
 <link rel="icon" href="logo.webp">
 <link rel="preload" as="font" type="font/woff2" href="figtree.woff2" crossorigin>
@@ -29,7 +29,9 @@ html,body{margin:0;background:var(--room)}
 body{font:500 17px/1.5 Figtree,system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
 .dive{position:relative}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-@media(max-width:860px){@supports(height:100lvh){.stage{height:100lvh;--sb:calc(100lvh - 100svh)}}}
+.pin{display:contents}
+/* Safari paints its bars a solid colour when something pinned touches the screen edge across most of the width, so on phones the pinned part is narrow and the scene hangs out of it */
+@media(max-width:860px){@supports(height:100lvh){.pin{display:block;position:sticky;top:14px;width:40%;height:calc(100lvh - 28px);margin-bottom:14px}.stage{position:absolute;top:-14px;left:0;width:250%;height:100lvh;--sb:calc(100lvh - 100svh)}}}
 .desk{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;display:block;will-change:transform}
 .lid{position:absolute;left:0;top:0;width:0;height:0;transform-origin:0 0;pointer-events:none}
 .lid img{position:absolute;left:0;top:0;max-width:none;display:block}.lid .lf{opacity:0}.lid.wide .lw{display:none}
@@ -1134,7 +1136,7 @@ h1,.room h2,.wait h2{text-shadow:0 -1px 0 rgba(255,255,255,.3),0 2px 0 rgba(0,0,
 <body><i id="lvh" aria-hidden="true" style="position:absolute;left:0;top:0;width:0;height:100vh;height:100lvh;visibility:hidden;pointer-events:none"></i><i id="svh" aria-hidden="true" style="position:absolute;left:0;top:0;width:0;height:100svh;visibility:hidden;pointer-events:none"></i>
 <main>
 <section class="dive" id="dive" aria-label="Scaleroom">
- <div class="stage" id="stage">
+ <div class="pin"><div class="stage" id="stage">
   <picture><source media="(max-aspect-ratio:9/10)" srcset="desk-tall.webp"><img class="desk" id="desk" src="desk.webp" alt="A clay desk with a lamp, a stack of paper, a coffee mug and Scaleroom open on the screen"></picture>
   <div class="glow" id="glow1"></div><canvas class="live" id="live1" aria-hidden="true"></canvas>
   <div class="lid wide" aria-hidden="true"><img class="lw" src="lid-wall.webp" alt=""><img class="lf" src="lap0.webp" alt="" style="left:690px;top:1080px"><img class="lf" src="lap1.webp" alt="" style="left:690px;top:1080px"><img class="lf" src="lap2.webp" alt="" style="left:690px;top:1080px"><img class="lf" src="lap3.webp" alt="" style="left:690px;top:1080px"><img class="lf" src="lap4.webp" alt="" style="left:690px;top:1080px"><img class="lf" src="lap5.webp" alt="" style="left:690px;top:1080px"></div>
@@ -1173,8 +1175,7 @@ h1,.room h2,.wait h2{text-shadow:0 -1px 0 rgba(255,255,255,.3),0 2px 0 rgba(0,0,
   <div class="say" id="say"><h1><span>Wake up to ads</span><span>ready to approve.</span></h1><p>Research, make, check and approve, all in one room. The prep behind every ad is done for you. You decide what runs.</p></div>
   <button class="pill go" id="go">See inside</button>
   <p class="pill note" id="note"><span class="wide">Sample data from a made-up candle brand.</span><span class="phone">Sample data, made-up candle brand.</span></p>
- </div>
-</section>
+ </div></div></section>
 <div class="nrun" id="nrun"><section class="room night" id="night" data-at="0" aria-labelledby="hN"><div class="sky" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="dawn" aria-hidden="true"></div>
 <img class="moon" id="moon" src="ic-nightly.webp" alt="" width="280" height="280">
 <div class="norb" id="norb" aria-hidden="true"><img src="ic-nightly.webp" alt="" width="280" height="280"><span class="nsun"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
@@ -1290,8 +1291,10 @@ let win4=null,sk=0,adH=0,gapU=0,whyTwo=null,rowB=0,lift=false,TR=[],stepWas=-9,s
 function layout(){
  P=tall.matches?TALL:WIDE;W=$('stage').clientWidth;Hl=$('stage').clientHeight;H=Math.min(Hl,$('svh').offsetHeight||Hl); // on phones the stage is as tall as the screen with the browser bars hidden (Hl); everything is placed inside the part that shows with the bars up (H)
  s0=Math.max(W/P.w,Hl/(P.h-P.wall))*1.012;s1=Math.max(W/P.sw,Hl/P.sh)*1.02;const T0=tall.matches;if(T0){s0=W*.965/P.lap;s1=(W-28)/(584*PU)}
- ox=(W-P.w*s0)/2;oy=Math.min(0,Math.max(Hl-P.h*s0,$('say').offsetTop+$('say').offsetHeight+Math.max(18,H*.03)-P.top*s0));if(T0){const e=$('say');e.style.top='';const y=e.offsetTop,sb=y+e.offsetHeight,lh=(P.base-P.top)*s0,free=H-lh-sb+22;adH=Math.min((W-72)/3*1.25,free-96);if(adH<84)adH=0;
-  gapU=(free-adH)/(adH?4.4:3.4);e.style.top=y+gapU-22+'px';oy=H-gapU*1.4-P.base*s0}
+ ox=(W-P.w*s0)/2;oy=Math.min(0,Math.max(Hl-P.h*s0,$('say').offsetTop+$('say').offsetHeight+Math.max(18,H*.03)-P.top*s0));if(T0){const e=$('say');e.style.top='';const y=e.offsetTop,sb=y+e.offsetHeight,full=(P.base-P.top)*s0;
+  // short screens (browser bars showing): the laptop gives way a little so the three ads always fit
+  s0*=Math.max(.84,Math.min(1,(H-sb+22-198)/full));ox=(W-P.w*s0)/2;const free=H-(P.base-P.top)*s0-sb+22;adH=Math.min((W-72)/3*1.25,free-Math.min(100,Math.max(70,free*.47)));if(adH<76)adH=0;
+  gapU=(free-adH)/(adH?4:3.2);e.style.top=y+gapU-22+'px';oy=H-gapU*(adH?1:1.2)-P.base*s0}
  cx=ox+(P.x+P.sw/2)*s0;cy=oy+(P.y+P.sh/2)*s0;
  $('desk').style.width=P.w+'px';
  // Before the laptop opens the headline is as big as the space between the lamp and the plant allows
@@ -1316,24 +1319,26 @@ function layout(){
   d.className='card';d.style.width=w+'px';d.style.borderWidth=Math.max(4,w*.035)+'px';g.src=c.f+'.webp';g.alt='';d.append(g);$('cards').append(d);
   return{...c,d,w,h:w*(c.f[0]==='p'?.85:1.25),i}});
  // On a short phone screen the pinned ads start below the opening lines instead of over them
- if(tall.matches&&cards.length){const sb=$('say').offsetTop+$('say').offsetHeight,gap=oy+P.top*s0-sb;cards.forEach(c=>{const k=T0?Math.max(1,adH)/c.h:Math.min(1,(gap-30)/c.h);c.w*=k;c.h*=k;c.d.style.width=c.w+'px';c.d.style.borderWidth=Math.max(3,c.w*.035)+'px';c.d.style.display=c.h<84?'none':'';c.y=(sb+gap/2+(T0?4:0))/H})}
+ if(tall.matches&&cards.length){const sb=$('say').offsetTop+$('say').offsetHeight,gap=oy+P.top*s0-sb;cards.forEach(c=>{const k=T0?Math.max(1,adH)/c.h:Math.min(1,(gap-30)/c.h);c.w*=k;c.h*=k;c.d.style.width=c.w+'px';c.d.style.borderWidth=Math.max(3,c.w*.035)+'px';c.d.style.display=c.h<76?'none':'';c.y=(sb+gap/2+(T0?4:0))/H})}
  {const sl=$('slot');put(sl,820,345,584,379);}
  wake();
 }
 // Phones: inside the opening one swipe plays one step and stops on the finished picture. Below it the page scrolls as normal.
-const STOPS=[-1.5,.3,1.8,2.62,3.28,3.97,5.52,6+OUT+.05];let hop=0,ride=0,aim=-1,fy=0,fx=0,spent=false,ours=false;
+const STOPS=[-1.5,.3,1.8,2.62,3.28,3.97,5.52];let hop=0,ride=0,aim=-1,fy=0,fx=0,spent=false,ours=false;
 const stepping=()=>P===TALL&&coarse&&!calm&&!short;
 function stops(){const o=$('dive').offsetTop;return[...STOPS.map(r=>o+dive+r*H),o+$('dive').offsetHeight]}
 // stop 1 (List) is a pause, not a swipe: it moves on to Club by itself
-function rideTo(i,slow){clearTimeout(hop);const down=i===1&&scrollY<stops()[1]-6,S=stops(),a=scrollY,b=S[i],ms=slow||Math.min(1700,650+Math.abs(b-a)/H*520),st=performance.now();aim=i;cancelAnimationFrame(ride);
- (function step(now){const k=cl((now-st)/ms);scrollTo(0,mix(a,b,k<.5?2*k*k:1-(-2*k+2)**2/2));if(k<1)ride=requestAnimationFrame(step);else{ride=0;aim=-1;if(down)hop=setTimeout(()=>{if(stepping()&&!ride&&Math.abs(scrollY-stops()[1])<6)rideTo(2,2200)},1700)}})(st)}
+function rideTo(i,slow){clearTimeout(hop);const down=i===1&&scrollY<stops()[1]-6,S=stops(),a=scrollY,b=S[i],ms=slow||Math.min(i>6?2100:1500,600+Math.abs(b-a)/H*520),st=performance.now();aim=i;cancelAnimationFrame(ride);
+ (function step(now){const k=cl((now-st)/ms);scrollTo(0,mix(a,b,k<.5?2*k*k:1-(-2*k+2)**2/2));if(k<1)ride=requestAnimationFrame(step);else{ride=0;aim=-1;if(down)hop=setTimeout(()=>{if(stepping()&&!ride&&Math.abs(scrollY-stops()[1])<6)rideTo(2,1800)},1500)}})(st)}
 addEventListener('touchstart',e=>{const t=e.touches[0];fy=t.clientY;fx=t.clientX;spent=false;ours=stepping()&&e.touches.length===1&&(ride||scrollY<stops().pop()-4)},{passive:true});
 addEventListener('touchmove',e=>{if(!ours||e.touches.length>1)return;
  const dy=fy-e.touches[0].clientY,dx=fx-e.touches[0].clientX,S=stops();
  if(!ride&&!spent&&dy<0&&scrollY<=S[0]+4)return; // already at the very top: leave pull to refresh alone
  if(e.cancelable)e.preventDefault();
  if(spent||Math.abs(dy)<18||Math.abs(dy)<Math.abs(dx))return;spent=true;
- const at=ride?S[aim]:scrollY,i=dy>0?S.findIndex(v=>v>at+6):S.findLastIndex((v,j)=>j!==1&&v<at-6);if(i>=0)rideTo(i)},{passive:false});
+ const at=ride?S[aim]:scrollY;let i=dy>0?S.findIndex(v=>v>at+6):S.findLastIndex((v,j)=>j!==1&&v<at-6);if(i===2&&dy>0)i=3;if(i>=0)rideTo(i)},{passive:false});
+// Safari's own bars take the page's background colour: brown while the brown steps play, orange again after
+let barWas=0;function bars(b){const n=short?0:Math.round(b*10);if(n===barWas)return;barWas=n;const c=n?`rgb(${mix(229,31,n/10)|0},${mix(113,16,n/10)|0},${mix(42,6,n/10)|0})`:'';root.style.backgroundColor=document.body.style.backgroundColor=c}
 function draw(now){
  if(p>.015&&now-t0<4600)t0-=90; // scrolling early hurries the opening along
  const t=calm?9:(now-t0)/1000;
@@ -1375,7 +1380,7 @@ function draw(now){
  $('board').style.transform=`translate(${mix(from.x,(W-bw*bg)/2,b)}px,${mix(from.y,(win4?win4.y:capH+(H-capH-(W<940?62:56)-bh*bf)/2)+bh*(bf-bg)/2,b)}px) scale(${bs})`;
  // in the picture the board is shorter, so the live one opens downwards as it lifts
  $('board').style.clipPath=b>=.4?'':`inset(0 0 ${Math.max(0,bh-379*bw/584)*(1-cl(b/.4))}px 0 round 34px)`;
- $('board').style.visibility=b>.004?'visible':'';$('dim').style.opacity=b*.96;
+ $('board').style.visibility=b>.004?'visible':'';$('dim').style.opacity=b*.96;if(T1)bars(b);
  $('note').style.visibility=b>.05||past>H*.3?'hidden':'';
 $('board').style.opacity=0;
  // Your morning: step 1 on the scoreboard (the ad to stop), steps 2 to 4 as small scenes, then the winner
@@ -1396,7 +1401,7 @@ $('board').style.opacity=0;
   [...$('mrail').children].forEach((e,i)=>{e.classList.toggle('on',i===s);e.classList.toggle('did',i<s)})}
  $('mcap').style.opacity=cl((b-.55)/.35)*(T1&&(step===1||step===4)?cl((ph-CUT[step-1])/.08):1);$('mrail').style.opacity=cl((b-.55)/.35);
  $('slot').style.visibility=b>.004&&wb>.02?'visible':'';if(b>.004&&!cur&&!manual){cur=setup('list');cur.tick(cur.len);cur.done(true);Tc=total('list')}
- if(b>.5){played=true;if(step===0){if(sub)follow('club',cl((ph-SW)/(CUT[0]-.1-SW)));else rest()}else if(step===4)follow('list',cl((ph-CUT[3]-.06)/(E-CUT[3]-.06)))}
+ if(b>.5){played=true;if(step===0){if(sub)follow('club',cl((ph-SW)/(CUT[0]-.1-SW)));else rest()}else if(step===4)follow('list',Math.min(T1&&!calm?.955:1,cl((ph-CUT[3]-.06)/(E-CUT[3]-.06))))}
  // a pointer comes in and presses Club, so the switch from List is seen
  {const m=$('mcur'),on=!calm&&b>.9&&step===0&&ph>.36&&ph<SW+.1,pr=on&&ph>SW-.07&&ph<SW+.03;
   $('tClub').classList.toggle('press',pr);
