@@ -1137,7 +1137,7 @@ h1,.room h2,.wait h2{text-shadow:0 -1px 0 rgba(255,255,255,.3),0 2px 0 rgba(0,0,
 <main>
 <section class="dive" id="dive" aria-label="Scaleroom">
  <div class="pin"><div class="stage" id="stage">
-  <picture><source media="(max-aspect-ratio:9/10)" srcset="desk-tall.webp"><img class="desk" id="desk" src="desk.webp" alt="A clay desk with a lamp, a stack of paper, a coffee mug and Scaleroom open on the screen"></picture>
+  <picture><source media="(max-aspect-ratio:9/10)" srcset="desk-tall2.webp"><img class="desk" id="desk" src="desk.webp" alt="A clay desk with a lamp, a stack of paper, a coffee mug and Scaleroom open on the screen"></picture>
   <div class="glow" id="glow1"></div><canvas class="live" id="live1" aria-hidden="true"></canvas>
   <div class="lid wide" aria-hidden="true"><img class="lw" src="lid-wall.webp" alt=""><img class="lf" src="lap0.webp" alt="" style="left:690px;top:1080px"><img class="lf" src="lap1.webp" alt="" style="left:690px;top:1080px"><img class="lf" src="lap2.webp" alt="" style="left:690px;top:1080px"><img class="lf" src="lap3.webp" alt="" style="left:690px;top:1080px"><img class="lf" src="lap4.webp" alt="" style="left:690px;top:1080px"><img class="lf" src="lap5.webp" alt="" style="left:690px;top:1080px"></div>
   <div class="lid phone" aria-hidden="true"><img class="lf" src="lapt0.webp" alt="" style="left:50px;top:1361px"><img class="lf" src="lapt1.webp" alt="" style="left:50px;top:1361px"><img class="lf" src="lapt2.webp" alt="" style="left:50px;top:1361px"><img class="lf" src="lapt3.webp" alt="" style="left:50px;top:1361px"><img class="lf" src="lapt4.webp" alt="" style="left:50px;top:1361px"><img class="lf" src="lapt5.webp" alt="" style="left:50px;top:1361px"></div>
@@ -1293,10 +1293,10 @@ function layout(){
  s0=Math.max(W/P.w,Hl/(P.h-P.wall))*1.012;s1=Math.max(W/P.sw,Hl/P.sh)*1.02;const T0=tall.matches;if(T0){s0=W*.965/P.lap;s1=(W-28)/(584*PU)}
  ox=(W-P.w*s0)/2;oy=Math.min(0,Math.max(Hl-P.h*s0,$('say').offsetTop+$('say').offsetHeight+Math.max(18,H*.03)-P.top*s0));if(T0){const e=$('say');e.style.top='';const y=e.offsetTop,sb=y+e.offsetHeight,full=(P.base-P.top)*s0;
   // short screens (browser bars showing): the laptop gives way a little so the three ads always fit
-  s0*=Math.max(.84,Math.min(1,(H-sb+22-198)/full));ox=(W-P.w*s0)/2;const free=H-(P.base-P.top)*s0-sb+22;adH=Math.min((W-72)/3*1.25,free-Math.min(100,Math.max(70,free*.47)));if(adH<76)adH=0;
+  s0*=Math.max(.8,Math.min(1,(H-sb+22-240)/full));ox=(W-P.w*s0)/2;const free=H-(P.base-P.top)*s0-sb+22;adH=Math.min((W-72)/3*1.25,free-Math.min(128,Math.max(70,free*.55)));if(adH<76)adH=0;
   gapU=(free-adH)/(adH?4:3.2);e.style.top=y+gapU-22+'px';oy=H-gapU*(adH?1:1.2)-P.base*s0}
  cx=ox+(P.x+P.sw/2)*s0;cy=oy+(P.y+P.sh/2)*s0;
- $('desk').style.width=P.w+'px';
+ {const d=$('desk'),e=T0?110:0;d.style.width=P.w+2*e+'px';d.style.left=-e+'px';d.style.transformOrigin=e+'px 0'} // the phone picture carries 110 px of extra desk on each side
  // Before the laptop opens the headline is as big as the space between the lamp and the plant allows
  {const T=tall.matches,w=Math.max(...[...h1.children].map(e=>e.offsetWidth)),h=h1.offsetHeight,hi=$('top').offsetHeight,lo=oy+(T?2130:1730)*s0,room=T?W*.93:Math.min(W*.92,2*Math.min(W/2-ox-600*s0,ox+2195*s0-W/2));
   big=Math.max(T?1:1.02,Math.min(room/w,(lo-hi)*.8/h));rise=hi+(lo-hi)*.47-($('say').offsetTop+h1.offsetTop+h/2);
