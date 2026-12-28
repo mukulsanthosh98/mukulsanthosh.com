@@ -18,7 +18,6 @@
 <meta name="twitter:description" content="Wake up to ads ready to approve. Scaleroom helps with the research, making and checking behind every ad. You decide what runs.">
 <meta name="twitter:image" content="https://mukulsanthosh.com/scaleroom/og.jpg?v=2">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#e5712a">
 <link rel="icon" href="logo.webp">
 <link rel="preload" as="font" type="font/woff2" href="figtree.woff2" crossorigin>
 <style>
@@ -26,14 +25,14 @@
 :root{color-scheme:light;--ink:#17100b;--cream:#fdf1e1;--room:#e5712a;--dark:#1a0c04}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--room)}
-.edge{display:none}@media(max-width:860px) and (max-aspect-ratio:9/10){.edge{display:block;position:fixed;left:0;right:0;height:6px;z-index:90;pointer-events:none;background:#eb752b}#edgeT{top:0}#edgeB{bottom:0;background:#d05f18}}
 @media(max-aspect-ratio:9/10){:root{--room:#eb752b}} /* the phone picture's own wall colour, so the browser bars meet it without a line */
 body{font:500 17px/1.5 Figtree,system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
 .dive{position:relative}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .pin{display:contents}
-/* Safari paints its bars a solid colour when something pinned touches the screen edge across most of the width, so on phones the pinned part is narrow and the scene hangs out of it */
-@media(max-width:860px){@supports(height:100lvh){.pin{display:block;position:sticky;top:14px;width:40%;height:calc(100lvh - 28px);margin-bottom:14px}.stage{position:absolute;top:-14px;left:0;width:250%;height:100lvh;--sb:calc(100lvh - 100svh)}}}
+/* Safari swaps the page behind its bars for a flat colour, and keeps it all the way down, when it finds something pinned that is visible and spans about 90% of the screen's width OR height.
+   So on phones the pinned box is hidden and small in both directions, and the visible scene hangs out of it. Never add a full-width or full-height fixed or sticky element here */
+@media(max-width:860px){@supports(height:100lvh){.pin{display:block;visibility:hidden;pointer-events:none;position:sticky;top:30lvh;width:40%;height:40lvh;margin-bottom:30lvh}.stage{visibility:visible;pointer-events:auto;position:absolute;top:-30lvh;left:0;width:250%;height:100lvh;--sb:calc(100lvh - 100svh)}}}
 .desk{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;display:block;will-change:transform}
 .lid{position:absolute;left:0;top:0;width:0;height:0;transform-origin:0 0;pointer-events:none}
 .lid img{position:absolute;left:0;top:0;max-width:none;display:block}.lid .lf{opacity:0}.lid.wide .lw{display:none}
@@ -1136,7 +1135,6 @@ h1,.room h2,.wait h2{text-shadow:0 -1px 0 rgba(255,255,255,.3),0 2px 0 rgba(0,0,
 </style>
 </head>
 <body><i id="lvh" aria-hidden="true" style="position:absolute;left:0;top:0;width:0;height:100vh;height:100lvh;visibility:hidden;pointer-events:none"></i><i id="svh" aria-hidden="true" style="position:absolute;left:0;top:0;width:0;height:100svh;visibility:hidden;pointer-events:none"></i>
-<i class="edge" id="edgeT" aria-hidden="true"></i><i class="edge" id="edgeB" aria-hidden="true"></i>
 <main>
 <section class="dive" id="dive" aria-label="Scaleroom">
  <div class="pin"><div class="stage" id="stage">
@@ -1340,15 +1338,8 @@ addEventListener('touchmove',e=>{if(!ours||e.touches.length>1)return;
  if(e.cancelable)e.preventDefault();
  if(spent||Math.abs(dy)<18||Math.abs(dy)<Math.abs(dx))return;spent=true;
  const at=ride?S[aim]:scrollY;let i=dy>0?S.findIndex(v=>v>at+6):S.findLastIndex((v,j)=>j!==1&&v<at-6);if(i===2&&dy>0)i=3;if(i>=0)rideTo(i)},{passive:false});
-// Safari on iPhone paints its bars from whatever fixed strip touches the screen edge. These two carry the colour of the scene under each edge, so the bars continue the page
-let barB=0,edgeWas='';const edgeT=$('edgeT'),edgeB=$('edgeB'),phoneBars=matchMedia('(max-width:860px) and (max-aspect-ratio:9/10)');
-const EDGE=[['dive'],['night','40,66,116','217,102,48',.76],['.make','47,32,25'],['.talk','47,94,73'],['.pick','225,167,64'],['.lib','153,64,41'],['.chk','27,69,80'],['.about','223,209,189'],['waitlist','232,120,49'],['footer','20,16,13']].map(([k,a,b,at])=>({e:$(k)||document.querySelector(k),a,b,at}));
-function edges(){if(!phoneBars.matches)return;const vh=innerHeight,shade=(c,k)=>c.map((v,i)=>Math.round(mix(v,[31,16,6][i],k))).join(','),k=short?0:Math.round(barB*12)/12;
- const at=(y,low)=>{for(const s of EDGE){const r=s.e.getBoundingClientRect();if(y<r.bottom||s===EDGE[EDGE.length-1]){if(!s.a)return shade(low?[208,95,24]:[235,117,43],k);
-   if(s.e.id==='night'&&s.e.classList.contains('day'))return y>r.top+r.height*s.at?s.b:'225,167,64';return s.b&&y>r.top+r.height*s.at?s.b:s.a}}};
- const a=`rgb(${at(1,0)})`,b=`rgb(${at(vh-2,1)})`;if(a+b===edgeWas)return;edgeWas=a+b;edgeT.style.backgroundColor=a;edgeB.style.backgroundColor=b;root.style.backgroundColor=document.body.style.backgroundColor=a;document.querySelector('meta[name=theme-color]').content=a}
-{let q=0;const go=()=>{q=q||requestAnimationFrame(()=>{q=0;edges()})};addEventListener('scroll',go,{passive:true});addEventListener('resize',go)}
-function bars(b){barB=b;edges()}
+// Behind the clock Safari only ever draws the part of the page that scrolls, never the pinned scene. So the section behind the scene carries the scene's own top and bottom colours
+let backWas='';function bars(b){const k=short?0:Math.round(b*12)/12,c=v=>`rgb(${v.map((n,i)=>Math.round(mix(n,[31,16,6][i],k)))})`,y=Math.round((scrollY-$('dive').offsetTop)/(H*.2))*H*.2+Hl/2,g=`linear-gradient(${c([235,117,43])} ${y}px,${c([208,95,24])} ${y}px)`;if(g!==backWas)$('dive').style.background=backWas=g}
 function draw(now){
  if(p>.015&&now-t0<4600)t0-=90; // scrolling early hurries the opening along
  const t=calm?9:(now-t0)/1000;
