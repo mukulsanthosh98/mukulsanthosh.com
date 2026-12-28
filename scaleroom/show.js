@@ -41,12 +41,21 @@
     }
     g.restore(); g.restore(); return w;
   }
-  function word(g, pre, n, cx, cy, ww, t, t0, gap, wave) {
+  const SEAT = .825;
+  function crown(cx, y, ch, p, rot, sy, c, s) {
+    const cw = Math.min(ch * .5, ch * cl(p.naturalWidth / p.naturalHeight, .5, 1.1) * .82), top = -ch * .532 * sy, q = s > 0 ? ring(s, 24, 6) * .16 : 0, tip = ring(Math.max(0, s), 13, 3.6) * .13 + (1 - c) * -.5, fall = (1 - (inn(c) * .5 + c * .5)) * (y + top + cw);
+    return (g, k) => {
+      const i = IM[k], hh = cw * i.naturalHeight / i.naturalWidth; g.save(); g.translate(cx, y); g.rotate(rot); g.translate(0, top - fall); g.rotate(tip); g.scale(1 + q, 1 - q);
+      if (k === 'crownf') {g.shadowColor = `rgba(40,14,4,${.55 * c})`; g.shadowBlur = cw * .07 * (g.k || 1); g.shadowOffsetY = cw * .035 * (g.k || 1);}
+      g.drawImage(i, -cw / 2, -hh * SEAT, cw, hh); g.restore();
+    };
+  }
+  function word(g, pre, n, cx, cy, ww, t, t0, gap, wave, tall) {
     let x0 = 1e9, x1 = 0, y0 = 1e9, y1 = 0; for (let i = 0; i < n; i++) {const b = A[pre + i].b; x0 = Math.min(x0, b[0]); x1 = Math.max(x1, b[2]); y0 = Math.min(y0, b[1]); y1 = Math.max(y1, b[3]);}
     const s = ww / (x1 - x0), mx = (x0 + x1) / 2, my = (y0 + y1) / 2;
     for (let i = 0; i < n; i++) {
       const a = t0 + i * gap, k = at(t, a, 230); if (k <= 0) continue; const b = A[pre + i].b, sec = (t - a - 230) / 1000, q = sec > 0 ? ring(sec, 26, 7) * .16 : 0;
-      const z = mix(2.5, 1, inn(k) * .35 + k * .65), x = cx + ((b[0] + b[2]) / 2 - mx) * s, y = cy + ((b[1] + b[3]) / 2 - my) * s, hop = wave * Math.max(0, Math.sin((t - a) / 1000 * 5.2 - i * .55)) * at(t, t0 + n * gap + 500, 300);
+      const z = mix(tall ? 1.6 : 2.5, 1, inn(k) * .35 + k * .65), x = cx + ((b[0] + b[2]) / 2 - mx) * s, y = cy + ((b[1] + b[3]) / 2 - my) * s, hop = wave * Math.max(0, Math.sin((t - a) / 1000 * 5.2 - i * .55)) * at(t, t0 + n * gap + 500, 300);
       g.save(); g.globalAlpha = cl(k * 7); if (k >= 1) {g.shadowColor = 'rgba(0,0,0,.5)'; g.shadowBlur = ww * .022; g.shadowOffsetY = ww * .014;}
       sprite(g, pre + i, mix(cx, x, .4 + .6 * k), mix(cy - ww * .28, y, inn(k) * .4 + k * .6) - hop, (b[2] - b[0]) * s * z, (1 - k) * (rnd(i + 3) - .5) * 1.1 + ring(Math.max(0, sec), 17, 5) * .05, 1 + q, 1 - q); g.restore();
     }
@@ -66,7 +75,7 @@
     const S = set(g, 'stage', w, h, 1.06 + .1 * (1 - out(at(t, 250, 1500))) + .05 * at(t, LAST, 2400), 0), px = (x) => S.x + x * S.s, py = (y) => S.y + y * S.s;
     const on = at(t, 420, 90) * (t > 530 && t < 590 ? .35 : 1); g.fillStyle = `rgba(10,5,3,${.86 * (1 - on)})`; g.fillRect(-20, -20, w + 40, h + 40);
     g.globalCompositeOperation = 'lighter';
-    const party = at(t, LAST, 200), ch = tall ? Math.min(h * .4, w * 1.1) : h * .54, cy = tall ? h * .38 : h * .43;
+    const party = at(t, LAST, 200), ch = tall ? Math.min(h * .4, w * 1.1) : h * .54, cy = tall ? h * .4 : h * .485;
     if (party > 0) { // light bursting out from behind the card
       g.save(); g.translate(cx, cy); g.rotate(t / 1000 * .5); const n = 12, far = R * .7; for (let i = 0; i < n; i++) cone(g, 0, 0, far, i % 2 ? .13 : .2, i / n * 6.283, '255,178,84', (i % 2 ? .5 : .75) * party); g.restore();
       glow(g, cx, cy, R * .62, '255,226,160', .85 * (1 - at(t, LAST, 420)));
@@ -81,12 +90,14 @@
     if (f > 0) {
       dust(g, cx, cy + ch * .52, t, 1120, ch * .42, '255,220,170');
       const y = mix(-ch, cy, inn(f) * .55 + f * .45) + ch * .5 * sq + lift, rot = (1 - f) * -.5 + ring(Math.max(0, s2), 9, 2.6) * .07 + .022 * Math.sin(t / 1000 * 1.9) * party;
+      const c = at(t, 1290, 210), s3 = (t - 1500) / 1000, cr = c > 0 && crown(cx, y, ch, d.pic, rot, 1 - sq, c, s3);
+      if (cr) cr(g, 'crown');
       card(g, d.pic, cx, y, ch, {spin: (1 - f) * Math.PI * 4, rot, sx: 1 + sq, sy: 1 - sq, edge: '#c9662a', face: '#f6e8cf', shine: at(t, LAST + 260, 800)});
-      const c = at(t, 1290, 210), s3 = (t - 1500) / 1000; if (c > 0) {const cq = s3 > 0 ? ring(s3, 24, 6) * .18 : 0, cw = ch * .36; g.save(); g.shadowColor = 'rgba(0,0,0,.4)'; g.shadowBlur = 10 * u; g.shadowOffsetY = 4 * u; const kx = ch * .3, ky = -ch * .6, tx = cx + kx * Math.cos(rot) - ky * Math.sin(rot), ty = y + kx * Math.sin(rot) + ky * Math.cos(rot); sprite(g, 'crown', mix(cx, tx, c), mix(-cw, ty, inn(c) * .5 + c * .5) + cw * .3 * cq, cw, .34 * c + ring(Math.max(0, s3), 13, 3.4) * .3 + rot, 1 + cq, 1 - cq); g.restore();}
+      if (cr) cr(g, 'crownf');
     }
-    word(g, 'lfg', 6, cx, wy, tall ? Math.min(w * .86, 560 * u) : Math.min(w * .5, 330 * u), t, L0, G, (tall ? 9 : 6) * u); rain(true);
+    word(g, 'lfg', 6, cx, wy, tall ? Math.min(w * .86, 560 * u) : Math.min(w * .5, 330 * u), t, L0, G, (tall ? 9 : 6) * u, tall); rain(true);
     const q = g.createLinearGradient(0, h - 74 * u, 0, h); q.addColorStop(0, 'rgba(10,5,3,0)'); q.addColorStop(1, 'rgba(10,5,3,.86)'); g.globalAlpha = at(t, LAST, 250); g.fillStyle = q; g.fillRect(-20, h - 74 * u, w + 40, 94 * u); g.globalAlpha = 1;
-    g.restore(); caption(g, w, h, tall ? h * .84 : h - 21 * u, d, at(t, LAST + 120, 320), u * (tall ? 1.05 : 1));
+    g.restore(); caption(g, w, h, tall ? h * .872 : h - 21 * u, d, at(t, LAST + 120, 320), u * (tall ? 1.35 : 1));
     return [cx, cy];
   }
 
@@ -105,10 +116,10 @@
     beams(.34);
     if (drop > 0) {dust(g, lx, ly0 + lw * .55, t, 690, lw * .6, '190,150,140'); g.save(); g.shadowColor = 'rgba(0,0,0,.6)'; g.shadowBlur = 18 * u; g.shadowOffsetY = 8 * u; sprite(g, 'lamp', lx, ly, lw, (1 - drop) * -.4 + ring(Math.max(0, s0), 15, 4) * .1, 1 + lq, 1 - lq); g.restore();
       g.save(); g.globalCompositeOperation = 'lighter'; glow(g, lx, dome, lw * (.9 + .9 * Math.max(0, near)), '255,70,34', lit * (.35 + .5 * Math.max(0, near) ** 3)); glow(g, lx, dome, lw * .35, '255,225,170', lit * .9 * Math.max(0, near) ** 5); glow(g, w / 2, h / 2, R * .7, '255,40,20', lit * .16 * Math.max(0, near) ** 3); g.restore();}
-    word(g, 'stop', 5, w / 2, tall ? h * .72 : h * .735, Math.min(w * .84, 500 * u), t, L0, G, 0);
+    word(g, 'stop', 5, w / 2, tall ? h * .72 : h * .735, Math.min(w * .84, 500 * u), t, L0, G, 0, tall);
     for (let i = 0; i < 16; i++) {const s = (t - LAST) / 1000; if (s <= 0) break; const a = -Math.PI * rnd(i), v = (120 + 230 * rnd(i + 5)) * u; g.fillStyle = ['#5a3a34', '#8c2a1c', '#d8ccbb'][i % 3]; const x = w * .82 + Math.cos(a) * v * s, y = h * .72 + Math.sin(a) * v * s + 420 * u * s * s, z = (3 + 5 * rnd(i + 9)) * u; g.save(); g.translate(x, y); g.rotate(s * 8 + i); rr(g, -z / 2, -z / 2, z, z, z * .3); g.fill(); g.restore();}
     const q = g.createLinearGradient(0, h - 74 * u, 0, h); q.addColorStop(0, 'rgba(6,2,2,0)'); q.addColorStop(1, 'rgba(6,2,2,.9)'); g.globalAlpha = at(t, LAST, 250); g.fillStyle = q; g.fillRect(-20, h - 74 * u, w + 40, 94 * u); g.globalAlpha = 1;
-    g.restore(); caption(g, w, h, tall ? h * .87 : h - 21 * u, d, at(t, LAST + 120, 320), u * (tall ? 1.05 : 1));
+    g.restore(); caption(g, w, h, tall ? h * .89 : h - 21 * u, d, at(t, LAST + 120, 320), u * (tall ? 1.35 : 1));
     return [cx, cy];
   }
 
