@@ -28,7 +28,7 @@
 html,body{margin:0;background:var(--room)}
 body{font:500 17px/1.5 Figtree,system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
 .dive{position:relative}
-.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--dark)}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 @media(max-width:860px){@supports(height:100lvh){.stage{height:100lvh;--sb:calc(100lvh - 100svh)}}}
 .desk{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;display:block;will-change:transform}
 .lid{position:absolute;left:0;top:0;width:0;height:0;transform-origin:0 0;pointer-events:none}
@@ -1108,9 +1108,14 @@ h1,.room h2,.wait h2{text-shadow:0 -1px 0 rgba(255,255,255,.3),0 2px 0 rgba(0,0,
 @media(max-width:600px){.about .cols.shuf{overflow:hidden}}
 @media(max-width:600px){.about .cols.shuf{overflow:clip}}
 @media(max-width:600px){.about .cols.shuf .aih{display:none}.about .cols.shuf .facts li:first-child{border-top:0}}
+/* Format and hook cards: the stack has a fixed box and both cards fill it, so the front card can never differ from the ones behind it */
+@media(max-width:600px){
+.lib .fcol .fwrap,.lib .fwrap{width:calc(var(--ah)*.8);height:var(--ah);perspective:none;align-self:start;flex:none}
+.lib .fwrap .fad,.lib .fwrap .fad.under{position:absolute;inset:0;width:auto;height:auto;aspect-ratio:auto;min-width:0;min-height:0;box-sizing:border-box}
+}
 </style>
 </head>
-<body><i id="lvh" aria-hidden="true" style="position:fixed;left:0;top:0;width:0;height:100vh;height:100lvh;visibility:hidden;pointer-events:none"></i><i id="svh" aria-hidden="true" style="position:fixed;left:0;top:0;width:0;height:100svh;visibility:hidden;pointer-events:none"></i>
+<body><i id="lvh" aria-hidden="true" style="position:absolute;left:0;top:0;width:0;height:100vh;height:100lvh;visibility:hidden;pointer-events:none"></i><i id="svh" aria-hidden="true" style="position:absolute;left:0;top:0;width:0;height:100svh;visibility:hidden;pointer-events:none"></i>
 <main>
 <section class="dive" id="dive" aria-label="Scaleroom">
  <div class="stage" id="stage">
