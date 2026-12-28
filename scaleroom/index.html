@@ -39,7 +39,13 @@ body{font:500 17px/1.5 Figtree,system-ui,sans-serif;color:var(--ink);-webkit-fon
 .held .dive{height:calc(100lvh + 2*var(--bl))!important}
 .held .pin{visibility:visible;pointer-events:auto;position:absolute;top:0;left:0;width:100%;height:100%;margin:0;overflow:hidden}
 .held .stage{top:var(--bl);width:100%;overflow:visible}
-.held .nrun .room.night{height:calc(100lvh + 68px);padding-top:152px} /* starts 68 px higher, under the clock */
+/* Safari draws the page behind its clock and address bar too, so a section must be as tall as the GLASS (screen.height), not 100lvh. --gt and --gb are the parts behind the bars: colour only, no content */
+.held{--gt:62px;--gb:58px;--glass:calc(100lvh + var(--gt) + var(--gb))}
+.held .room:not(.night){min-height:var(--glass);padding-top:calc(26px + var(--gt));padding-bottom:calc(26px + var(--gb))}
+.held .room.chk{padding-top:calc(20px + var(--gt));padding-bottom:calc(18px + var(--gb))}
+.held .wait .head{padding-top:calc(26px + var(--gt))}
+.held .nrun .room.night{height:calc(var(--glass) + 6px);padding-top:calc(90px + var(--gt))} /* the last swipe lands 68 px into it */
+.held .dsk{bottom:var(--gb)}.held .dsk::after{content:"";position:absolute;left:0;right:0;top:100%;height:var(--gb);background:url(nh-desk.webp) center bottom/auto var(--sh);transform:scaleY(-1)}
 .held footer{padding-bottom:148px} /* 38 + END: this part runs behind the address bar */
 .held .dim,.held .shade{inset:calc(-1*var(--bl)) 0}
 .ver{position:absolute;right:12px;bottom:calc(var(--sb,0px) + 14px);z-index:9;padding:3px 9px;border-radius:99px;background:#17100b;color:#fdf1e1;font-size:12px;pointer-events:none}
@@ -1271,7 +1277,7 @@ h1,.room h2,.wait h2{text-shadow:0 -1px 0 rgba(255,255,255,.3),0 2px 0 rgba(0,0,
 </section>
 </main>
 <footer><p><b>Designed and built by Mukul Santhosh</b>Performance Marketer and Creative Strategist | Paid Social</p><p>The candle brand and its numbers are made up.<br>Scaleroom © 2026 Mukul</p></footer>
-<script src="showart.js" defer></script><script src="show.js" defer></script><script src="page.js?v=6" defer></script>
+<script src="showart.js" defer></script><script src="show.js" defer></script><script src="page.js?v=7" defer></script>
 <script src="live.js"></script>
 <script>
 {
@@ -1294,10 +1300,10 @@ const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,io=t=>t<.
 const back=t=>t<=0?0:t>=1?1:1+2.7*(t-1)**3+1.7*(t-1)**2;
 // A reload always starts at the top, never part way down
 try{history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search)}catch{}
-const BL=96,END=110,BUILD='v9';let held=false,V=0,Vend=0,finger=false; // held: iPhone Safari. V: how far the opening has played, in the same pixels as a scroll
+const BL=96,END=110,BUILD='v10';let gt=62,held=false,V=0,Vend=0,finger=false; // held: iPhone Safari. V: how far the opening has played, in the same pixels as a scroll
 let touched=false;for(const e of ['wheel','touchstart','keydown','pointerdown'])addEventListener(e,()=>touched=true,{once:true,passive:true});
 const top0=()=>{if(!touched)scrollTo(0,held?BL:0)};top0();for(const e of ['load','pageshow'])addEventListener(e,()=>{top0();requestAnimationFrame(top0)});
-for(const [link,to] of [['.join','waitlist'],['.tme','about']])document.querySelector(link).onclick=e=>{e.preventDefault();clearTimeout(hop);cancelAnimationFrame(ride);ride=0;aim=-1;const w=$(to);touched=true;scrollTo(0,w.getBoundingClientRect().top+scrollY);w.focus({preventScroll:true})};
+for(const [link,to] of [['.join','waitlist'],['.tme','about']])document.querySelector(link).onclick=e=>{e.preventDefault();clearTimeout(hop);cancelAnimationFrame(ride);ride=0;aim=-1;const w=$(to);touched=true;scrollTo(0,w.getBoundingClientRect().top+scrollY+(held?gt:0));w.focus({preventScroll:true})};
 const OPEN=1.55,LID=1.3,h1=document.querySelector('h1');let big=1,rise=0,lid;
 const alive=DeskLive($('live1'),$('glow1'));
 const coarse=matchMedia('(pointer:coarse)').matches; // on touch screens the fold waits until a flick has fully stopped
@@ -1308,7 +1314,7 @@ function to(v){if(!held)return scrollTo(0,v);V=v;scrollTo(0,BL+Math.max(0,v-Vend
 window.heroK=()=>held?(V>1&&V<Vend?V/Vend:-1):null; // for the scroll mark
 const IPHONE=/iP(hone|od)/.test(navigator.userAgent)&&/Version\/[\d.]+.*Safari\//.test(navigator.userAgent)&&!/CriOS|FxiOS|EdgiOS|OPT\/|DuckDuckGo/.test(navigator.userAgent);
 function layout(){
- {const h=IPHONE&&coarse&&!calm&&tall.matches;if(h!==held){held=h;clockSoon();root.classList.toggle('held',h);short=false;V=p=q=0;top0()}}
+ {const h=IPHONE&&coarse&&!calm&&tall.matches;if(h!==held){held=h;clockSoon();root.classList.toggle('held',h);window.glass=0;if(h){const v=$('lvh').offsetHeight,x=screen.height-v,bars=x>=20&&x<=200?x:120;gt=Math.round(bars*62/120);root.style.setProperty('--gt',gt+'px');root.style.setProperty('--gb',bars-gt+'px');window.glass=v+bars}short=false;V=p=q=0;top0()}}
  const H0=H;P=tall.matches?TALL:WIDE;W=$('stage').clientWidth;Hl=$('stage').clientHeight;H=Math.min(Hl,$('svh').offsetHeight||Hl); // on phones the stage is as tall as the screen with the browser bars hidden (Hl); everything is placed inside the part that shows with the bars up (H)
  s0=Math.max(W/P.w,Hl/(P.h-P.wall))*1.012;s1=Math.max(W/P.sw,Hl/P.sh)*1.02;const T0=tall.matches;if(T0){s0=W*.965/P.lap;s1=(W-28)/(584*PU)}
  ox=(W-P.w*s0)/2;oy=Math.min(0,Math.max(Hl-P.h*s0,$('say').offsetTop+$('say').offsetHeight+Math.max(18,H*.03)-P.top*s0));if(T0){const e=$('say');e.style.top='';const y=e.offsetTop,sb=y+e.offsetHeight,full=(P.base-P.top)*s0;
@@ -1379,7 +1385,7 @@ addEventListener('touchstart',()=>finger=true,{passive:true});for(const e of ['t
 let backWas='';function bars(b){const k=short?0:Math.round(b*12)/12,c=v=>`rgb(${v.map((n,i)=>Math.round(mix(n,[31,16,6][i],k)))})`,y=held?BL+Hl/2:Math.round((scrollY-$('dive').offsetTop)/(H*.2))*H*.2+Hl/2,g=`linear-gradient(${c([235,117,43])} ${y}px,${c([208,95,24])} ${y}px)`;if(g!==backWas)$('dive').style.background=backWas=g}
 // iPhone Safari lays a soft blur behind the clock and tints it with the PAGE's background colour, whatever section is there. So in that mode the page background is the colour of the section under the clock
 // top: a section's colour. low: a second colour from that share of its height down. New section or colour: update this list
-const UNDER=[['dive'],['night','40,66,116','217,102,48',.76],['.make','47,32,25'],['.talk','47,94,73'],['.pick','225,167,64'],['.lib','153,64,41'],['.chk','27,69,80'],['.about','223,209,189'],['waitlist','232,120,49'],['footer','20,16,13']].map(([k,top,low,at])=>({e:$(k)||document.querySelector(k),top:top&&top.split(',').map(Number),low:low&&low.split(',').map(Number),at}));
+const UNDER=[['dive'],['night','40,66,116','217,102,48',.71],['.make','47,32,25'],['.talk','47,94,73'],['.pick','225,167,64'],['.lib','153,64,41'],['.chk','27,69,80'],['.about','223,209,189'],['waitlist','232,120,49'],['footer','20,16,13']].map(([k,top,low,at])=>({e:$(k)||document.querySelector(k),top:top&&top.split(',').map(Number),low:low&&low.split(',').map(Number),at}));
 let clockWas='',clockB=0,clockQ=0;
 function clock(){clockQ=0;if(!held){if(clockWas)clockWas=root.style.backgroundColor=document.body.style.backgroundColor='';return}
  // pulled past the resting end: only then can the background show below the footer

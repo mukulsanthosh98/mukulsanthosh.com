@@ -168,7 +168,7 @@ const seat=()=>{const P=tall.matches?T:D,W=$('waitlist').clientWidth,s=tall.matc
  const im=$('desk2');im.style.width=P.w+'px';im.src=tall.matches?'desk-phone.webp':'desk.webp';im.style.transform=`translate(${x}px,${y}px) scale(${k})`;alive2.place(tall.matches,x,y,k);
  $('keys').hidden=tall.matches;$('keys').style.transform=`translate(${x+850*k}px,${y+1770*k}px) scale(${k})`;
  // On a phone the clay phone runs off the bottom of the section, so the whole section fits one screen
- const cut=tall.matches&&W<=600?Math.min(P.sh*k,Math.max(400,(($('lvh')||$('svh')||{}).offsetHeight||innerHeight)-26-(y+P.y*k))):0;
+ const cut=tall.matches&&W<=600?Math.min(P.sh*k,Math.max(400,(window.glass||($('lvh')||$('svh')||{}).offsetHeight||innerHeight)-26-(y+P.y*k))):0;
  Object.assign($('formbox').style,{left:x+P.x*k-1+'px',top:y+P.y*k-1+'px',width:P.sw*k+2+'px',height:(cut?cut+28:P.sh*k+2)+'px',borderRadius:cut?P.r*k+'px '+P.r*k+'px 0 0':P.r*k+'px'});$('waitlist').style.height=(cut?y+P.y*k+cut+26:y+P.end*k)+'px'};
 document.fonts.ready.then(seat);addEventListener('resize',seat);tall.addEventListener('change',seat);
 // The clay keys go down as you type
