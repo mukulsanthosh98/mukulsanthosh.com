@@ -1,13 +1,14 @@
 // near(el, fn): run fn once, when el is about a screen and a half away
+let LZ=' loading="lazy"';addEventListener('load',()=>LZ='');
 const calmQ=[],near=(el,fn,m='150% 0px')=>{if(!el)return;let did=0;const go=()=>{if(did)return;did=1;o.disconnect();fn()},o=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting))go()},{rootMargin:m});o.observe(el);calmQ.push([el,go])},fetchPic=f=>{const i=new Image();i.src=f;i.decode?.().catch(()=>{});return i};
 {
 const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const seen=(el,cb,at=.35)=>new IntersectionObserver(e=>e.forEach(x=>cb(x.isIntersecting)),{threshold:at}).observe(el);
 
 // Night: one ad built in nine steps while the moon crosses
-const pop=(i,x='')=>`class="pop ${x}" style="--i:${i}`,thumb=(n,x,y,i)=>`<span ${pop(i)}"><img src="ad-${n}.webp" alt=""><em ${pop(i+3)};left:${x}%;top:${y}%"></em></span>`;
+const pop=(i,x='')=>`class="pop ${x}" style="--i:${i}`,thumb=(n,x,y,i)=>`<span ${pop(i)}"><img${LZ} src="ad-${n}.webp" alt=""><em ${pop(i+3)};left:${x}%;top:${y}%"></em></span>`;
 const box=(i,hi,...u)=>`<span ${pop(i,hi?'hi':'')}">${u.map(r=>`<u style="left:${r[0]}%;top:${r[1]}%;width:${r[2]}%;height:${r[3]}%"></u>`).join('')}</span>`;
-const AD='<img class="full" src="ad-pm4.webp" alt="">';
+const AD='<img'+LZ+' class="full" src="ad-pm4.webp" alt="">';
 const STEPS=[
  ['ic-meta','Reads the numbers','Which ads bring people in, and what each one costs.',`<h4>Last week’s ads</h4><div class="bars">${[34,52,96,41].map((h,i)=>`<i ${i===2?'class="hi"':''} style="height:${h}%;--i:${i}"></i>`).join('')}</div>`],
  ['ic-fatigue','Studies your ads','What the good ones have in common.',`<h4>Your best two</h4><div class="trio">${thumb('quiet',61,48,0)}${thumb('rain',50,42,1)}</div><p ${pop(6,'sums')};margin:0">One candle, lit, after dark.</p>`],
@@ -45,7 +46,7 @@ const place=()=>left.forEach((c,i)=>{const d=left.length-1-i;c.style.transform=`
 const deal=()=>{yes=0;ok=[];why=[];busy=false;$('deck').innerHTML=[...ADS].reverse().map(a=>`<div class="ad"><img loading="lazy" src="ad-${a[0]}.webp" alt="Sample candle ad"><p><b>We think:</b> ${a[1]}</p><i></i></div>`).join('');left=[...$('deck').children];place();
  $('choose').hidden=false;$('why').hidden=$('again').hidden=true;$('tally').textContent=''};
 const go=(c,k)=>{setTimeout(()=>{c.style.transform='';c.classList.add('gone-'+k);left.pop();place();busy=false;
- if(!left.length){$('choose').hidden=true;$('again').hidden=false;$('tally').textContent='';$('deck').insertAdjacentHTML('afterbegin',`<div class="sum"><b>${yes?yes+' ready to launch.':'Nothing to launch today.'}</b>${why.length?`<p>${why.length} killed. The next ads will know why: ${[...new Set(why)].join(', ').toLowerCase()}.</p>`:'<p>None killed. The next ads will build on these.</p>'}${yes?`<div class="minis">${ok.map(k=>`<img src="ad-${k}.webp" alt="">`).join('')}</div><div class="send"><button aria-pressed="false" data-s="Waiting in Ads Manager, paused. Your media buyer switches them on.">Send to Ads Manager</button><button aria-pressed="false" data-s="Saved to your Drive folder, each under its ad name.">Put in Drive</button></div><p class="sent" role="status"></p>`:''}</div>`);$('deck').querySelectorAll('.send button').forEach(x=>x.onclick=()=>{x.setAttribute('aria-pressed','true');$('deck').querySelector('.sent').textContent=x.dataset.s})}
+ if(!left.length){$('choose').hidden=true;$('again').hidden=false;$('tally').textContent='';$('deck').insertAdjacentHTML('afterbegin',`<div class="sum"><b>${yes?yes+' ready to launch.':'Nothing to launch today.'}</b>${why.length?`<p>${why.length} killed. The next ads will know why: ${[...new Set(why)].join(', ').toLowerCase()}.</p>`:'<p>None killed. The next ads will build on these.</p>'}${yes?`<div class="minis">${ok.map(k=>`<img${LZ} src="ad-${k}.webp" alt="">`).join('')}</div><div class="send"><button aria-pressed="false" data-s="Waiting in Ads Manager, paused. Your media buyer switches them on.">Send to Ads Manager</button><button aria-pressed="false" data-s="Saved to your Drive folder, each under its ad name.">Put in Drive</button></div><p class="sent" role="status"></p>`:''}</div>`);$('deck').querySelectorAll('.send button').forEach(x=>x.onclick=()=>{x.setAttribute('aria-pressed','true');$('deck').querySelector('.sent').textContent=x.dataset.s})}
  else{$('choose').hidden=false}},650)};
 $('yes').onclick=()=>{if(busy)return;busy=true;const c=left.at(-1);yes++;ok.push(ADS[4-left.length][0]);c.querySelector('i').textContent='Approved';c.classList.add('yes');$('tally').textContent='Approved. It goes on the launch list.';go(c,'yes')};
 const WHY=['Too loud','Wrong look','Seen it before'];
@@ -107,7 +108,7 @@ first();near($('shotad'),()=>['fx-logo','fx-head',...['l2','b0','b1','b2','b3','
 
 // Format library: one candle, drawn live in each format
 const can=(css,c='')=>`<div class="can ${c}" style="${css}"><img src="candle.webp" alt="" width="640" height="761">${c?'<span class="plain"></span>':''}</div>`;
-const pic=n=>`<img class="adimg" src="ad-${n}.webp" alt="">`;
+const pic=n=>`<img${LZ} class="adimg" src="ad-${n}.webp" alt="">`;
 const FORMATS=[
  ['Us vs. them','Use it when people already buy something like it.','#e9c99a',pic('f1')],
  ['Pointer callout','Use it when the details sell the product.','#e9c99a',pic('f2')],
@@ -283,7 +284,7 @@ let last=-1;
 // each helper has eight clay poses; the scroll picks the pose, the place and what it carries
 const M={"a0": [387, 436, 179], "a1": [456, 430, 155], "b0": [365, 442, 181], "b1": [381, 426, 205], "c0": [389, 440, 200], "c1": [458, 527, 286], "a2": [368, 531, 170], "a3": [379, 480, 186], "a4": [432, 533, 147], "a5": [461, 477, 164], "a6": [504, 439, 156], "a7": [392, 512, 197], "b2": [435, 467, 201], "b3": [462, 421, 205], "b4": [424, 520, 272], "b5": [469, 484, 310], "b6": [473, 410, 252], "b7": [454, 528, 230], "c2": [378, 500, 193], "c3": [386, 454, 203], "c4": [554, 504, 163], "c5": [558, 446, 356], "c6": [451, 485, 272], "c7": [487, 600, 259]},im=hp.map(h=>h.querySelector('img')),car=hp.map(h=>{const e=document.createElement('span');e.className='ncar';h.appendChild(e);return e}),card=q('.ncard'),HOME=[-.62,.55,.5],AT=[.1,-.14,.06];
 near(night,()=>{window._nh=Object.keys(M).map(n=>fetchPic('nh-'+n+'.webp'))});
-const tile=(i,t)=>`<img src="fi-${i}.webp" alt="">${t}`,wk=(u,n=7)=>2+Math.floor(u*n)%2,hopf=u=>Math.abs(Math.sin(u*Math.PI*5));
+const tile=(i,t)=>`<img${LZ} src="fi-${i}.webp" alt="">${t}`,wk=(u,n=7)=>2+Math.floor(u*n)%2,hopf=u=>Math.abs(Math.sin(u*Math.PI*5));
 const act=(s,k)=>{const H=[0,1,2].map(()=>({f:1,fr:0,fl:0,c:'',x:0,y:0}));let hit=0;const A=H[0],B=H[1],C=H[2];
  // walk in to the sheet between k0 and k1 with pose pair 2/3
  const inn=(o,k0,k1,c)=>{if(k>=k0&&k<k1){const u=(k-k0)/(k1-k0);o.f=1-u;o.fr=wk(u);o.y=-hopf(u)*.03;if(c)o.c=c;return 1}if(k>=k1)o.f=0;return 0},
