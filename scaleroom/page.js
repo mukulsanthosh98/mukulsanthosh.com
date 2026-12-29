@@ -169,7 +169,17 @@ setW(0);seen($('ideas'),on=>{mshown=on;clearTimeout(mwait);if(on&&!calm)setW(who
 // Waitlist: the form sits in the screen on the desk
 const tall=matchMedia('(max-aspect-ratio:9/10)'),D={w:2688,h:2040,x:861,y:1222,sw:963,sh:521,top:1180,end:2010,r:7},T={w:1216,h:2670,x:403,y:1505,sw:373,sh:821,top:1476,end:2560,r:26};
 const alive2=DeskLive($('live2'),$('glow2'));
-const seat=()=>{const P=tall.matches?T:D,W=$('waitlist').clientWidth,s=tall.matches?Math.min(.8*W,430)/P.sw:Math.max(W/P.w*1.12,innerHeight/1560,560/P.sw),k=Math.max(s,W/P.w),x=W/2-(P.x+P.sw/2)*k,y=Math.min(0,$('head2').offsetHeight+34-P.top*k);
+// Phones: the opening's laptop, seen close, stands on the desk with the form on its screen. Numbers are the pictures' own pixels (build-source/v20-laptop/bake.py)
+const LAP={plate:1625,w:1360,h:1101,x:132,y:861,lid:[139,1167,127],scr:[173,162,960,721],lip:2106};
+const seatLap=()=>{const W=$('waitlist').clientWidth,k=Math.min((W-10)/(LAP.lid[1]-LAP.lid[0]),.62),full=Math.max(window.glass||($('lvh')||{}).offsetHeight||innerHeight),bar=window.glass?58:0,hd=$('head2').offsetHeight,lh=(LAP.h-LAP.lid[2])*k,desk=(LAP.lip-LAP.y-LAP.h)*k,
+  rest=full-bar-hd-lh-desk,gap=Math.max(20,Math.min(88,rest*.44)),H=Math.max(full,hd+gap+lh+desk+36+bar),x=W/2-(LAP.lid[0]+LAP.lid[1])/2*k,y=hd+gap-LAP.lid[2]*k,im=$('desk2'),l=$('lap2');
+ im.style.width=LAP.plate+'px';im.style.transform=`translate(${x-LAP.x*k}px,${y-LAP.y*k}px) scale(${k})`;
+ l.hidden=false;l.style.width=LAP.w+'px';l.style.transform=`translate(${x}px,${y}px) scale(${k})`;
+ Object.assign($('formbox').style,{left:x+LAP.scr[0]*k+'px',top:y+LAP.scr[1]*k+'px',width:LAP.scr[2]*k+'px',height:LAP.scr[3]*k+'px',borderRadius:'4px'});$('waitlist').style.height=H+'px'};
+// both pictures come together, late: until the laptop is ready the form stands on its own cream card, never on a shadow without a laptop
+const lapIn=()=>{const l=$('lap2'),im=$('desk2');if(l.src||!tall.matches)return;l.loading=im.loading='eager';l.src='wait-lap.webp';const d=new Image();d.src='wait-desk.webp';Promise.all([l.decode(),d.decode()]).then(()=>{if(tall.matches){im.src=d.src;$('waitlist').classList.add('up')}}).catch(()=>{})};
+near($('waitlist'),()=>{window.__near2=1;lapIn()});
+const seat=()=>{$('waitlist').classList.toggle('onlap',tall.matches);if(tall.matches){if(!$('waitlist').classList.contains('up'))$('desk2').removeAttribute('src');else $('desk2').src='wait-desk.webp';if(window.__near2)lapIn();return seatLap()}$('lap2').hidden=true;const P=tall.matches?T:D,W=$('waitlist').clientWidth,s=tall.matches?Math.min(.8*W,430)/P.sw:Math.max(W/P.w*1.12,innerHeight/1560,560/P.sw),k=Math.max(s,W/P.w),x=W/2-(P.x+P.sw/2)*k,y=Math.min(0,$('head2').offsetHeight+34-P.top*k);
  const im=$('desk2');im.style.width=P.w+'px';im.src=tall.matches?'desk-phone.webp':'desk.webp';im.style.transform=`translate(${x}px,${y}px) scale(${k})`;alive2.place(tall.matches,x,y,k);
  $('keys').hidden=tall.matches;$('keys').style.transform=`translate(${x+850*k}px,${y+1770*k}px) scale(${k})`;
  // On a phone the clay phone runs off the bottom of the section, so the whole section fits one screen

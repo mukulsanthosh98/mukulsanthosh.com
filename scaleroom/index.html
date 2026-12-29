@@ -248,10 +248,10 @@ html{overflow-anchor:none}
 @media(max-width:860px){.lib .in{grid-template-columns:minmax(0,1fr);gap:28px}.fwrap{width:min(86%,380px);order:1}.when{min-height:5.6em}.fchips{margin-top:0}.lib .ft{display:contents}.lib .fctl{order:2}
  .score canvas{top:236px;height:calc(100% - 236px)}.duel{top:236px;padding-bottom:70px}.duel button{height:auto;width:min(44%,300px);padding:8px;border-radius:17px}.score .hd{gap:14px}}
 .live,.glow{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none}
-.fore{display:none}@media(max-aspect-ratio:9/10){.fore{display:block;position:absolute;left:0;top:0;width:0;height:0;transform-origin:0 0;pointer-events:none;will-change:transform}}
-.fore img{position:absolute;max-width:none;display:block}.fore span{position:absolute;scale:.85;transform-origin:0 0}.fore b{position:absolute;left:989px;top:1629px;width:656px;height:653px;overflow:hidden}.fore .sh{left:50px;top:1240px;width:1465px;height:1240px;opacity:0;transition:opacity .14s linear}.fore b img{left:0;top:0;width:5248px;height:653px;animation:sway 2s steps(8) infinite}@keyframes sway{to{transform:translateX(-5248px)}}
+.fore [hidden]{display:none}html:not(.laid) .stage .desk{visibility:hidden}.room:not(.near) :is(.cf,.cth){background-image:none!important}.fore{display:none}@media(max-aspect-ratio:9/10){.fore{display:block;position:absolute;left:0;top:0;width:0;height:0;transform-origin:0 0;pointer-events:none;will-change:transform}}
+.fore img{position:absolute;max-width:none;display:block}.fore span{position:absolute;scale:.85;transform-origin:0 0}.fore b{position:absolute;left:989px;top:1629px;width:656px;height:653px;overflow:hidden}.fore .sh{left:50px;top:1240px;width:1465px;height:1240px;opacity:0;transition:opacity .14s linear}.lid.phone .lf{width:1360px;height:auto}.fore b .one{left:0;top:0;width:656px;height:653px}.fore b .all{left:0;top:0;width:5248px;height:653px;animation:sway 2s steps(8) infinite}@keyframes sway{to{transform:translateX(-5248px)}}
 .fore i{position:absolute;left:-295px;top:1467px;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(255,226,150,.5),rgba(255,190,90,.2) 36%,rgba(255,170,70,0) 70%);opacity:.6;animation:lampf 3.5s steps(1) infinite}@keyframes lampf{0%{opacity:.6}14%{opacity:.72}28%{opacity:.55}43%{opacity:.68}57%{opacity:.5}71%{opacity:.7}86%{opacity:.62}}
-.fore.off b img,.fore.off i{animation-play-state:paused}@media(prefers-reduced-motion:reduce){.fore b img,.fore i{animation:none}}
+.fore.off b .all,.fore.off i{animation-play-state:paused}@media(prefers-reduced-motion:reduce){.fore b .all,.fore i{animation:none}}
 .glow{border-radius:50%;background:radial-gradient(circle,rgba(255,226,150,.62),rgba(255,190,90,.26) 36%,rgba(255,170,70,0) 70%);opacity:.5}
 .plain{left:20%;top:31%;width:68%;height:49%;background:#d9d9d9;position:absolute}
 @media(max-width:860px){.duel{top:150px}}
@@ -1237,7 +1237,7 @@ h1,.room h2,.wait h2{text-shadow:0 -1px 0 rgba(255,255,255,.3),0 2px 0 rgba(0,0,
 @media(max-width:600px) and (max-height:655px){.pick .lead .nx{display:none}}
 /* phone opening: laptop, camera, one swipe per step */
 #lapscr,#homePhone{display:none!important}
-@media(max-aspect-ratio:9/10){#lapscr{display:block!important;position:absolute;left:0;top:0;transform-origin:0 0;width:963px;height:980px;background:#f8efe0 url(home-m.webp) 50% 0/112.5% auto no-repeat}}
+@media(max-aspect-ratio:9/10){#lapscr{display:block!important;position:absolute;left:0;top:0;transform-origin:0 0;width:963px;height:980px;background:#f8efe0 url(home-s.webp) 50% 0/112.5% auto no-repeat}.hm #lapscr{background-image:url(home-m.webp)}}
 @media(max-aspect-ratio:9/10) and (max-width:600px){#say h1,h1{font-size:min(12.1vw,56px)!important}}
 @media(max-aspect-ratio:9/10){.trows i{width:378px}.trows small{font-size:14px;line-height:1.25}.trows u{min-width:72px;padding:0 14px}.trows em{font-size:18px}}
 @media(max-aspect-ratio:9/10){.trows small{text-wrap:balance}
@@ -1293,6 +1293,22 @@ html:not(.held) .room.cust{padding-top:clamp(16px,calc((var(--vh) - 664px)*.1 + 
 .chk .cslot .ctag:not(.show){scale:.94}
 }
 @media(max-width:380px){.chk .ctag small{display:none}}
+/* "Get it on your desk" on phones, 29 Dec: the form is on the laptop's screen (page.js seatLap), so everything here is sized to that screen */
+@media(max-aspect-ratio:9/10){
+.wait .glow,.wait .live{display:none}.wait .lap2{height:auto}
+.wait .lap2{opacity:0}.wait.up .lap2{opacity:1}.wait .form{background:#f5e9d7;border-radius:12px;padding:0 clamp(16px,4.6vw,30px);align-content:center;color:#17100b}
+.wait.up .form{background:none}.wait .form .big{display:none}
+.wait .form .brand{margin-bottom:clamp(6px,2.4vw,14px)}
+.wait .form label{font-size:16px;line-height:1.25}
+.wait .row{gap:clamp(8px,2.4vw,11px);margin-top:6px}
+.wait .row input{height:46px;font-size:17px;padding:0 18px}.wait .row .pill{height:46px;justify-content:center}
+.wait .form small{display:block;font-size:14px;line-height:1.25;min-height:18px;margin-top:clamp(9px,2.6vw,12px)}
+.wait .thanks b{font-size:23px}.wait .thanks p{margin:3px 0 0;font-size:16px;line-height:1.25}.wait .thanks .tq{margin-top:8px}
+.wait .twho{display:grid;grid-template-columns:1fr 1.25fr;gap:7px;margin-top:7px}.wait .twho button{min-height:40px;padding:0 8px;font-size:15px}
+.wait .tli{display:flex;justify-content:center;height:42px;margin-top:9px;font-size:16px}
+}
+@media(max-aspect-ratio:9/10) and (max-width:380px){.wait .thanks b{font-size:21px}.wait .thanks p{font-size:15.5px;line-height:1.2}.wait .thanks .tq{margin-top:5px}.wait .twho{gap:6px;margin-top:5px}.wait .twho button{min-height:38px}.wait .tli{height:38px;margin-top:7px}}
+@media(max-aspect-ratio:9/10) and (min-width:601px){.wait .form{padding:0 48px}.wait .form .brand{margin-bottom:22px}.wait .form label{font-size:20px}.wait .row{gap:14px;margin-top:10px}.wait .row input,.wait .row .pill{height:58px;font-size:20px}.wait .form small{font-size:17px;margin-top:16px}.wait .thanks b{font-size:32px}.wait .thanks p,.wait .twho button{font-size:18px}.wait .twho button,.wait .tli{min-height:50px}}
 </style>
 </head>
 <body><i id="lvh" aria-hidden="true" style="position:absolute;left:0;top:0;width:0;height:100vh;height:100lvh;visibility:hidden;pointer-events:none"></i><i id="svh" aria-hidden="true" style="position:absolute;left:0;top:0;width:0;height:100svh;visibility:hidden;pointer-events:none"></i>
@@ -1302,13 +1318,13 @@ html:not(.held) .room.cust{padding-top:clamp(16px,calc((var(--vh) - 664px)*.1 + 
   <picture><source media="(max-aspect-ratio:9/10)" srcset="desk-tall7.webp"><img class="desk" id="desk" fetchpriority="high" src="desk.webp" alt="A clay desk with a lamp, a stack of paper, a coffee mug and Scaleroom open on the screen"></picture>
   <div class="glow" id="glow1"></div><canvas class="live" id="live1" aria-hidden="true"></canvas>
   <div class="lid wide" aria-hidden="true"><img loading="lazy" class="lw" src="lid-wall.webp" alt=""><img loading="lazy" class="lf" src="lap0.webp" alt="" style="left:690px;top:1080px"><img loading="lazy" class="lf" src="lap1.webp" alt="" style="left:690px;top:1080px"><img loading="lazy" class="lf" src="lap2.webp" alt="" style="left:690px;top:1080px"><img loading="lazy" class="lf" src="lap3.webp" alt="" style="left:690px;top:1080px"><img loading="lazy" class="lf" src="lap4.webp" alt="" style="left:690px;top:1080px"><img loading="lazy" class="lf" src="lap5.webp" alt="" style="left:690px;top:1080px"></div>
-  <div class="fore" id="back" aria-hidden="true"><b><img loading="lazy" src="ph-plant4.webp" alt=""></b><img loading="lazy" class="sh" src="shz0.webp" alt=""><img loading="lazy" class="sh" src="shz1.webp" alt=""><img loading="lazy" class="sh" src="shz2.webp" alt=""><img loading="lazy" class="sh" src="shz3.webp" alt=""><img loading="lazy" class="sh" src="shz4.webp" alt=""><img loading="lazy" class="sh" src="shz5.webp" alt=""><img loading="lazy" class="sh" src="shz6.webp" alt=""></div>
-  <div class="lid phone" aria-hidden="true"><img loading="lazy" class="lf" src="lapq0.webp" alt="" style="left:50px;top:1361px"><img loading="lazy" class="lf" src="lapq1.webp" alt="" style="left:50px;top:1361px"><img loading="lazy" class="lf" src="lapq2.webp" alt="" style="left:50px;top:1361px"><img loading="lazy" class="lf" src="lapq3.webp" alt="" style="left:50px;top:1361px"><img loading="lazy" class="lf" src="lapq4.webp" alt="" style="left:50px;top:1361px"><img loading="lazy" class="lf" src="lapq5.webp" alt="" style="left:50px;top:1361px"><img loading="lazy" class="lz" src="lapq6.webp" alt="" style="left:50px;top:1361px"></div>
+  <div class="fore" id="back" aria-hidden="true"><b><img loading="lazy" class="one" src="ph-plant1.webp" alt=""><img class="all" data-late="ph-plant4.webp" alt="" hidden></b><img loading="lazy" class="sh" src="shz0.webp" alt=""><img loading="lazy" class="sh" src="shz1.webp" alt=""><img loading="lazy" class="sh" src="shz2.webp" alt=""><img loading="lazy" class="sh" src="shz3.webp" alt=""><img loading="lazy" class="sh" src="shz4.webp" alt=""><img loading="lazy" class="sh" src="shz5.webp" alt=""><img loading="lazy" class="sh" src="shz6.webp" alt=""></div>
+  <div class="lid phone" aria-hidden="true"><img loading="lazy" class="lf" src="lapm0.webp" alt="" style="left:50px;top:1361px"><img loading="lazy" class="lf" src="lapm1.webp" alt="" style="left:50px;top:1361px"><img loading="lazy" class="lf" src="lapm2.webp" alt="" style="left:50px;top:1361px"><img loading="lazy" class="lf" src="lapm3.webp" alt="" style="left:50px;top:1361px"><img loading="lazy" class="lf" src="lapm4.webp" alt="" style="left:50px;top:1361px"><img loading="lazy" class="lf" src="lapq5.webp" alt="" style="left:50px;top:1361px"><img loading="lazy" class="lz" src="lapq6.webp" alt="" style="left:50px;top:1361px"></div>
   <div class="fore" id="fore" aria-hidden="true"><img loading="lazy" src="ph-lamp5.webp" alt="" style="left:-479px;top:1513px"><i id="fglow"></i><img loading="lazy" src="ph-mug2.webp" alt="" style="left:1245px;top:2081px"><span style="left:1305px;top:1842px"><canvas class="live" id="steam"></canvas></span></div>
   <div class="cards" id="cards" aria-hidden="true"></div>
   <div class="win" id="win">
    <div class="home wide" id="homeWide">
-    <img loading="lazy" src="home.webp" srcset="home-m.webp 2000w,home.webp 3024w" sizes="100vw" width="3024" height="2734" alt="Scaleroom home page: today's four steps, member counts, the ad scoreboard and eight rooms">
+    <img id="homeW" sizes="100vw" data-set="home-m.webp 2000w,home.webp 3024w" width="3024" height="2734" alt="Scaleroom home page: today's four steps, member counts, the ad scoreboard and eight rooms">
     <img class="over" id="news" alt=""><i id="slot"></i>
     <button id="bClub" aria-label="Open the Club scoreboard"></button>
     <button id="bPrev" aria-label="Previous headline"></button><button id="bNext" aria-label="Next headline"></button>
@@ -1319,7 +1335,7 @@ html:not(.held) .room.cust{padding-top:clamp(16px,calc((var(--vh) - 664px)*.1 + 
   <div class="dim" id="dim"></div>
   <div class="board" id="board" role="group" aria-label="Ad scoreboard" inert>
    <div class="tabs"><button id="tList" aria-pressed="true">List</button><button id="tClub" aria-pressed="false">Club</button><span>17 to 23 Dec</span></div>
-   <div class="pic" id="pic"><img id="picA" src="ad-quiet.webp" alt=""><b class="no1">No. 1</b><b class="out">OUT</b></div>
+   <div class="pic" id="pic"><img id="picA" data-late="ad-quiet.webp" alt=""><b class="no1">No. 1</b><b class="out">OUT</b></div>
    <div class="rows" id="rows"></div>
    <div class="tip" id="tip"><div><b id="tipT"></b><p id="tipP"></p></div><button class="pill" id="copy">Copy message</button></div>
    <canvas id="slam" hidden></canvas>
@@ -1327,9 +1343,9 @@ html:not(.held) .room.cust{padding-top:clamp(16px,calc((var(--vh) - 664px)*.1 + 
   <div class="trows" id="trows" aria-hidden="true"><i><b>1</b><span><em>Check the numbers</em><small>Welcome list up 98 this week, at $1.87 each.</small></span><u>Open</u></i><i><b>2</b><span><em>Approve or kill 3 ads</em><small>Picked for you out of 4. The rest can wait.</small></span><u>Decide</u></i><i><b>3</b><span><em>Main block</em><small>Fix the winter landing page</small></span><u>Open</u></i><i><b>4</b><span><em>Make ads</em><small>Pick 3 of 15 hooks. The best one gets built tonight.</small></span><u>Pick</u></i></div>
   <div class="mcap" id="mcap" role="status"><b id="mT"></b><span id="mP"></span></div>
   <div class="msc" id="msc" aria-hidden="true">
-   <div class="ms" id="ms2"><figure><img src="ad-pm4.webp" alt=""><b>Approved</b></figure><figure><img src="ad-rain.webp" alt=""><b>Killed</b></figure><figure><img src="ad-gift.webp" alt=""><b>Approved</b></figure></div>
+   <div class="ms" id="ms2"><figure><img data-late="ad-pm4.webp" alt=""><b>Approved</b></figure><figure><img data-late="ad-rain.webp" alt=""><b>Killed</b></figure><figure><img data-late="ad-gift.webp" alt=""><b>Approved</b></figure></div>
    <div class="ms" id="ms3"><p>Today: fix the winter landing page.</p><div class="mwk"><i class="on"><small>Thu</small><b>24</b><span>Pages</span></i><i><small>Fri</small><b>25</b><span>Results</span></i><i><small>Sat</small><b>26</b><span>Off</span></i><i><small>Sun</small><b>27</b><span>Off</span></i><i><small>Mon</small><b>28</b><span>Plan</span></i><i><small>Tue</small><b>29</b><span>Report</span></i><i><small>Wed</small><b>30</b><span>Tests</span></i></div></div>
-   <div class="ms" id="ms4"><div class="mhk"><i>Close the laptop. Light this.</i><i>Work ends when this is lit.</i><i>4 pm. Your hour.</i></div><figure><img src="ad-pm4-b2.webp" alt=""><b>Built tonight</b></figure></div>
+   <div class="ms" id="ms4"><div class="mhk"><i>Close the laptop. Light this.</i><i>Work ends when this is lit.</i><i>4 pm. Your hour.</i></div><figure><img data-late="ad-pm4-b2.webp" alt=""><b>Built tonight</b></figure></div>
   </div>
   <div class="why" id="cap" role="status"><b id="capT"></b><span id="capP"></span></div>
   <i class="mcur" id="mcur" aria-hidden="true"></i>
@@ -1432,19 +1448,78 @@ html:not(.held) .room.cust{padding-top:clamp(16px,calc((var(--vh) - 664px)*.1 + 
 <section class="room about" id="about" tabindex="-1" aria-labelledby="hM"><div class="in">
  <div class="me"><div class="face"><img loading="lazy" decoding="async" src="mukul.webp" width="900" height="900" alt="Mukul Santhosh"></div><div class="fig" id="fig" aria-hidden="true"></div></div>
  <div><h2 id="hM">I built it for my own desk.</h2>
- <div class="cols"><div class="biow"><p class="lead bio">I am a Performance Marketer and Creative Strategist who owns creative strategy and paid social. I plan the funnel, build the landing pages, make the ads, run them on Meta and Google, and measure them with attribution. Business acumen, content production and a taste for good design are added perks I bring to the table.</p></div><div><h3 class="aih">Background</h3><ul class="facts"><li>Over 4 years in paid social and growth</li><li>Founded and ran my own D2C brand</li><li>MSc in Marketing, University of Birmingham</li></ul></div>
+ <div class="cols shuf"><div class="biow"><p class="lead bio">I am a Performance Marketer and Creative Strategist who owns creative strategy and paid social. I plan the funnel, build the landing pages, make the ads, run them on Meta and Google, and measure them with attribution. Business acumen, content production and a taste for good design are added perks I bring to the table.</p></div><div><h3 class="aih">Background</h3><ul class="facts"><li>Over 4 years in paid social and growth</li><li>Founded and ran my own D2C brand</li><li>MSc in Marketing, University of Birmingham</li></ul></div>
  <div><h3 class="aih">Where I use AI</h3><ul class="facts"><li>Research and planning</li><li>Product visuals and video for ads</li><li>Hooks, headlines and variations</li><li>Agents, landing pages and tools</li></ul></div></div>
  <div class="shufn" id="shufn" role="group" aria-label="About cards"></div><div class="links"><a class="pill" href="https://www.linkedin.com/in/mukulsanthosh" target="_blank" rel="noopener">Find me on LinkedIn</a><a class="pill alt" href="https://mukulsanthosh.com" target="_blank" rel="noopener">mukulsanthosh.com</a></div></div>
 </div></section>
 <section class="wait" id="waitlist" tabindex="-1" aria-labelledby="hW"><img loading="lazy" decoding="async" id="desk2" alt="" src="desk.webp"><div class="glow" id="glow2"></div><canvas class="live" id="live2" aria-hidden="true"></canvas><canvas class="live" id="keys" width="1000" height="110" aria-hidden="true"></canvas><div class="head" id="head2"><h2 id="hW">Get it on your desk.</h2><p class="lead">Scaleroom isn’t open yet. Join the list and you’ll get in before everyone else.</p></div>
+ <img class="lap2" id="lap2" alt="" decoding="async" loading="lazy" hidden>
  <div class="form" id="formbox"><form id="form" novalidate><img loading="lazy" decoding="async" class="big" src="ic-nightly.webp" alt="" width="280" height="280"><div class="brand"><img loading="lazy" decoding="async" src="logo.webp" alt="">Scaleroom</div><label for="email">Your email</label>
  <div class="row"><input id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required><button class="pill" id="send">Join the waitlist</button></div>
  <input class="trap" name="company" id="company" tabindex="-1" autocomplete="off" aria-hidden="true"><small id="msg" role="status">Used only to tell you about Scaleroom.</small></form></div>
 </section>
 </main>
 <footer><p><b>Designed and built by Mukul Santhosh</b>Performance Marketer and Creative Strategist | Paid Social</p><p>The candle brand and its numbers are made up.<br>Scaleroom © 2026 Mukul</p></footer>
-<script src="show.js?v=15" defer></script><script src="page.js?v=19" defer></script>
-<script src="live.js?v=15"></script>
+<script src="show.js?v=15" defer></script><script src="page.js?v=20" defer></script>
+<script>
+// The clay desk, kept alive in stop motion: eight frames a second, like a hand-moved set.
+// Every position is in the desk picture's own pixels.
+window.DeskLive = (() => {
+  const FPS = 8, calm = matchMedia('(prefers-reduced-motion:reduce)').matches, plant = new Image();
+  const SPOT = {
+    wide: {x: 1960, y: 1150, w: 728, h: 480, steam: [[2066, 1616, 176, 34, .9], [2100, 1614, 262, 40, 0]], plant: [2156, 1210, 532, 412], lamp: [448, 1352, 520]},
+    tall: {x: 860, y: 1640, w: 300, h: 420, steam: [[972, 2046, 170, 32, .9], [1006, 2046, 262, 38, 0]], lamp: [175, 1715, 420]}
+  };
+  const wob = (a, b) => {const v = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return (v - Math.floor(v)) * 2 - 1;};
+
+  // One ribbon of steam: a soft clay strip that winds upwards, thin at both ends
+  function ribbon(g, [bx, by, tall, wide, off], n) {
+    const N = 26, a = [], b = [], turn = n * .42 + off, high = tall * (1 + .1 * Math.sin(n * .3 + off));
+    for (let i = 0; i <= N; i++) {
+      const u = i / N, x = bx + Math.sin(u * 6.4 - turn) * (9 + 20 * u) + u * 14 * Math.sin(n * .13 + off), y = by - u * high;
+      const half = wide / 2 * Math.sin(Math.PI * Math.min(1, u * .93 + .07)) ** .75 * (1 - .35 * u) * (1 + .09 * wob(i >> 2, n + off));
+      a.push([x - half, y]); b.unshift([x + half, y]);
+    }
+    const path = d => {const p = [...a, ...b]; g.beginPath(); p.forEach(([x, y], i) => {const [q, r] = p[(i + 1) % p.length]; g.quadraticCurveTo(x + d, y, (x + q) / 2 + d, (y + r) / 2);}); g.closePath();};
+    const fade = (c, k) => {const f = g.createLinearGradient(0, by, 0, by - high); f.addColorStop(0, `rgba(${c},0)`); f.addColorStop(.16, `rgba(${c},${k})`); f.addColorStop(.7, `rgba(${c},${k * .85})`); f.addColorStop(1, `rgba(${c},${k * .25})`); return f;};
+    path(3); g.fillStyle = fade('176,74,20', .28); g.fill();
+    path(0); g.fillStyle = fade('255,206,164', .62); g.fill();
+    g.lineWidth = 3; g.lineCap = 'round'; g.strokeStyle = fade('255,240,222', .6); g.beginPath();
+    a.slice(3, -4).forEach(([x, y], i) => g[i ? 'lineTo' : 'moveTo'](x + 5, y)); g.stroke();
+  }
+  // Small puffs that pinch off the top and float away
+  function puffs(g, [bx, by, tall], n) {
+    for (let i = 0; i < 3; i++) {
+      const t = (n + i * 9) % 27, u = t / 27, r = 9 * Math.sin(Math.PI * Math.min(1, u + .12)) * (1 + .12 * wob(i, n)); if (r < 1) continue;
+      const x = bx + 12 + Math.sin(n * .3 + i * 2) * 14 + i * 5, y = by - tall * .98 - u * 74;
+      g.globalAlpha = .55 * (1 - u); g.fillStyle = '#b04a14'; g.beginPath(); g.ellipse(x + 2, y + 2, r, r * .86, 0, 0, 7); g.fill();
+      g.fillStyle = '#ffd3ab'; g.beginPath(); g.ellipse(x, y, r, r * .86, 0, 0, 7); g.fill(); g.globalAlpha = 1;
+    }
+  }
+
+  return function (canvas, glow) {
+    const g = canvas.getContext('2d'); let S = null, n = 0, timer = 0;
+    function tick() {
+      n++; if (!S) return; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, S.w, S.h); g.translate(-S.x, -S.y);
+      if (S.plant && plant.complete && plant.naturalWidth) {const [x, y, w, h] = S.plant, k = (n >> 1) % 8; g.drawImage(plant, k % 4 * w, (k >> 2) * h, w, h, x, y, w, h);}
+      S.steam.forEach(s => ribbon(g, s, n)); puffs(g, S.steam[1], n);
+      const dip = wob(n >> 1, 7) > .86 ? -.3 : 0; glow.style.opacity = calm ? .4 : .5 + .16 * Math.sin(n * .45) + .1 * wob(n, 3) + dip;
+    }
+    plant.addEventListener('load', () => tick());
+    new IntersectionObserver(e => {clearInterval(timer); if (e.at(-1).isIntersecting && !calm) timer = setInterval(() => document.hidden || tick(), 1000 / FPS);}).observe(canvas);
+    return {
+      // x, y, s: where the desk picture sits on the page and how big it is
+      place(tallNow, x, y, s, hide) {
+        const want = SPOT[tallNow ? 'tall' : 'wide']; if (want.plant && !plant.src) plant.src = 'plant.webp';
+        if (S !== want) {S = want; canvas.width = S.w; canvas.height = S.h; const d = S.lamp[2] * 2; glow.style.width = glow.style.height = d + 'px'; tick();}
+        canvas.style.transform = `translate(${x + S.x * s}px,${y + S.y * s}px) scale(${s})`;
+        glow.style.transform = `translate(${x + (S.lamp[0] - S.lamp[2]) * s}px,${y + (S.lamp[1] - S.lamp[2]) * s}px) scale(${s})`;
+        canvas.style.visibility = glow.style.visibility = hide ? 'hidden' : '';
+      }
+    };
+  };
+})();
+</script>
 <script>
 {
 const $=i=>document.getElementById(i),root=document.documentElement;
@@ -1466,7 +1541,7 @@ const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,io=t=>t<.
 const back=t=>t<=0?0:t>=1?1:1+2.7*(t-1)**3+1.7*(t-1)**2;
 // A reload always starts at the top, never part way down
 try{history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search)}catch{}
-const BL=96,END=110,BUILD='v19';let gt=62,held=false,V=0,Vend=0,finger=false; // held: iPhone Safari. V: how far the opening has played, in the same pixels as a scroll
+const BL=96,END=110,BUILD='v20';let gt=62,held=false,V=0,Vend=0,finger=false; // held: iPhone Safari. V: how far the opening has played, in the same pixels as a scroll
 let touched=false;for(const e of ['wheel','touchstart','keydown','pointerdown'])addEventListener(e,()=>touched=true,{once:true,passive:true});
 const top0=()=>{if(!touched)scrollTo(0,held?BL:0)};top0();for(const e of ['load','pageshow'])addEventListener(e,()=>{top0();requestAnimationFrame(top0)});
 for(const [link,to] of [['.join','waitlist'],['.tme','about']])document.querySelector(link).onclick=e=>{e.preventDefault();clearTimeout(hop);cancelAnimationFrame(ride);ride=0;aim=-1;const w=$(to);touched=true;if(to==='about')fold(true); /* the opening folds away first, so the jump is one move */ scrollTo(0,w.getBoundingClientRect().top+scrollY+(held?gt:0));w.focus({preventScroll:true})};
@@ -1511,7 +1586,7 @@ function layout(){
  $('cards').textContent='';
  cards=set.filter(c=>c.s).map((c,i)=>{
   const d=document.createElement('div'),g=new Image(),w=c.s*(tall.matches?W:Math.min(H*1.12,W*.72));
-  d.className='card';d.style.width=w+'px';d.style.borderWidth=Math.max(4,w*.035)+'px';g.src=c.f+'.webp';g.alt='';d.append(g);$('cards').append(d);
+  d.className='card';d.style.width=w+'px';d.style.borderWidth=Math.max(4,w*.035)+'px';g.src=(set===WALLT?c.f.replace('ad-','pin-'):c.f)+'.webp';g.alt='';d.append(g);$('cards').append(d);
   return{...c,d,w,h:w*(c.f[0]==='p'?.85:1.25),i}});
  // On a short phone screen the pinned ads start below the opening lines instead of over them
  if(tall.matches&&cards.length){const sb=$('say').offsetTop+$('say').offsetHeight,gap=oy+P.top*s0-sb;cards.forEach(c=>{const k=T0?Math.max(1,adH)/c.h:Math.min(1,(gap-30)/c.h);c.w*=k;c.h*=k;c.d.style.width=c.w+'px';c.d.style.borderWidth=Math.max(3,c.w*.035)+'px';c.d.style.display=c.h<76?'none':'';c.y=(sb+gap/2+(T0?4:0))/H})}
@@ -1589,7 +1664,7 @@ function draw(now){
  const px=X-(P.x+P.sw/2)*s,py=Y-(P.y+P.sh/2)*s;
  $('desk').style.transform=`translate(${px}px,${py}px) scale(${s})`;
  $('desk').style.visibility=e>=1&&!T1?'hidden':'';if(T1){for(const k of ['back','fore']){$(k).style.transform=$('desk').style.transform;$(k).classList.toggle('off',e>.6)}}if(lidOn||T1)lid.style.transform=$('desk').style.transform;
- alive.place(false,px,py,s,T1||e>=1);
+ if(!T1)alive.place(false,px,py,s,e>=1);else $('live1').style.visibility=$('glow1').style.visibility='hidden';
 
  // Scaleroom, clipped to the laptop screen until the screen fills the view
  const sw=P.sw*s,sh=P.sh*s,L=X-sw/2,T=Y-sh/2,hw=mix(sw,W,cl((e-.8)/.2)),hs=hw/W;
@@ -1764,9 +1839,14 @@ const fitAgain=()=>{if(IPHONE&&(document.hidden||innerWidth<200))return;const w=
 addEventListener('resize',fitAgain);document.addEventListener('visibilitychange',fitAgain);
 tall.addEventListener('change',()=>{if(!(IPHONE&&(document.hidden||innerWidth<200)))layout()});
 if(!calm&&matchMedia('(hover:hover)').matches)addEventListener('pointermove',e=>{tx=e.clientX/W*2-1;ty=e.clientY/H*2-1;wake()},{passive:true});
-Promise.all([$('desk'),...document.querySelectorAll(tall.matches?'.lid.phone img':'.lid.wide img')].map(i=>{i.loading='eager';return i.decode().catch(()=>{})}).concat(document.fonts.ready)).then(()=>{layout();top0();if(/[?&]check/.test(location.search)){const b=document.createElement('b');b.className='ver';$('stage').append(b);note()}});
+const opened=Promise.all([$('desk'),...document.querySelectorAll(tall.matches?'.lid.phone img':'.lid.wide img')].map(i=>{i.loading='eager';return i.decode().catch(()=>{})}).concat(document.fonts.ready)).then(()=>{layout();top0();if(/[?&]check/.test(location.search)){const b=document.createElement('b');b.className='ver';$('stage').append(b);note()}});
 // the page layout for Safari is set before the first picture shows, so nothing shifts
-layout();
+layout();root.classList.add('laid');
+// what the first screen does not show comes after it: when the page has loaded, or at the first touch
+let lateDone=0;const late=()=>{if(lateDone)return;lateDone=1;for(const i of document.querySelectorAll('[data-late]')){const u=i.dataset.late;if(i.hidden){if(!tall.matches)continue;const n=new Image();n.src=u;n.decode().then(()=>{i.src=u;i.hidden=false;i.previousElementSibling.hidden=true}).catch(()=>{})}else if(!i.src)i.src=u}
+ const w=$('homeW');w.srcset=w.dataset.set;w.src='home.webp';
+ if(tall.matches){const h=new Image();h.src='home-m.webp';h.decode().then(()=>root.classList.add('hm')).catch(()=>{});for(const c of document.querySelectorAll('#cards img')){const u=c.src.replace('pin-','ad-'),n=new Image();n.src=u;n.decode().then(()=>c.src=u).catch(()=>{})}}};
+if(!tall.matches)late();else{opened.then(()=>setTimeout(late,1200));for(const e of ['touchstart','wheel','keydown','scroll'])addEventListener(e,late,{once:true,passive:true})}
 }
 </script>
 </body>
