@@ -311,6 +311,63 @@ if(calm)draw(7.999);else{draw(0);new IntersectionObserver(e=>{seen=e[0].isInters
  tabs.forEach((b,i)=>b.onclick=()=>{P0=i;t0=0;draw(i);if(seen&&!raf)raf=requestAnimationFrame(tick)})}
 addEventListener('resize',()=>draw(calm?7.999:P0))}
 
+// Customer research: three things people keep saying, each one turned into a brief and an ad. Runs by itself; a tap picks one
+{const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const PAT=[
+ ['Switching off after work','After work',[['Review','I shut the laptop and <mark>my head is still at work.</mark>'],['Comment','I need something that <mark>tells me the day is over.</mark>'],['Forum thread','Working from home, <mark>I never really clock off.</mark>']],
+  'The work day never feels finished.','People who work from home','Naming that feeling will beat naming the scent.','Everyday problem hook','h3','Laptop shut. Head still at work?'],
+ ['A gift that gets used','Gifts',[['Review','<mark>She lit it</mark> before we got to dessert.'],['Comment','I’m tired of gifts that <mark>end up in a drawer.</mark>'],['Forum thread','What do you bring a host <mark>who’ll really use it?</mark>']],
+  'Most gifts end up in a drawer.','People buying for a host','Showing the moment she lights it will beat showing the jar.','Bold headline','gift','She’ll light it before dessert.'],
+ ['A slow Sunday','Slow days',[['Review','<mark>Rainy Sunday,</mark> candle on, phone away.'],['Comment','It’s <mark>the only hour I sit still</mark> all week.'],['Forum thread','I save mine <mark>for bad weather.</mark>']],
+  'Quiet time is hard to come by.','People who guard their Sundays','A mood will sell better than a scent name.','One scene, one line','rain','Rain outside. Sunday inside.']];
+const notes=$('cnotes'),brief=$('cbrief'),box=$('cad2');
+$('cpat').innerHTML=PAT.map((p,i)=>`<button aria-pressed="false"><b>${i+1}</b><span class="pl">${p[0]}</span><span class="ps">${p[1]}</span></button>`).join('');
+box.innerHTML=PAT.map(p=>`<img src="ad-${p[7]}.webp" width="760" height="950" alt="Sample candle ad: ${p[8]}">`).join('')+'<b>Built from their words</b>';
+const tabs=[...$('cpat').children],ads=[...box.querySelectorAll('img')];let cur=0,tm=[],seen=false,busy=0;
+const at=(ms,f)=>tm.push(setTimeout(f,ms)),stop=()=>{tm.forEach(clearTimeout);tm=[]};
+const N=(p,k)=>`<span>“${p[2][k][1]}”</span><small>${p[2][k][0]}</small>`,B=(p,k)=>`<small>${['The problem','Who it’s for','What we think','Format'][k]}</small>${p[3+k]}`;
+notes.innerHTML=[0,1,2].map(k=>`<p class="on">${N(PAT[0],k)}</p>`).join('')+'<i class="cn">3 people, one idea</i>';notes.classList.add('found');
+brief.innerHTML='<b>Ad brief</b>'+[0,1,2,3].map(k=>`<div class="on${k===2?' hy':''}">${B(PAT[0],k)}</div>`).join('');
+const nt=[...notes.querySelectorAll('p')],bl=[...brief.querySelectorAll('div')];
+const setA=i=>ads.forEach((a,k)=>{a.classList.toggle('on',k===i);a.setAttribute('aria-hidden',k!==i)});
+const press=i=>{cur=i;tabs.forEach((b,k)=>b.setAttribute('aria-pressed',k===i))};
+const full=i=>{const p=PAT[i];press(i);nt.forEach((e,k)=>{e.innerHTML=N(p,k);e.classList.add('on')});bl.forEach((e,k)=>{e.innerHTML=B(p,k);e.classList.add('on')});setA(i);notes.classList.add('found')};
+// one piece at a time leaves and the new one takes its place, so nothing ever stands empty
+const swap=(e,html,ms)=>{at(ms,()=>e.classList.remove('on'));at(ms+230,()=>{e.innerHTML=html;e.offsetWidth;e.classList.add('on')})};
+const play=i=>{stop();const p=PAT[i];press(i);notes.classList.remove('found');
+ // the words land one by one, the repeated idea gets marked, then the brief is written, then the ad is laid down
+ nt.forEach((e,k)=>swap(e,N(p,k),150+k*430));at(1950,()=>notes.classList.add('found'));
+ bl.forEach((e,k)=>swap(e,B(p,k),2900+k*380));at(4900,()=>setA(i));at(9600,()=>play((i+1)%3))};
+full(0);tabs.forEach((b,i)=>b.onclick=()=>calm?full(i):play(i));
+if(!calm)new IntersectionObserver(e=>{const on=e[0].isIntersecting;if(on===seen)return;seen=on;if(on)play(cur);else{stop();full(cur)}},{threshold:.35}).observe($('cust'))}
+
+// The dashboard comes apart as you scroll: it leans back, its four layers part one after another, then it closes again
+{const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,st=$('astack'),track=$('atrack'),scene=$('ascene'),pan=[...$('apan').children];
+const L=[['Your dashboard'],
+ ['Research','#34568f','#4a6fae','#1f3763','#fdf1e1',[['voc','Customer words'],['people','Personas'],['comp','Competitor watch'],['trend','Trend brief'],['library','Format library'],['strat','Weekly plan']]],
+ ['Make','#f0ab3a','#fbcb74','#a96b12','#17100b',[['make','Make an ad'],['chat','Talk to an ad'],['hooks','Hook lab'],['remix','Winner remix'],['kit','Brand kits'],['nightly','Nightly ads']]],
+ ['Check','#33664f','#48846a','#1c4030','#fdf1e1',[['comply','Compliance check'],['policy','Policy check'],['voice','Brand voice'],['rejects','Rejections'],['audit','Page audit'],['decide','Approve ads']]],
+ ['Measure','#3a2a21','#574236','#1a0f09','#fdf1e1',[['meta','Scoreboards'],['kpi','Member count'],['pacing','Budget pacing'],['fatigue','Fatigue watch'],['tests','Test tracker'],['cro','Page tests']]]];
+st.innerHTML=L.map((l,i)=>i?`<div class="alay" style="--a:${l[1]};--t:${l[2]};--ed:${l[3]};--tx:${l[4]}"><i></i><div>${l[5].map(t=>`<span><img src="ly-${t[0]}.webp" alt="" loading="lazy">${t[1]}</span>`).join('')}</div></div>`:'<div class="alay top" style="--ed:#cdb691"><i></i><div></div></div>').reverse().join('')+L.map(l=>`<b class="apill">${l[0]}</b>`).join('');
+const lay=[...st.querySelectorAll('.alay')].reverse(),pill=[...st.querySelectorAll('.apill')];
+if(calm)pan[5].firstElementChild.textContent='All in one place.';
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,io=t=>(t=cl(t))*t*(3-2*t),seg=(k,a,b)=>io((k-a)/(b-a));
+const AX=58,AZ=-25,E=170;let G=92,DX=0,W=0,H=0,sF=1,s=1,pw=[],small=false,was=-1,due=0;
+const size=()=>{W=st.clientWidth;H=st.clientHeight;small=innerWidth<=860;const pad=small?14:44;
+ sF=Math.min(W/1000,(H-pad*2)/633)*(small?1:.98);DX=small?0:-Math.min(56,W*.06);s=Math.min(W/(small?1185:1215),(H-pad*2)/(528+92*4+E+34));G=Math.max(92,Math.min(small?128:104,((H-pad*2)/s-528-E-34)/4));pw=pill.map(p=>[p.offsetWidth,p.offsetHeight]);was=-1;draw()};
+const draw=()=>{due=0;const run=track.offsetHeight-scene.offsetHeight,r=track.getBoundingClientRect();if(!calm&&(r.top>innerHeight||r.bottom<0)&&was>=0)return;
+ const k=calm?.5:run>9?cl(-r.top/run):0;if(k===was)return;was=k;
+ // o: how far open. a: which layer is being shown, 0 the dashboard, 1 to 4 the layers below it
+ const o=calm?1:seg(k,.05,.2)*(1-seg(k,.83,.96)),a=calm?0:k>.8?4*(1-seg(k,.8,.9)):seg(k,.18,.25)+seg(k,.33,.4)+seg(k,.48,.55)+seg(k,.63,.7);
+ const lean=io(o/.75),part=io((o-.12)/.88),ax=AX*lean*Math.PI/180,az=AZ*lean*Math.PI/180,z=mix(sF,s,lean),c=Math.cos(az),n=Math.sin(az),f=Math.cos(ax);
+ const off=i=>cl(i-a+1)*E,mid=(off(0)+off(4))/2,Y=i=>((i-2)*G+off(i)-mid)*z*part;
+ lay.forEach((e,i)=>{e.style.visibility=i&&part<=0?'hidden':'';e.style.transform=`matrix(${z*c},${z*f*n},${-z*n},${z*f*c},${DX*lean},${Y(i)})`});
+ const step=calm?5:k<.15?0:k>=.82?5:k<.33?1:k<.48?2:k<.63?3:4;
+ pill.forEach((p,i)=>{const v=cl((part-.45-i*.07)/.2),x=small?Math.min(W/2-pw[i][0],587*z+6-pw[i][0]):Math.min(W/2+44-pw[i][0],587*z+DX-Math.min(58,pw[i][0]*.45)),y=Y(i)+40*z-pw[i][1]/2;p.style.opacity=v;p.style.transform=`translate(${W/2+x}px,${H/2+y}px) scale(${mix(.7,1,v)})`;p.classList.toggle('on',step===i&&i>0&&step<5)});
+ pan.forEach((p,i)=>p.classList.toggle('on',i===step))};
+size();addEventListener('load',size);document.fonts.ready.then(size);addEventListener('resize',size);
+addEventListener('scroll',()=>{if(!due)due=requestAnimationFrame(draw)},{passive:true});new ResizeObserver(size).observe(st)}
+
 // One height for every section: the tallest one's, or the window's if that is taller. Phones keep each section's own height, fixed.
 {const rooms=[...document.querySelectorAll('.room:not(.night)')];let lw=0;
 const eq=()=>{rooms.forEach(r=>r.style.height='');const hs=rooms.map(r=>Math.ceil(r.getBoundingClientRect().height)),wide=innerWidth>860,m=Math.max(innerHeight,...hs);rooms.forEach((r,i)=>r.style.height=(wide?m:hs[i])+'px');lw=innerWidth};
@@ -318,7 +375,7 @@ eq();addEventListener('load',eq);document.fonts.ready.then(eq);addEventListener(
 
 // The scroll mark: only inside the opening and the agents section, which play as you scroll
 {const m=document.createElement('div');m.id='sgo';m.setAttribute('aria-hidden','true');m.innerHTML='<i></i>';document.body.append(m);
- const secs=['dive','nrun'].map(i=>document.getElementById(i)).filter(Boolean);let tick=0;
+ const secs=['dive','nrun','atrack'].map(i=>document.getElementById(i)).filter(Boolean);let tick=0;
  const upd=()=>{tick=0;const H=innerHeight;const hk=window.heroK?.();let k=hk??-1;if(!(k>=0))for(const s of secs){if(hk!=null&&s.id==='dive')continue;const r=s.getBoundingClientRect(),run=r.height-H;if(run>H*.5&&r.top<=H*.2&&r.bottom>=H*.8){k=Math.min(1,Math.max(0,-r.top/run));break}}
   m.classList.toggle('on',k>=0);if(k>=0){m.firstChild.style.transform=`translateY(${k*54}px)`;m.classList.toggle('end',k>.985)}};
  addEventListener('scroll',()=>{if(!tick)tick=requestAnimationFrame(upd)},{passive:true});addEventListener('heromove',()=>{if(!tick)tick=requestAnimationFrame(upd)});addEventListener('resize',upd);upd()}
