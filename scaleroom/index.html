@@ -250,7 +250,7 @@ html{overflow-anchor:none}
 .live,.glow{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none}
 .fore{display:none}@media(max-aspect-ratio:9/10){.fore{display:block;position:absolute;left:0;top:0;width:0;height:0;transform-origin:0 0;pointer-events:none;will-change:transform}}
 .fore img{position:absolute;max-width:none;display:block}.fore span{position:absolute;scale:.85;transform-origin:0 0}.fore b{position:absolute;left:989px;top:1629px;width:656px;height:653px;overflow:hidden}.fore b img{left:0;top:0;width:5248px;height:653px;animation:sway 2s steps(8) infinite}@keyframes sway{to{transform:translateX(-5248px)}}
-.fore i{position:absolute;left:-245px;top:1527px;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(255,226,150,.5),rgba(255,190,90,.2) 36%,rgba(255,170,70,0) 70%);opacity:.6;animation:lampf 3.5s steps(1) infinite}@keyframes lampf{0%{opacity:.6}14%{opacity:.72}28%{opacity:.55}43%{opacity:.68}57%{opacity:.5}71%{opacity:.7}86%{opacity:.62}}
+.fore i{position:absolute;left:-295px;top:1467px;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(255,226,150,.5),rgba(255,190,90,.2) 36%,rgba(255,170,70,0) 70%);opacity:.6;animation:lampf 3.5s steps(1) infinite}@keyframes lampf{0%{opacity:.6}14%{opacity:.72}28%{opacity:.55}43%{opacity:.68}57%{opacity:.5}71%{opacity:.7}86%{opacity:.62}}
 .fore.off b img,.fore.off i{animation-play-state:paused}@media(prefers-reduced-motion:reduce){.fore b img,.fore i{animation:none}}
 .glow{border-radius:50%;background:radial-gradient(circle,rgba(255,226,150,.62),rgba(255,190,90,.26) 36%,rgba(255,170,70,0) 70%);opacity:.5}
 .plain{left:20%;top:31%;width:68%;height:49%;background:#d9d9d9;position:absolute}
@@ -1270,7 +1270,7 @@ h1,.room h2,.wait h2{text-shadow:0 -1px 0 rgba(255,255,255,.3),0 2px 0 rgba(0,0,
   <div class="lid wide" aria-hidden="true"><img loading="lazy" class="lw" src="lid-wall.webp" alt=""><img loading="lazy" class="lf" src="lap0.webp" alt="" style="left:690px;top:1080px"><img loading="lazy" class="lf" src="lap1.webp" alt="" style="left:690px;top:1080px"><img loading="lazy" class="lf" src="lap2.webp" alt="" style="left:690px;top:1080px"><img loading="lazy" class="lf" src="lap3.webp" alt="" style="left:690px;top:1080px"><img loading="lazy" class="lf" src="lap4.webp" alt="" style="left:690px;top:1080px"><img loading="lazy" class="lf" src="lap5.webp" alt="" style="left:690px;top:1080px"></div>
   <div class="fore" id="back" aria-hidden="true"><b><img loading="lazy" src="ph-plant3.webp" alt=""></b></div>
   <div class="lid phone" aria-hidden="true"><img loading="lazy" class="lf" src="lapz0.webp" alt="" style="left:50px;top:1361px"><img loading="lazy" class="lf" src="lapz1.webp" alt="" style="left:50px;top:1361px"><img loading="lazy" class="lf" src="lapz2.webp" alt="" style="left:50px;top:1361px"><img loading="lazy" class="lf" src="lapz3.webp" alt="" style="left:50px;top:1361px"><img loading="lazy" class="lf" src="lapz4.webp" alt="" style="left:50px;top:1361px"><img loading="lazy" class="lf" src="lapz5.webp" alt="" style="left:50px;top:1361px"><img loading="lazy" class="lz" src="lapz6.webp" alt="" style="left:50px;top:1361px"></div>
-  <div class="fore" id="fore" aria-hidden="true"><img loading="lazy" src="ph-lamp3.webp" alt="" style="left:-319px;top:1620px"><i id="fglow"></i><img loading="lazy" src="ph-mug.webp" alt="" style="left:1245px;top:2161px"><span style="left:1305px;top:1842px"><canvas class="live" id="steam"></canvas></span></div>
+  <div class="fore" id="fore" aria-hidden="true"><img loading="lazy" src="ph-lamp4.webp" alt="" style="left:-479px;top:1513px"><i id="fglow"></i><img loading="lazy" src="ph-mug.webp" alt="" style="left:1245px;top:2161px"><span style="left:1305px;top:1842px"><canvas class="live" id="steam"></canvas></span></div>
   <div class="cards" id="cards" aria-hidden="true"></div>
   <div class="win" id="win">
    <div class="home wide" id="homeWide">
@@ -1417,7 +1417,7 @@ const $=i=>document.getElementById(i),root=document.documentElement;
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,tall=matchMedia('(max-aspect-ratio:9/10)');
 // Where the blank screen and the lamp bulb sit in each desk picture, in picture pixels
 const WIDE={w:2688,h:2040,wall:520,x:861,y:1222,top:1180,sw:963,sh:521,r:7,lamp:[448,1352]};
-const TALL={w:1405,h:3240,x:221,y:1521,top:1479,sw:963,sh:622,r:7,base:2375,lap:1210,lamp:[55,1827]};
+const TALL={w:1405,h:3240,x:221,y:1521,top:1479,sw:963,sh:622,r:7,base:2375,lap:1210,lamp:[5,1767]};
 // The papers on the wall. x, y: centre, as a share of the screen. s: width against the smaller side. a: tilt.
 const WALL=[
  {f:'ad-flash',x:.075,y:.235,s:.158,a:-7},{f:'ad-quiet',x:.185,y:.27,s:.15,a:4},{f:'ad-final',x:.27,y:.49,s:0,a:-3},
@@ -1432,7 +1432,7 @@ const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,io=t=>t<.
 const back=t=>t<=0?0:t>=1?1:1+2.7*(t-1)**3+1.7*(t-1)**2;
 // A reload always starts at the top, never part way down
 try{history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search)}catch{}
-const BL=96,END=110,BUILD='v16';let gt=62,held=false,V=0,Vend=0,finger=false; // held: iPhone Safari. V: how far the opening has played, in the same pixels as a scroll
+const BL=96,END=110,BUILD='v17';let gt=62,held=false,V=0,Vend=0,finger=false; // held: iPhone Safari. V: how far the opening has played, in the same pixels as a scroll
 let touched=false;for(const e of ['wheel','touchstart','keydown','pointerdown'])addEventListener(e,()=>touched=true,{once:true,passive:true});
 const top0=()=>{if(!touched)scrollTo(0,held?BL:0)};top0();for(const e of ['load','pageshow'])addEventListener(e,()=>{top0();requestAnimationFrame(top0)});
 for(const [link,to] of [['.join','waitlist'],['.tme','about']])document.querySelector(link).onclick=e=>{e.preventDefault();clearTimeout(hop);cancelAnimationFrame(ride);ride=0;aim=-1;const w=$(to);touched=true;if(to==='about')fold(true); /* the opening folds away first, so the jump is one move */ scrollTo(0,w.getBoundingClientRect().top+scrollY+(held?gt:0));w.focus({preventScroll:true})};
