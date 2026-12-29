@@ -894,14 +894,12 @@ h1,.room h2,.wait h2{text-shadow:0 -1px 0 rgba(255,255,255,.3),0 2px 0 rgba(0,0,
 .apan b{display:block;font-weight:800;font-size:clamp(26px,2.4vw,36px);line-height:1.05;letter-spacing:-.035em;margin-bottom:8px}
 .apan small{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 .astack{position:relative;height:100%}
-.alay{position:absolute;left:50%;top:50%;width:1000px;height:633px;margin:-316.5px 0 0 -500px;transform-origin:50% 50%;will-change:transform}
-.alay>i,.alay>div{position:absolute;inset:0;border-radius:30px}
-.alay>i{--x:-.42px;--y:.906px;box-shadow:calc(var(--x)*2) calc(var(--y)*2) 0 var(--ed),calc(var(--x)*4) calc(var(--y)*4) 0 var(--ed),calc(var(--x)*6) calc(var(--y)*6) 0 var(--ed),calc(var(--x)*8) calc(var(--y)*8) 0 var(--ed),calc(var(--x)*10) calc(var(--y)*10) 0 var(--ed),calc(var(--x)*12) calc(var(--y)*12) 0 var(--ed),calc(var(--x)*14) calc(var(--y)*14) 0 var(--ed),calc(var(--x)*16) calc(var(--y)*16) 0 var(--ed),calc(var(--x)*18) calc(var(--y)*18) 0 var(--ed),calc(var(--x)*20) calc(var(--y)*20) 0 var(--ed),calc(var(--x)*22) calc(var(--y)*22) 0 var(--ed),calc(var(--x)*24) calc(var(--y)*24) 0 var(--ed),calc(var(--x)*26) calc(var(--y)*26) 0 var(--ed),calc(var(--x)*28) calc(var(--y)*28) 0 var(--ed),calc(var(--x)*70) calc(var(--y)*70) 50px rgba(70,24,0,.34)}
-.alay>div{background:var(--a) url(clay.webp) center/1100px;background-blend-mode:multiply;box-shadow:inset 0 0 0 2px rgba(255,255,255,.16);display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:22px;padding:30px;box-sizing:border-box}
-.alay.top>div{background:#f8efe0 url(home.webp) 50% 0/100% auto no-repeat}
-.alay span{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border-radius:24px;background:var(--t);box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 5px 0 var(--ed);color:var(--tx);font:800 35px/1.02 Figtree,system-ui,sans-serif;letter-spacing:-.03em;text-align:center}
-.alay span img{width:140px;height:140px;object-fit:contain}
-.apill{position:absolute;left:0;top:0;white-space:nowrap;padding:13px 22px 15px;border-radius:99px;font:800 clamp(17px,1.5vw,23px)/1 Figtree,system-ui,sans-serif;letter-spacing:-.02em;color:#fdf1e1;background:#14100d;box-shadow:0 6px 12px rgba(70,24,0,.35);transition:background-color .2s,color .2s}
+.alay{position:absolute;left:50%;top:50%;width:0;height:0;will-change:transform}
+.alive svg{position:absolute;left:0;top:0;overflow:visible}
+.alay .aflat{position:absolute;max-width:none}
+.alive{position:absolute;left:0;top:0}.alive img{position:absolute;left:-500px;top:-321px;width:1000px;height:642px;max-width:none;transform-origin:50% 50%;will-change:transform}
+.alive i{position:absolute;left:-62px;top:-40px;width:124px;height:80px;border-radius:9px;background:rgba(60,18,0,.3);box-shadow:0 0 9px 3px rgba(60,18,0,.3);transform-origin:50% 50%;will-change:transform}
+.apill{will-change:transform,opacity;position:absolute;left:0;top:0;white-space:nowrap;padding:13px 22px 15px;border-radius:99px;font:800 clamp(17px,1.5vw,23px)/1 Figtree,system-ui,sans-serif;letter-spacing:-.02em;color:#fdf1e1;background:#14100d;box-shadow:0 6px 12px rgba(70,24,0,.35);transition:background-color .2s,color .2s}
 .apill.on{background:#fffaf1;color:#17100b}
 @media(max-width:860px){
 .ascene{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;gap:0;padding:26px 20px 22px}
@@ -910,10 +908,19 @@ h1,.room h2,.wait h2{text-shadow:0 -1px 0 rgba(255,255,255,.3),0 2px 0 rgba(0,0,
 .apan{grid-row:3;margin-top:0;height:138px}
 .apan p{font-size:17px;line-height:1.34;max-width:none}.apan b{font-size:26px;margin-bottom:4px}
 .apan small{position:static;clip-path:none;display:block;width:auto;height:auto;margin-top:5px;font-size:15px;line-height:1.3;font-weight:600}
-.alay span{font-size:0;gap:0}.alay span img{width:200px;height:200px}
 .apill{font-size:15px;padding:8px 13px 9px}
 .atrack{height:430vh;height:430svh}}
 @media(prefers-reduced-motion:reduce){.atrack{height:100vh;height:100svh}.apan p{transition:none}}
+
+/* ---- v15, 29 Dec 2026: less work per frame ---- */
+@property --mx{syntax:'<number>';inherits:false;initial-value:0}
+@property --my{syntax:'<number>';inherits:false;initial-value:0}
+@media(hover:hover){.inview h2,.inview .lead,.inview .sheet,.inview .shelf,.inview .wire{will-change:transform}}
+@media(max-aspect-ratio:9/10){.lid.wide{display:none}}@media not all and (max-aspect-ratio:9/10){.lid.phone{display:none}}
+/* until the script has measured the opening, hold its room, so nothing further down counts as near */
+.dive{height:950vh}
+.room:not(.near) :is(.dsk,.dsk::after,.fig,.bk::before){background-image:none!important}.room:not(.near) .bk::before,.room:not(.near) .fig,.room:not(.near) .dsk{background-image:none!important}
+.chk .cwave s{height:100%;will-change:auto}.fig{will-change:transform}
 </style>
 <style id="phone">
 :root{--vh:100vh}@supports(height:100svh){:root{--vh:100svh}}
@@ -1223,7 +1230,7 @@ h1,.room h2,.wait h2{text-shadow:0 -1px 0 rgba(255,255,255,.3),0 2px 0 rgba(0,0,
 @media(max-width:600px) and (max-height:655px){.pick .lead .nx{display:none}}
 /* phone opening: laptop, camera, one swipe per step */
 #lapscr,#homePhone{display:none!important}
-@media(max-aspect-ratio:9/10){#lapscr{display:block!important;position:absolute;left:0;top:0;transform-origin:0 0;width:963px;height:980px;background:#f8efe0 url(home.webp) 50% 0/112.5% auto no-repeat}}
+@media(max-aspect-ratio:9/10){#lapscr{display:block!important;position:absolute;left:0;top:0;transform-origin:0 0;width:963px;height:980px;background:#f8efe0 url(home-m.webp) 50% 0/112.5% auto no-repeat}}
 @media(max-aspect-ratio:9/10) and (max-width:600px){#say h1,h1{font-size:min(12.1vw,56px)!important}}
 @media(max-aspect-ratio:9/10){.trows i{width:378px}.trows small{font-size:14px;line-height:1.25}.trows u{min-width:72px;padding:0 14px}.trows em{font-size:18px}}
 @media(max-aspect-ratio:9/10){.trows small{text-wrap:balance}
@@ -1258,15 +1265,15 @@ h1,.room h2,.wait h2{text-shadow:0 -1px 0 rgba(255,255,255,.3),0 2px 0 rgba(0,0,
 <main>
 <section class="dive" id="dive" aria-label="Scaleroom">
  <div class="pin"><div class="stage" id="stage">
-  <picture><source media="(max-aspect-ratio:9/10)" srcset="desk-tall4.webp"><img class="desk" id="desk" src="desk.webp" alt="A clay desk with a lamp, a stack of paper, a coffee mug and Scaleroom open on the screen"></picture>
+  <picture><source media="(max-aspect-ratio:9/10)" srcset="desk-tall4.webp"><img class="desk" id="desk" fetchpriority="high" src="desk.webp" alt="A clay desk with a lamp, a stack of paper, a coffee mug and Scaleroom open on the screen"></picture>
   <div class="glow" id="glow1"></div><canvas class="live" id="live1" aria-hidden="true"></canvas>
-  <div class="lid wide" aria-hidden="true"><img class="lw" src="lid-wall.webp" alt=""><img class="lf" src="lap0.webp" alt="" style="left:690px;top:1080px"><img class="lf" src="lap1.webp" alt="" style="left:690px;top:1080px"><img class="lf" src="lap2.webp" alt="" style="left:690px;top:1080px"><img class="lf" src="lap3.webp" alt="" style="left:690px;top:1080px"><img class="lf" src="lap4.webp" alt="" style="left:690px;top:1080px"><img class="lf" src="lap5.webp" alt="" style="left:690px;top:1080px"></div>
-  <div class="lid phone" aria-hidden="true"><img class="lf" src="lapv0.webp" alt="" style="left:50px;top:1361px"><img class="lf" src="lapv1.webp" alt="" style="left:50px;top:1361px"><img class="lf" src="lapv2.webp" alt="" style="left:50px;top:1361px"><img class="lf" src="lapv3.webp" alt="" style="left:50px;top:1361px"><img class="lf" src="lapv4.webp" alt="" style="left:50px;top:1361px"><img class="lf" src="lapv5.webp" alt="" style="left:50px;top:1361px"></div>
-  <div class="fore" id="fore" aria-hidden="true"><img src="ph-lamp2.webp" alt="" style="left:-218px;top:1716px"><i id="fglow"></i><b><img src="ph-plant2.webp" alt=""></b></div>
+  <div class="lid wide" aria-hidden="true"><img loading="lazy" class="lw" src="lid-wall.webp" alt=""><img loading="lazy" class="lf" src="lap0.webp" alt="" style="left:690px;top:1080px"><img loading="lazy" class="lf" src="lap1.webp" alt="" style="left:690px;top:1080px"><img loading="lazy" class="lf" src="lap2.webp" alt="" style="left:690px;top:1080px"><img loading="lazy" class="lf" src="lap3.webp" alt="" style="left:690px;top:1080px"><img loading="lazy" class="lf" src="lap4.webp" alt="" style="left:690px;top:1080px"><img loading="lazy" class="lf" src="lap5.webp" alt="" style="left:690px;top:1080px"></div>
+  <div class="lid phone" aria-hidden="true"><img loading="lazy" class="lf" src="lapv0.webp" alt="" style="left:50px;top:1361px"><img loading="lazy" class="lf" src="lapv1.webp" alt="" style="left:50px;top:1361px"><img loading="lazy" class="lf" src="lapv2.webp" alt="" style="left:50px;top:1361px"><img loading="lazy" class="lf" src="lapv3.webp" alt="" style="left:50px;top:1361px"><img loading="lazy" class="lf" src="lapv4.webp" alt="" style="left:50px;top:1361px"><img loading="lazy" class="lf" src="lapv5.webp" alt="" style="left:50px;top:1361px"></div>
+  <div class="fore" id="fore" aria-hidden="true"><img loading="lazy" src="ph-lamp2.webp" alt="" style="left:-218px;top:1716px"><i id="fglow"></i><b><img loading="lazy" src="ph-plant2.webp" alt=""></b></div>
   <div class="cards" id="cards" aria-hidden="true"></div>
   <div class="win" id="win">
    <div class="home wide" id="homeWide">
-    <img src="home.webp" width="3024" height="2734" alt="Scaleroom home page: today's four steps, member counts, the ad scoreboard and eight rooms">
+    <img loading="lazy" src="home.webp" srcset="home-m.webp 2000w,home.webp 3024w" sizes="100vw" width="3024" height="2734" alt="Scaleroom home page: today's four steps, member counts, the ad scoreboard and eight rooms">
     <img class="over" id="news" alt=""><i id="slot"></i>
     <button id="bClub" aria-label="Open the Club scoreboard"></button>
     <button id="bPrev" aria-label="Previous headline"></button><button id="bNext" aria-label="Next headline"></button>
@@ -1299,21 +1306,21 @@ h1,.room h2,.wait h2{text-shadow:0 -1px 0 rgba(255,255,255,.3),0 2px 0 rgba(0,0,
   <p class="pill note" id="note"><span class="wide">Sample data from a made-up candle brand.</span><span class="phone">Sample data, made-up candle brand.</span></p>
  </div></div></section>
 <div class="nrun" id="nrun"><section class="room night" id="night" data-at="0" aria-labelledby="hN"><div class="sky" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="dawn" aria-hidden="true"></div>
-<img class="moon" id="moon" src="ic-nightly.webp" alt="" width="280" height="280">
-<div class="norb" id="norb" aria-hidden="true"><img src="ic-nightly.webp" alt="" width="280" height="280"><span class="nsun"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+<img loading="lazy" decoding="async" class="moon" id="moon" src="ic-nightly.webp" alt="" width="280" height="280">
+<div class="norb" id="norb" aria-hidden="true"><img loading="lazy" decoding="async" src="ic-nightly.webp" alt="" width="280" height="280"><span class="nsun"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
 <div class="dsk" id="dsk" data-s="0" aria-hidden="true">
- <div class="hp ha"><img src="nh-a0.webp" alt="" width="387" height="436"></div>
+ <div class="hp ha"><img loading="lazy" decoding="async" src="nh-a0.webp" alt="" width="387" height="436"></div>
  <div class="ncard"><div class="nin">
-  <div class="nscr"><p><img src="fi-comp.webp" alt=""><span>Competitor ads<i>They show the jar, never the moment.</i></span></p><p><img src="fi-voice.webp" alt=""><span>Their words<i>“She lit it before we got to dessert.”</i></span></p><p><img src="fi-trend.webp" alt=""><span>Trends<i>Small gifts for the host are rising.</i></span></p></div>
+  <div class="nscr"><p><img loading="lazy" decoding="async" src="fi-comp.webp" alt=""><span>Competitor ads<i>They show the jar, never the moment.</i></span></p><p><img loading="lazy" decoding="async" src="fi-voice.webp" alt=""><span>Their words<i>“She lit it before we got to dessert.”</i></span></p><p><img loading="lazy" decoding="async" src="fi-trend.webp" alt=""><span>Trends<i>Small gifts for the host are rising.</i></span></p></div>
   <div class="nbrief"><b>This week’s test</b><p>Angle: a gift she uses that night</p><p>For: people buying a gift</p><p>Format: bold headline</p></div>
-  <img id="nad" src="ad-gift.webp" alt="" width="760" height="950">
+  <img loading="lazy" decoding="async" id="nad" src="ad-gift.webp" alt="" width="760" height="950">
   <div class="ndec"><span>Kill</span><span>Approve</span></div>
   <div class="npost"><span>Lumen Candle Co. <i>Live</i></span><span>Shop now</span></div>
-  <div class="npage"><b>She’ll light it before dessert.</b><img src="candle.webp" alt=""><span class="nbtn">Shop now</span></div>
+  <div class="npage"><b>She’ll light it before dessert.</b><img loading="lazy" decoding="async" src="candle.webp" alt=""><span class="nbtn">Shop now</span></div>
   <div class="nmeas"><b>Cost per sale</b><strong>$14.20</strong><div class="nbar"><i></i></div><p>Goal $18.00</p><em>Lumen Candle Co. sample</em></div>
  </div><span class="nok" id="nok">Checked</span><div class="ntag" id="ntag"></div></div>
- <div class="hp hb"><img src="nh-b0.webp" alt="" width="365" height="442"></div>
- <div class="hp hc"><img src="nh-c0.webp" alt="" width="389" height="440"></div>
+ <div class="hp hb"><img loading="lazy" decoding="async" src="nh-b0.webp" alt="" width="365" height="442"></div>
+ <div class="hp hc"><img loading="lazy" decoding="async" src="nh-c0.webp" alt="" width="389" height="440"></div>
 </div>
 <div class="shift">
  <div class="ntop"><h2 id="hN">The agents prep. You decide.</h2>
@@ -1325,7 +1332,7 @@ h1,.room h2,.wait h2{text-shadow:0 -1px 0 rgba(255,255,255,.3),0 2px 0 rgba(0,0,
   <div class="cin">
    <div class="now" id="now" aria-live="off"></div>
    <div class="sheet" id="sheet"></div>
-   <div class="hand" aria-hidden="true"><img id="tool" alt="" width="280" height="280"></div>
+   <div class="hand" aria-hidden="true"><img loading="lazy" decoding="async" id="tool" alt="" width="280" height="280"></div>
   </div>
  </div>
 </div></section></div>
@@ -1348,7 +1355,7 @@ h1,.room h2,.wait h2{text-shadow:0 -1px 0 rgba(255,255,255,.3),0 2px 0 rgba(0,0,
  </div>
 </div></section>
 <section class="room talk" aria-labelledby="hT"><div class="in">
- <div class="shotad" id="shotad"><img id="adA" src="ad-pm4-s1.webp" width="760" height="950" alt="Sample candle ad: My 4 pm candle"><img id="adB" alt=""><div class="adfx" id="adfx" aria-hidden="true"></div></div>
+ <div class="shotad" id="shotad"><img loading="lazy" decoding="async" id="adA" src="ad-pm4-s1.webp" width="760" height="950" alt="Sample candle ad: My 4 pm candle"><img loading="lazy" decoding="async" id="adB" alt=""><div class="adfx" id="adfx" aria-hidden="true"></div></div>
  <div class="talkhead"><h2 id="hT">Want a change? Say so.</h2><p class="lead">Talk to an ad the way you’d talk to a designer. <b class="psend">Press send</b></p></div>
  <div class="chat" id="tbox"><div class="chd"><span class="cth" id="cth" style="background-image:url(ad-pm4-s1.webp)"></span><div><b>Chat about this ad</b><span>Lumen, My 4 pm candle</span></div><i aria-hidden="true"></i></div><div class="clog" id="clog"><div id="tin"><div id="talk" role="log"><p class="it">What should change on this ad?</p></div></div></div><div class="ccomp"><div class="chips mine" id="chips"></div></div></div>
 </div></section>
@@ -1388,21 +1395,21 @@ h1,.room h2,.wait h2{text-shadow:0 -1px 0 rgba(255,255,255,.3),0 2px 0 rgba(0,0,
  <div class="astack" id="astack" aria-hidden="true"></div>
 </div></div></div></section>
 <section class="room about" id="about" tabindex="-1" aria-labelledby="hM"><div class="in">
- <div class="me"><div class="face"><img src="mukul.webp" width="900" height="900" alt="Mukul Santhosh"></div><div class="fig" id="fig" aria-hidden="true"></div></div>
+ <div class="me"><div class="face"><img loading="lazy" decoding="async" src="mukul.webp" width="900" height="900" alt="Mukul Santhosh"></div><div class="fig" id="fig" aria-hidden="true"></div></div>
  <div><h2 id="hM">I built it for my own desk.</h2>
  <div class="cols"><div class="biow"><p class="lead bio">I am a Performance Marketer and Creative Strategist who owns creative strategy and paid social. I plan the funnel, build the landing pages, make the ads, run them on Meta and Google, and measure them with attribution. Business acumen, content production and a taste for good design are added perks I bring to the table.</p></div><div><h3 class="aih">Background</h3><ul class="facts"><li>Over 3 years in paid social and growth</li><li>Founded and ran my own D2C brand</li><li>MSc in Marketing, University of Birmingham</li></ul></div>
  <div><h3 class="aih">Where I use AI</h3><ul class="facts"><li>Research and planning</li><li>Product visuals and video for ads</li><li>Hooks, headlines and variations</li><li>Agents, landing pages and tools</li></ul></div></div>
  <div class="shufn" id="shufn" role="group" aria-label="About cards"></div><div class="links"><a class="pill" href="https://www.linkedin.com/in/mukulsanthosh" target="_blank" rel="noopener">Find me on LinkedIn</a><a class="pill alt" href="https://mukulsanthosh.com" target="_blank" rel="noopener">mukulsanthosh.com</a></div></div>
 </div></section>
-<section class="wait" id="waitlist" tabindex="-1" aria-labelledby="hW"><img id="desk2" alt="" src="desk.webp"><div class="glow" id="glow2"></div><canvas class="live" id="live2" aria-hidden="true"></canvas><canvas class="live" id="keys" width="1000" height="110" aria-hidden="true"></canvas><div class="head" id="head2"><h2 id="hW">Get it on your desk.</h2><p class="lead">Scaleroom isn’t open yet. Join the list and you’ll get in before everyone else.</p></div>
- <div class="form" id="formbox"><form id="form" novalidate><img class="big" src="ic-nightly.webp" alt="" width="280" height="280"><div class="brand"><img src="logo.webp" alt="">Scaleroom</div><label for="email">Your email</label>
+<section class="wait" id="waitlist" tabindex="-1" aria-labelledby="hW"><img loading="lazy" decoding="async" id="desk2" alt="" src="desk.webp"><div class="glow" id="glow2"></div><canvas class="live" id="live2" aria-hidden="true"></canvas><canvas class="live" id="keys" width="1000" height="110" aria-hidden="true"></canvas><div class="head" id="head2"><h2 id="hW">Get it on your desk.</h2><p class="lead">Scaleroom isn’t open yet. Join the list and you’ll get in before everyone else.</p></div>
+ <div class="form" id="formbox"><form id="form" novalidate><img loading="lazy" decoding="async" class="big" src="ic-nightly.webp" alt="" width="280" height="280"><div class="brand"><img loading="lazy" decoding="async" src="logo.webp" alt="">Scaleroom</div><label for="email">Your email</label>
  <div class="row"><input id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required><button class="pill" id="send">Join the waitlist</button></div>
  <input class="trap" name="company" id="company" tabindex="-1" autocomplete="off" aria-hidden="true"><small id="msg" role="status">Used only to tell you about Scaleroom.</small></form></div>
 </section>
 </main>
 <footer><p><b>Designed and built by Mukul Santhosh</b>Performance Marketer and Creative Strategist | Paid Social</p><p>The candle brand and its numbers are made up.<br>Scaleroom © 2026 Mukul</p></footer>
-<script src="showart.js" defer></script><script src="show.js" defer></script><script src="page.js?v=14" defer></script>
-<script src="live.js"></script>
+<script src="show.js?v=15" defer></script><script src="page.js?v=15" defer></script>
+<script src="live.js?v=15"></script>
 <script>
 {
 const $=i=>document.getElementById(i),root=document.documentElement;
@@ -1424,7 +1431,7 @@ const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,io=t=>t<.
 const back=t=>t<=0?0:t>=1?1:1+2.7*(t-1)**3+1.7*(t-1)**2;
 // A reload always starts at the top, never part way down
 try{history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search)}catch{}
-const BL=96,END=110,BUILD='v14';let gt=62,held=false,V=0,Vend=0,finger=false; // held: iPhone Safari. V: how far the opening has played, in the same pixels as a scroll
+const BL=96,END=110,BUILD='v15';let gt=62,held=false,V=0,Vend=0,finger=false; // held: iPhone Safari. V: how far the opening has played, in the same pixels as a scroll
 let touched=false;for(const e of ['wheel','touchstart','keydown','pointerdown'])addEventListener(e,()=>touched=true,{once:true,passive:true});
 const top0=()=>{if(!touched)scrollTo(0,held?BL:0)};top0();for(const e of ['load','pageshow'])addEventListener(e,()=>{top0();requestAnimationFrame(top0)});
 for(const [link,to] of [['.join','waitlist'],['.tme','about']])document.querySelector(link).onclick=e=>{e.preventDefault();clearTimeout(hop);cancelAnimationFrame(ride);ride=0;aim=-1;const w=$(to);touched=true;scrollTo(0,w.getBoundingClientRect().top+scrollY+(held?gt:0));w.focus({preventScroll:true})};
@@ -1721,7 +1728,7 @@ const fitAgain=()=>{if(IPHONE&&(document.hidden||innerWidth<200))return;const w=
 addEventListener('resize',fitAgain);document.addEventListener('visibilitychange',fitAgain);
 tall.addEventListener('change',()=>{if(!(IPHONE&&(document.hidden||innerWidth<200)))layout()});
 if(!calm&&matchMedia('(hover:hover)').matches)addEventListener('pointermove',e=>{tx=e.clientX/W*2-1;ty=e.clientY/H*2-1;wake()},{passive:true});
-Promise.all([$('desk'),...document.querySelectorAll(tall.matches?'.lid.phone img':'.lid.wide img')].map(i=>i.decode().catch(()=>{})).concat(document.fonts.ready)).then(()=>{layout();top0();if(/[?&]check/.test(location.search)){const b=document.createElement('b');b.className='ver';$('stage').append(b);note()}});
+Promise.all([$('desk'),...document.querySelectorAll(tall.matches?'.lid.phone img':'.lid.wide img')].map(i=>{i.loading='eager';return i.decode().catch(()=>{})}).concat(document.fonts.ready)).then(()=>{layout();top0();if(/[?&]check/.test(location.search)){const b=document.createElement('b');b.className='ver';$('stage').append(b);note()}});
 // the page layout for Safari is set before the first picture shows, so nothing shifts
 layout();
 }

@@ -1,3 +1,5 @@
+// near(el, fn): run fn once, when el is about a screen and a half away
+const calmQ=[],near=(el,fn,m='150% 0px')=>{if(!el)return;let did=0;const go=()=>{if(did)return;did=1;o.disconnect();fn()},o=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting))go()},{rootMargin:m});o.observe(el);calmQ.push([el,go])},fetchPic=f=>{const i=new Image();i.src=f;i.decode?.().catch(()=>{});return i};
 {
 const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const seen=(el,cb,at=.35)=>new IntersectionObserver(e=>e.forEach(x=>cb(x.isIntersecting)),{threshold:at}).observe(el);
@@ -40,7 +42,7 @@ let shown=false;tools.forEach((t,i)=>t.onclick=()=>{rest=true;clearTimeout(timer
 const ADS=[['rain','A mood sells better than a scent name.'],['final','A louder sale gets more clicks.'],['pm4','Buyers’ own words beat ours.'],['quiet','Calm ads did well for you, so this one is calm.']];
 let left,yes,why,busy,ok;
 const place=()=>left.forEach((c,i)=>{const d=left.length-1-i;c.style.transform=`translate(${d*9}px,${d*-10}px) rotate(${d*2.6}deg)`;c.inert=d>0});
-const deal=()=>{yes=0;ok=[];why=[];busy=false;$('deck').innerHTML=[...ADS].reverse().map(a=>`<div class="ad"><img src="ad-${a[0]}.webp" alt="Sample candle ad"><p><b>We think:</b> ${a[1]}</p><i></i></div>`).join('');left=[...$('deck').children];place();
+const deal=()=>{yes=0;ok=[];why=[];busy=false;$('deck').innerHTML=[...ADS].reverse().map(a=>`<div class="ad"><img loading="lazy" src="ad-${a[0]}.webp" alt="Sample candle ad"><p><b>We think:</b> ${a[1]}</p><i></i></div>`).join('');left=[...$('deck').children];place();
  $('choose').hidden=false;$('why').hidden=$('again').hidden=true;$('tally').textContent=''};
 const go=(c,k)=>{setTimeout(()=>{c.style.transform='';c.classList.add('gone-'+k);left.pop();place();busy=false;
  if(!left.length){$('choose').hidden=true;$('again').hidden=false;$('tally').textContent='';$('deck').insertAdjacentHTML('afterbegin',`<div class="sum"><b>${yes?yes+' ready to launch.':'Nothing to launch today.'}</b>${why.length?`<p>${why.length} killed. The next ads will know why: ${[...new Set(why)].join(', ').toLowerCase()}.</p>`:'<p>None killed. The next ads will build on these.</p>'}${yes?`<div class="minis">${ok.map(k=>`<img src="ad-${k}.webp" alt="">`).join('')}</div><div class="send"><button aria-pressed="false" data-s="Waiting in Ads Manager, paused. Your media buyer switches them on.">Send to Ads Manager</button><button aria-pressed="false" data-s="Saved to your Drive folder, each under its ad name.">Put in Drive</button></div><p class="sent" role="status"></p>`:''}</div>`);$('deck').querySelectorAll('.send button').forEach(x=>x.onclick=()=>{x.setAttribute('aria-pressed','true');$('deck').querySelector('.sent').textContent=x.dataset.s})}
@@ -98,7 +100,7 @@ const first=()=>chatStep('The logo is covering the candle. Move it to the top.',
 const brand=()=>chatStep('Now use our brand book.','ad-pm4-b0','head','Setting your brand font and color','Done. Your brand font and color are on it, and on every ad after this.',second);
 const second=()=>{$('chips').innerHTML='<button>Good. Give me three other headlines.</button>';$('chips').firstChild.onclick=()=>{const t=$('talk');t.querySelectorAll('.new').forEach(x=>x.classList.remove('new'));t.insertAdjacentHTML('beforeend','<p class="me new">Good. Give me three other headlines.</p>');third();fit()}};
 const third=()=>{$('chips').innerHTML='<span>Tap a headline to see it on the ad.</span>';$('talk').insertAdjacentHTML('beforeend','<div class="hk new" role="group" aria-label="Three headlines"><span>Here are three headlines.</span>'+HOOKS.map(h=>`<button aria-pressed="false">${h}</button>`).join('')+'</div>');const bs=[...$('talk').querySelectorAll('.hk button')];bs.forEach((b,i)=>b.onclick=()=>{bs.forEach(x=>x.setAttribute('aria-pressed',x===b));edit('ad-pm4-b'+(i+1),'head',()=>{$('chips').innerHTML='<span>Done. Tap another to compare.</span>'});if(!calm)$('chips').innerHTML='<span>Changing the headline...</span>'})};
-first();new Image().src='fx-logo.webp';new Image().src='fx-head.webp';['l2','b0','b1','b2','b3','blank','clean'].forEach(k=>{new Image().src=`ad-pm4-${k}.webp`});
+first();near($('shotad'),()=>['fx-logo','fx-head',...['l2','b0','b1','b2','b3','blank','clean'].map(k=>'ad-pm4-'+k)].forEach(f=>fetchPic(f+'.webp')));
 
 // Format library: one candle, drawn live in each format
 const can=(css,c='')=>`<div class="can ${c}" style="${css}"><img src="candle.webp" alt="" width="640" height="761">${c?'<span class="plain"></span>':''}</div>`;
@@ -138,7 +140,7 @@ const setLib=m=>{LIB=m?HOOKT:FORMATS;swB.forEach((b,k)=>b.setAttribute('aria-pre
 swB.forEach((b,m)=>b.onclick=()=>{clearInterval(fauto);clearTimeout(ftouched);setLib(m);ftouched=setTimeout(fplay,8000)});
 setLib(0);document.fonts.ready.then(fitBooks);addEventListener('resize',fitBooks);
 // the hook and format photos are fetched ahead, so a card never opens blank
-addEventListener('load',()=>setTimeout(()=>{window._pre=[...FORMATS,...HOOKT].map(f=>{const m=/src="([^"]+)"/.exec(f[3]);if(!m)return 0;const i=new Image();i.src=m[1];if(i.decode)i.decode().catch(()=>{});return i})},300));
+near(document.querySelector('.lib'),()=>{window._pre=[...FORMATS,...HOOKT].map(f=>{const m=/src="([^"]+)"/.exec(f[3]);return m?fetchPic(m[1]):0})},'220% 0px');
 seen($('fad'),on=>{fshown=on;clearTimeout(ftouched);fplay()},.5);
 
 
@@ -201,7 +203,7 @@ $('form').onsubmit=async e=>{e.preventDefault();const email=$('email').value.tri
  const SEQ=[[0,1,260],[1,1,220],[0,1,220],[1,1,220],[0,1,220],[1,1,220],[0,1,220],[1,1,300],[2,.5,260],[3,0,6500],[2,.5,260]];
  const run=i=>{if(!on)return;const s=SEQ[i%SEQ.length];put(s[0],s[1]);t=setTimeout(run,s[2],i+1)};
  // the photo shakes, he pops up behind it, hops onto the rim, leaps off with confetti, lands, stands, waves "Hi!", then leans
- let jr=0;const me=f.parentNode,face=me.querySelector('.face'),sec=me.closest('section'),JP='url(me-jump.webp)',JR='url(me-jumpr.webp)';new Image().src='me-jump.webp';new Image().src='me-jumpr.webp';
+ let jr=0;const me=f.parentNode,face=me.querySelector('.face'),sec=me.closest('section'),JP='url(me-jump.webp)',JR='url(me-jumpr.webp)';near(sec,()=>{window._me=['me.webp','me-jump.webp','me-jumpr.webp'].map(fetchPic)});
  const fx=document.createElementNS('http://www.w3.org/2000/svg','svg');fx.setAttribute('class','mfx');fx.setAttribute('viewBox','0 0 100 100');fx.setAttribute('aria-hidden','true');me.appendChild(fx);
  const ORG='#e5712a',NAVY='#22305a',CRM='#fffaf1',GOLD='#f3b445',INK='#14100d',cl=v=>Math.max(0,Math.min(1,v)),
   back=u=>{const c=1.9;return 1+(c+1)*Math.pow(u-1,3)+c*Math.pow(u-1,2)},
@@ -241,7 +243,7 @@ $('form').onsubmit=async e=>{e.preventDefault();const email=$('email').value.tri
 
 {const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;if(!calm&&matchMedia('(hover:hover)').matches){let tx=0,ty=0,x=0,y=0,on=false;
  const step=()=>{x+=(tx-x)*.07;y+=(ty-y)*.07;const live=Math.abs(tx-x)+Math.abs(ty-y)>.003;if(!live){x=tx;y=ty}
-  document.querySelectorAll('.room.inview').forEach(r=>{r.style.setProperty('--mx',x.toFixed(3));r.style.setProperty('--my',y.toFixed(3))});
+  document.querySelectorAll('.room.inview').forEach(r=>(r._mv??=r.querySelectorAll('.shotad,.deck,.fwrap,.me,.mone,.sheet,h2,.lead,.shelf,.wire')).forEach(e=>{e.style.setProperty('--mx',x.toFixed(2));e.style.setProperty('--my',y.toFixed(2))}));
   if(live)requestAnimationFrame(step);else on=false};
  addEventListener('pointermove',e=>{tx=e.clientX/innerWidth*2-1;ty=e.clientY/innerHeight*2-1;if(!on){on=true;requestAnimationFrame(step)}},{passive:true})}
 // How it works: the film from inside Scaleroom, with the Lumen sample ads
@@ -267,7 +269,7 @@ const cl=x=>Math.max(0,Math.min(1,x)),ez=x=>1-(1-cl(x))**3,on=(e,v)=>e.classList
 let last=-1;
 // each helper has eight clay poses; the scroll picks the pose, the place and what it carries
 const M={"a0": [387, 436, 179], "a1": [456, 430, 155], "b0": [365, 442, 181], "b1": [381, 426, 205], "c0": [389, 440, 200], "c1": [458, 527, 286], "a2": [368, 531, 170], "a3": [379, 480, 186], "a4": [432, 533, 147], "a5": [461, 477, 164], "a6": [504, 439, 156], "a7": [392, 512, 197], "b2": [435, 467, 201], "b3": [462, 421, 205], "b4": [424, 520, 272], "b5": [469, 484, 310], "b6": [473, 410, 252], "b7": [454, 528, 230], "c2": [378, 500, 193], "c3": [386, 454, 203], "c4": [554, 504, 163], "c5": [558, 446, 356], "c6": [451, 485, 272], "c7": [487, 600, 259]},im=hp.map(h=>h.querySelector('img')),car=hp.map(h=>{const e=document.createElement('span');e.className='ncar';h.appendChild(e);return e}),card=q('.ncard'),HOME=[-.62,.55,.5],AT=[.1,-.14,.06];
-Object.keys(M).forEach(n=>{new Image().src='nh-'+n+'.webp'});
+near(night,()=>{window._nh=Object.keys(M).map(n=>fetchPic('nh-'+n+'.webp'))});
 const tile=(i,t)=>`<img src="fi-${i}.webp" alt="">${t}`,wk=(u,n=7)=>2+Math.floor(u*n)%2,hopf=u=>Math.abs(Math.sin(u*Math.PI*5));
 const act=(s,k)=>{const H=[0,1,2].map(()=>({f:1,fr:0,fl:0,c:'',x:0,y:0}));let hit=0;const A=H[0],B=H[1],C=H[2];
  // walk in to the sheet between k0 and k1 with pose pair 2/3
@@ -322,7 +324,7 @@ const PAT=[
   'Quiet time is hard to come by.','People who guard their Sundays','A mood will sell better than a scent name.','One scene, one line','rain','Rain outside. Sunday inside.']];
 const notes=$('cnotes'),brief=$('cbrief'),box=$('cad2');
 $('cpat').innerHTML=PAT.map((p,i)=>`<button aria-pressed="false"><b>${i+1}</b><span class="pl">${p[0]}</span><span class="ps">${p[1]}</span></button>`).join('');
-box.innerHTML=PAT.map(p=>`<img src="ad-${p[7]}.webp" width="760" height="950" alt="Sample candle ad: ${p[8]}">`).join('')+'<b>Built from their words</b>';
+box.innerHTML=PAT.map(p=>`<img loading="lazy" src="ad-${p[7]}.webp" width="760" height="950" alt="Sample candle ad: ${p[8]}">`).join('')+'<b>Built from their words</b>';
 const tabs=[...$('cpat').children],ads=[...box.querySelectorAll('img')];let cur=0,tm=[],seen=false,busy=0;
 const at=(ms,f)=>tm.push(setTimeout(f,ms)),stop=()=>{tm.forEach(clearTimeout);tm=[]};
 const N=(p,k)=>`<span>“${p[2][k][1]}”</span><small>${p[2][k][0]}</small>`,B=(p,k)=>`<small>${['The problem','Who it’s for','What we think','Format'][k]}</small>${p[3+k]}`;
@@ -341,32 +343,43 @@ const play=i=>{stop();const p=PAT[i];press(i);notes.classList.remove('found');
 full(0);tabs.forEach((b,i)=>b.onclick=()=>calm?full(i):play(i));
 if(!calm)new IntersectionObserver(e=>{const on=e[0].isIntersecting;if(on===seen)return;seen=on;if(on)play(cur);else{stop();full(cur)}},{threshold:.35}).observe($('cust'))}
 
-// The dashboard comes apart as you scroll: it leans back, its four layers part one after another, then it closes again
+// The dashboard comes apart as you scroll: it leans back in real perspective, its four layers part one after another, then it closes again.
+// Every slab is one ready-made picture, so scrolling only moves pictures; the shape is worked out while it leans and then stays put
 {const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,st=$('astack'),track=$('atrack'),scene=$('ascene'),pan=[...$('apan').children];
-const L=[['Your dashboard'],
- ['Research','#34568f','#4a6fae','#1f3763','#fdf1e1',[['voc','Customer words'],['people','Personas'],['comp','Competitor watch'],['trend','Trend brief'],['library','Format library'],['strat','Weekly plan']]],
- ['Make','#f0ab3a','#fbcb74','#a96b12','#17100b',[['make','Make an ad'],['chat','Talk to an ad'],['hooks','Hook lab'],['remix','Winner remix'],['kit','Brand kits'],['nightly','Nightly ads']]],
- ['Check','#33664f','#48846a','#1c4030','#fdf1e1',[['comply','Compliance check'],['policy','Policy check'],['voice','Brand voice'],['rejects','Rejections'],['audit','Page audit'],['decide','Approve ads']]],
- ['Measure','#3a2a21','#574236','#1a0f09','#fdf1e1',[['meta','Scoreboards'],['kpi','Member count'],['pacing','Budget pacing'],['fatigue','Fatigue watch'],['tests','Test tracker'],['cro','Page tests']]]];
-st.innerHTML=L.map((l,i)=>i?`<div class="alay" style="--a:${l[1]};--t:${l[2]};--ed:${l[3]};--tx:${l[4]}"><i></i><div>${l[5].map(t=>`<span><img src="ly-${t[0]}.webp" alt="" loading="lazy">${t[1]}</span>`).join('')}</div></div>`:'<div class="alay top" style="--ed:#cdb691"><i></i><div></div></div>').reverse().join('')+L.map(l=>`<b class="apill">${l[0]}</b>`).join('');
-const lay=[...st.querySelectorAll('.alay')].reverse(),pill=[...st.querySelectorAll('.apill')];
-if(calm)pan[5].firstElementChild.textContent='All in one place.';
+const L=[['Dashboard','top','#e6d6ba','#c9b189'],['Research','research','#2f4f8c','#213a69'],['Make','make','#c98420','#9c6212'],['Check','check','#2a5743','#1c3f30'],['Measure','measure','#38281f','#23170f']],NS='http://www.w3.org/2000/svg';
+// the dashboard leans live (face, side and shadow); once it lies back every slab is one flat picture that only slides
+st.innerHTML=L.map((l,i)=>`<div class="alay">${i?'':`<div class="alive"><i></i><svg width="2" height="2"><defs><linearGradient id="aeg" gradientUnits="userSpaceOnUse"><stop stop-color="${l[3]}"/><stop offset="1" stop-color="${l[2]}"/></linearGradient></defs><path fill="url(#aeg)"/></svg><img data-n="sl-top" alt="" width="1000" height="642" decoding="async"></div>`}<img class="aflat" data-n="sf-${l[1]}" alt="" decoding="async"></div>`).reverse().join('')+L.map(l=>`<b class="apill">${l[0]}</b>`).join('');
+const lay=[...st.querySelectorAll('.alay')].reverse().map(e=>({e,flat:e.lastChild})),live=st.querySelector('.alive'),[shd,svg,face]=live.children,side=svg.querySelector('path'),lit=svg.querySelector('linearGradient'),pill=[...st.querySelectorAll('.apill')];
+near(track,()=>st.querySelectorAll('img').forEach(i=>{i.src=i.dataset.n+(innerWidth<=860?'-s':'')+'.webp';i.decode().catch(()=>{})}));
 const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,io=t=>(t=cl(t))*t*(3-2*t),seg=(k,a,b)=>io((k-a)/(b-a));
-const AX=58,AZ=-25,E=170;let G=92,DX=0,W=0,H=0,sF=1,s=1,pw=[],small=false,was=-1,due=0;
-const size=()=>{W=st.clientWidth;H=st.clientHeight;small=innerWidth<=860;const pad=small?14:44;
- sF=Math.min(W/1000,(H-pad*2)/633)*(small?1:.98);DX=small?0:-Math.min(56,W*.06);s=Math.min(W/(small?1185:1215),(H-pad*2)/(528+92*4+E+34));G=Math.max(92,Math.min(small?128:104,((H-pad*2)/s-528-E-34)/4));pw=pill.map(p=>[p.offsetWidth,p.offsetHeight]);was=-1;draw()};
-const draw=()=>{due=0;const run=track.offsetHeight-scene.offsetHeight,r=track.getBoundingClientRect();if(!calm&&(r.top>innerHeight||r.bottom<0)&&was>=0)return;
- const k=calm?.5:run>9?cl(-r.top/run):0;if(k===was)return;was=k;
- // o: how far open. a: which layer is being shown, 0 the dashboard, 1 to 4 the layers below it
- const o=calm?1:seg(k,.05,.2)*(1-seg(k,.83,.96)),a=calm?0:k>.8?4*(1-seg(k,.8,.9)):seg(k,.18,.25)+seg(k,.33,.4)+seg(k,.48,.55)+seg(k,.63,.7);
- const lean=io(o/.75),part=io((o-.12)/.88),ax=AX*lean*Math.PI/180,az=AZ*lean*Math.PI/180,z=mix(sF,s,lean),c=Math.cos(az),n=Math.sin(az),f=Math.cos(ax);
- const off=i=>cl(i-a+1)*E,mid=(off(0)+off(4))/2,Y=i=>((i-2)*G+off(i)-mid)*z*part;
- lay.forEach((e,i)=>{e.style.visibility=i&&part<=0?'hidden':'';e.style.transform=`matrix(${z*c},${z*f*n},${-z*n},${z*f*c},${DX*lean},${Y(i)})`});
- const step=calm?5:k<.15?0:k>=.82?5:k<.33?1:k<.48?2:k<.63?3:4;
- pill.forEach((p,i)=>{const v=cl((part-.45-i*.07)/.2),x=small?Math.min(W/2-pw[i][0],587*z+6-pw[i][0]):Math.min(W/2+44-pw[i][0],587*z+DX-Math.min(58,pw[i][0]*.45)),y=Y(i)+40*z-pw[i][1]/2;p.style.opacity=v;p.style.transform=`translate(${W/2+x}px,${H/2+y}px) scale(${mix(.7,1,v)})`;p.classList.toggle('on',step===i&&i>0&&step<5)});
+const AX=56,AZ=-29,FAR=2300,TH=30,HW=500,HH=321,E=196,RAD=Math.PI/180,MG=80; // MG: room for the shadow around a flat picture
+// where a point of a slab lands on the screen: x, y on the slab, h how far under its face, l how far it has leaned
+const cam=l=>{const a=AZ*l*RAD,b=AX*l*RAD,c=Math.cos(a),n=Math.sin(a),f=Math.cos(b),g=Math.sin(b);return{c,n,f,g,at:(x,y,h=0)=>{const u=n*x+c*y,w=1-(u*g-h*f)/FAR;return[(c*x-n*y)/w,(u*f+h*g)/w]}}};
+const RIM=[];for(const [x,y,a] of [[1,1,0],[-1,1,90],[-1,-1,180],[1,-1,270]])for(let i=0;i<=7;i++){const t=(a+i*90/7)*RAD;RIM.push([x*(HW-34)+34*Math.cos(t),y*(HH-34)+34*Math.sin(t)])}
+const hull=P=>{P=P.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const half=Q=>{const o=[];for(const p of Q){while(o.length>1){const a=o.at(-2),b=o.at(-1);if((b[0]-a[0])*(p[1]-a[1])-(b[1]-a[1])*(p[0]-a[0])<=0)o.pop();else break}o.push(p)}o.pop();return o};return[...half(P),...half(P.reverse())]};
+const box=(()=>{const c=cam(1),P=RIM.flatMap(p=>[c.at(...p),c.at(...p,TH)]),X=P.map(p=>p[0]),Y=P.map(p=>p[1]);return{l:Math.min(...X),r:Math.max(...X),t:Math.min(...Y),b:Math.max(...Y),corner:c.at(HW,HH-150)}})();
+let G=92,DX=0,W=0,H=0,sF=1,s=1,pw=[],small=false,was=-1,now=-1,goal=0,raf=0,shape='',seen=false;
+const size=()=>{W=st.clientWidth;H=st.clientHeight;if(!W)return;small=innerWidth<=860;const pad=small?12:40,tall=box.b-box.t;
+ sF=Math.min(W/1000,(H-pad*2)/650)*(small?1:.98);DX=small?-W*.045:-Math.min(76,W*.085);s=Math.min(W/((box.r-box.l)*(small?1.1:1.17)),(H-pad*2)/(tall+92*4+E));G=cl(((H-pad*2)/s-tall-E)/4,92,small?132:108);pw=pill.map(p=>[p.offsetWidth,p.offsetHeight]);lay.forEach(l=>{const f=l.flat.style;f.left=(box.l-MG)*s+'px';f.top=(box.t-MG)*s+'px';f.width=(box.r-box.l+2*MG)*s+'px';f.height=(box.b-box.t+2*MG)*s+'px'});was=-1;shape='';wake()};
+const form=(lean,z)=>{const key=lean.toFixed(4)+z.toFixed(4);if(key===shape)return;shape=key;const c=cam(lean),m=(k,h=0)=>`matrix3d(${k*z*c.c},${k*z*c.f*c.n},0,${-k*c.n*c.g/FAR},${-k*z*c.n},${k*z*c.f*c.c},0,${-k*c.c*c.g/FAR},0,0,1,0,0,${z*h*c.g},0,${1+h*c.f/FAR})`;
+ live.style.visibility=lean<1?'':'hidden';lay[0].flat.style.visibility=lean<1?'hidden':'';if(lean===1)return;
+ const front=c.at(-HW+20,HH-10)[0]*z;face.style.transform=m(1);shd.style.transform=m(8,TH+46*lean);side.setAttribute('d','M'+hull(RIM.flatMap(p=>[c.at(...p),c.at(...p,TH)])).map(p=>(p[0]*z).toFixed(2)+' '+(p[1]*z).toFixed(2)).join('L')+'Z');lit.setAttribute('x1',front-26*z);lit.setAttribute('x2',front+34*z)};
+const draw=k=>{
+ // lean: how far it has leaned back. part: how far the layers are apart. a: which layer is being shown, 0 the dashboard, 1 to 4 the ones below
+ let lean=calm?1:seg(k,.03,.15)*(1-seg(k,.89,.985));if(lean>.9995)lean=1;const part=calm?1:seg(k,.13,.23)*(1-seg(k,.81,.905)),a=calm?0:k>.79?4*(1-seg(k,.79,.87)):seg(k,.2,.27)+seg(k,.35,.42)+seg(k,.5,.57)+seg(k,.65,.72);
+ const z=mix(sF,s,lean),off=i=>cl(i-a+1)*E,mid=(off(0)+off(4))/2,cy=-(box.t+box.b)/2*lean*z,Y=i=>cy+((i-2)*G+off(i)-mid)*z*part;
+ form(lean,z);
+ lay.forEach((l,i)=>{if(i)l.e.style.visibility=part<=0||lean<1?'hidden':'';l.e.style.transform=`translate3d(${DX*lean}px,${Y(i)}px,0)`});
+ const step=calm?5:k<.17?0:k>=.81?5:k<.345?1:k<.495?2:k<.645?3:4;
+ pill.forEach((p,i)=>{const v=cl((part-.5-i*.07)/.2),x=Math.min(W/2+(small?0:44)-pw[i][0],box.corner[0]*z+DX-(small?44:22)),y=Y(i)+box.corner[1]*z-pw[i][1]*.5;p.style.opacity=v;p.style.transform=`translate3d(${W/2+x}px,${H/2+y}px,0) scale(${mix(.7,1,v)})`;p.classList.toggle('on',step===i&&i>0&&step<5)});
  pan.forEach((p,i)=>p.classList.toggle('on',i===step))};
-size();addEventListener('load',size);document.fonts.ready.then(size);addEventListener('resize',size);
-addEventListener('scroll',()=>{if(!due)due=requestAnimationFrame(draw)},{passive:true});new ResizeObserver(size).observe(st)}
+if(calm)pan[5].firstElementChild.textContent='All in one place.';
+// it glides to where the scroll is, so a notched mouse wheel does not make it jump
+let last=0;const read=()=>{const run=track.offsetHeight-scene.offsetHeight;return calm?.5:run>9?cl(-track.getBoundingClientRect().top/run):0};
+const tick=t=>{raf=0;goal=read();const dt=Math.min(50,t-last||16);last=t;now=now<0||calm||!seen?goal:mix(now,goal,1-Math.exp(-dt/75));if(Math.abs(now-goal)<.0004)now=goal;if(now!==was){was=now;draw(now)}if(now!==goal)raf=requestAnimationFrame(tick)};
+const wake=()=>{if(!raf)raf=requestAnimationFrame(tick)};
+new IntersectionObserver(e=>{seen=e[0].isIntersecting;wake()}).observe(track);
+size();document.fonts.ready.then(size);addEventListener('resize',size);addEventListener('scroll',()=>{if(seen)wake()},{passive:true});new ResizeObserver(size).observe(st)}
 
 // One height for every section: the tallest one's, or the window's if that is taller. Phones keep each section's own height, fixed.
 {const rooms=[...document.querySelectorAll('.room:not(.night)')];let lw=0;
@@ -399,14 +412,14 @@ let due=0;b.addEventListener('click',()=>{b.dataset.used=1;draw()});addEventList
  const head=i=>{if(i===idx)return;idx=i;$('cadh').textContent=$('cadh2').textContent=F[i];fr.forEach((f,k)=>f.classList.toggle('cnow',k===i))};
  const draw=t=>{const q=Math.min(1,t/PLAY),c=fr.map(f=>f.offsetLeft+f.offsetWidth/2),x=c[0]+(c[BAD]-c[0])*q,W=st.clientWidth||1,paused=t>=PLAY;
   aw.style.setProperty('--q',q.toFixed(3));if(cad)cad.dataset.t='0:0'+Math.floor(q*6)+' / 0:11';cad&&cad.classList.toggle('stop',paused);sc.style.left=x-1.5+'px';head(Math.min(BAD,Math.floor(q*BAD+.5)));fr[BAD].classList.toggle('hit',paused);
-  const kp=Math.round(x/W*(N-1)),tt=Math.min(t,PLAY);bars.forEach((b,k)=>{b.style.height=base[k]*(.62+.38*Math.sin(tt/110+k*1.3))+'%';b.className=paused&&Math.abs(k-kp)<2?'on':k<=kp?'pl':''});
+  const kp=Math.round(x/W*(N-1)),tt=Math.min(t,PLAY);bars.forEach((b,k)=>{b.style.transform=`scaleY(${(base[k]*(.62+.38*Math.sin(tt/110+k*1.3))/100).toFixed(3)})`;b.className=paused&&Math.abs(k-kp)<2?'on':k<=kp?'pl':''});
   const n=PATH.length-1,g=q*n,k=Math.min(n-1,Math.floor(g)),f=g-k,e=f*f*(3-2*f),a=PATH[k],b=PATH[k+1];glass(a[0]+(b[0]-a[0])*e,a[1]+(b[1]-a[1])*e);
   sp.classList.toggle('on',t>=PLAY&&t<PLAY+SPIN);tg.classList.toggle('show',t>=PLAY+SPIN&&t<END-350)};
- const tick=()=>{let t=performance.now()-t0;if(t>=END){t0=performance.now();t=0}draw(t);raf=vis?requestAnimationFrame(tick):0};
+ let odd=0;const tick=()=>{let t=performance.now()-t0;if(t>=END){t0=performance.now();t=0}if(odd^=1)draw(t);raf=vis?requestAnimationFrame(tick):0};
  if(calm)draw(PLAY+SPIN+1);else{draw(0);new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis&&!raf){t0=performance.now();raf=requestAnimationFrame(tick)}},{threshold:.35}).observe(st.closest('.room'))}
  addEventListener('resize',()=>{if(calm)draw(PLAY+SPIN+1)})}}
 
-addEventListener('load',()=>setTimeout(()=>{[...document.images].forEach(i=>{if(i.currentSrc&&i.decode&&i.getClientRects().length)i.decode().catch(()=>{})})},1200));
+document.querySelectorAll('.room,.apart').forEach(r=>near(r,()=>{r.classList.add('near');r.querySelectorAll('img').forEach(i=>{i.loading='eager';if(i.src)i.decode().catch(()=>{})})}));
 
 // About on phones: the story and the two lists are cards that shuffle by themselves
 {const cols=document.querySelector('.about .cols'),nav=document.getElementById('shufn'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,nar=matchMedia('(max-width:600px)');
@@ -417,3 +430,8 @@ if(cols&&nav){const cards=[...cols.children],names=['About me','Background','Whe
  const mode=()=>{const on=nar.matches;cols.classList.toggle('shuf',on);if(on)show(at);else cards.forEach(c=>{c.classList.remove('on','was');c.inert=false});plan()};
  bs.forEach((b,i)=>b.onclick=()=>{show(i);plan()});cols.addEventListener('click',()=>{if(nar.matches){show((at+1)%cards.length);plan()}});
  nar.addEventListener('change',mode);mode();new IntersectionObserver(e=>{inview=e[0].isIntersecting;plan()},{threshold:.4}).observe(cols)}}
+
+// once the first screen is up and nobody is scrolling, the rest is fetched quietly, one section at a time from the top, so nothing has to load during a scroll
+addEventListener('load',()=>{let busy=0;addEventListener('scroll',()=>busy=performance.now(),{passive:true});calmQ.sort((a,b)=>a[0].compareDocumentPosition(b[0])&4?-1:1);const idle=window.requestIdleCallback||(f=>setTimeout(f,60)),next=()=>{if(!calmQ.length)return;if(performance.now()-busy<500)return setTimeout(next,300);calmQ.shift()[1]();setTimeout(()=>idle(next),160)};if(!navigator.connection?.saveData)setTimeout(next,1400)});
+// the opening's own pictures are unpacked while nobody is scrolling yet
+addEventListener('load',()=>setTimeout(()=>{document.querySelectorAll('#dive img').forEach(i=>{if(i.currentSrc&&i.getClientRects().length)i.decode().catch(()=>{})});if(matchMedia('(max-aspect-ratio:9/10)').matches)window._lap=fetchPic('home-m.webp')},150));

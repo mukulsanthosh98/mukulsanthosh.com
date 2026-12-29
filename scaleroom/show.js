@@ -1,15 +1,23 @@
 (() => {
-  const A = window.SHOWART || {}, IM = {}; let wait = null;
+  let A = {}; const IM = {}; let wait = null; // the clay pieces are fetched after the first screen is up
   const LEN = {lfg: 5000, siren: 5000}, COVER = 1000; // COVER: the screen underneath is fully hidden from here
-  const load = () => wait || (wait = Promise.all(Object.keys(A).map((k) => {const i = new Image(); i.src = A[k].u; IM[k] = i; return i.decode();})).then(() => true, () => false));
+  const load = () => wait || (wait = new Promise((ok, no) => {const s = document.createElement('script'); s.src = 'showart.js'; s.onload = () => {A = window.SHOWART || {}; BITS = Object.keys(A).filter((k) => k.startsWith('bit')); ok();}; s.onerror = no; document.head.append(s);}).then(() => Promise.all(Object.keys(A).map((k) => {const i = new Image(); i.src = A[k].u; IM[k] = i; return i.decode();}))).then(() => true, () => false));
   const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), at = (t, a, d) => cl((t - a) / d);
   const out = (x) => 1 - (1 - x) ** 3, inn = (x) => x * x * x, mix = (a, b, x) => a + (b - a) * x;
   const land = (x) => (x >= 1 ? 1 : 1 + 2.2 * (x - 1) ** 3 + 1.2 * (x - 1) ** 2); // past the mark, then back
   const ring = (t, f, k) => (t <= 0 ? 0 : Math.sin(t * f) * Math.exp(-t * k)); // t in seconds
   const rnd = (n) => {const x = Math.sin(n * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x);};
-  const BITS = Object.keys(A).filter((k) => k.startsWith('bit'));
+  let BITS = [];
 
   function sprite(g, k, x, y, w, rot = 0, sx = 1, sy = 1) {const i = IM[k]; if (!i || !i.naturalWidth) return; const h = w * i.naturalHeight / i.naturalWidth; g.save(); g.translate(x, y); g.rotate(rot); g.scale(sx, sy); g.drawImage(i, -w / 2, -h / 2, w, h); g.restore();}
+  // a soft shadow of a piece, made once: paint(q, w) draws its shape w wide; blur is a share of its width
+  const SOFT = {};
+  function soft(g, key, ar, blur, paint, w, dy, a) {
+    const W = 180, id = key + '|' + ar.toFixed(2) + '|' + Math.round(blur * 60); let m = SOFT[id];
+    if (!m) {const B = blur * W, P = Math.ceil(B * 1.6), c = m = SOFT[id] = document.createElement('canvas'); m.width = W + P * 2; m.height = Math.ceil(W * ar) + P * 2; m.pad = P; const q = c.getContext('2d'); q.shadowColor = '#000'; q.shadowBlur = B; q.shadowOffsetX = 4000; q.translate(P - 4000 + W / 2, P + W * ar / 2); paint(q, W);}
+    const z = w / W; g.save(); g.globalAlpha *= a; g.drawImage(m, -w / 2 - m.pad * z, -w * ar / 2 - m.pad * z + dy, m.width * z, m.height * z); g.restore();
+  }
+  function cast(g, k, x, y, w, rot, sx, sy, blur, dy, a) {const i = IM[k]; if (!i || !i.naturalWidth) return; const ar = i.naturalHeight / i.naturalWidth; g.save(); g.translate(x, y); g.rotate(rot); g.scale(sx, sy); soft(g, k, ar, blur / w, (q, W) => q.drawImage(i, -W / 2, -W * ar / 2, W, W * ar), w, dy, a); g.restore();}
   function glow(g, x, y, r, c, a) {if (a <= 0) return; const q = g.createRadialGradient(x, y, 0, x, y, r); q.addColorStop(0, `rgba(${c},${a})`); q.addColorStop(.35, `rgba(${c},${a * .38})`); q.addColorStop(1, `rgba(${c},0)`); g.fillStyle = q; g.fillRect(x - r, y - r, r * 2, r * 2);}
   let CONE = {};
   function cone(g, x, y, len, half, rot, c, a) {
@@ -30,7 +38,7 @@
     const ar = cl(p.naturalWidth / p.naturalHeight, .5, 1.1), h = ch, w = ch * ar, b = h * .032, r = h * .045, turn = Math.cos(o.spin || 0), back = turn < 0, T = h * .035;
     g.save(); g.translate(x, y); if (o.pin) {g.translate(o.pin[0] * w, o.pin[1] * h); g.rotate(o.rot || 0); g.translate(-o.pin[0] * w, -o.pin[1] * h);} else g.rotate(o.rot || 0);
     g.scale((Math.abs(turn) * .97 + .03) * (o.sx || 1), o.sy || 1);
-    g.save(); g.shadowColor = 'rgba(0,0,0,.55)'; g.shadowBlur = h * .12; g.shadowOffsetY = h * .05; g.fillStyle = o.edge; rr(g, -w / 2 - b, -h / 2 - b, w + b * 2, h + b * 2, r); g.fill(); g.restore();
+    {const K = g.k || 1, fw = w + b * 2, far = (h + b * 2) / fw; soft(g, 'card', far, h * .12 / K / fw, (q, W) => {q.fillStyle = '#000'; rr(q, -W / 2, -W * far / 2, W, W * far, r / fw * W); q.fill();}, fw, h * .05 / K, .55);}
     for (let i = 5; i >= 0; i--) {g.fillStyle = i ? o.edge : o.face; rr(g, -w / 2 - b + T * i / 5, -h / 2 - b + T * i / 5, w + b * 2, h + b * 2, r); g.fill();}
     g.save(); rr(g, -w / 2, -h / 2, w, h, r * .7); g.clip();
     if (back) {g.fillStyle = '#e8873f'; g.fillRect(-w / 2, -h / 2, w, h); sprite(g, 'bit4', 0, 0, w * .6);} else {
@@ -46,7 +54,7 @@
     const cw = Math.min(ch * .5, ch * cl(p.naturalWidth / p.naturalHeight, .5, 1.1) * .82), top = -ch * .532 * sy, q = s > 0 ? ring(s, 24, 6) * .16 : 0, tip = ring(Math.max(0, s), 13, 3.6) * .13 + (1 - c) * -.5, fall = (1 - (inn(c) * .5 + c * .5)) * (y + top + cw);
     return (g, k) => {
       const i = IM[k], hh = cw * i.naturalHeight / i.naturalWidth; g.save(); g.translate(cx, y); g.rotate(rot); g.translate(0, top - fall); g.rotate(tip); g.scale(1 + q, 1 - q);
-      if (k === 'crownf') {g.shadowColor = `rgba(40,14,4,${.55 * c})`; g.shadowBlur = cw * .07 * (g.k || 1); g.shadowOffsetY = cw * .035 * (g.k || 1);}
+      if (k === 'crownf' && c > 0) {const ar = hh / cw; g.save(); g.translate(0, hh / 2 - hh * SEAT); soft(g, k, ar, .07, (q, W) => q.drawImage(i, -W / 2, -W * ar / 2, W, W * ar), cw, cw * .035, .5 * c); g.restore();}
       g.drawImage(i, -cw / 2, -hh * SEAT, cw, hh); g.restore();
     };
   }
@@ -56,8 +64,7 @@
     for (let i = 0; i < n; i++) {
       const a = t0 + i * gap, k = at(t, a, 230); if (k <= 0) continue; const b = A[pre + i].b, sec = (t - a - 230) / 1000, q = sec > 0 ? ring(sec, 26, 7) * .16 : 0;
       const z = mix(tall ? 1.6 : 2.5, 1, inn(k) * .35 + k * .65), x = cx + ((b[0] + b[2]) / 2 - mx) * s, y = cy + ((b[1] + b[3]) / 2 - my) * s, hop = wave * Math.max(0, Math.sin((t - a) / 1000 * 5.2 - i * .55)) * at(t, t0 + n * gap + 500, 300);
-      g.save(); g.globalAlpha = cl(k * 7); if (k >= 1) {g.shadowColor = 'rgba(0,0,0,.5)'; g.shadowBlur = ww * .022; g.shadowOffsetY = ww * .014;}
-      sprite(g, pre + i, mix(cx, x, .4 + .6 * k), mix(cy - ww * .28, y, inn(k) * .4 + k * .6) - hop, (b[2] - b[0]) * s * z, (1 - k) * (rnd(i + 3) - .5) * 1.1 + ring(Math.max(0, sec), 17, 5) * .05, 1 + q, 1 - q); g.restore();
+      g.save(); g.globalAlpha = cl(k * 7); const P = [mix(cx, x, .4 + .6 * k), mix(cy - ww * .28, y, inn(k) * .4 + k * .6) - hop, (b[2] - b[0]) * s * z, (1 - k) * (rnd(i + 3) - .5) * 1.1 + ring(Math.max(0, sec), 17, 5) * .05, 1 + q, 1 - q], K = g.k || 1; if (k >= 1) cast(g, pre + i, ...P, ww * .022 / K, ww * .014 / K, .5); sprite(g, pre + i, ...P); g.restore();
     }
   }
   function dust(g, x, y, t, a, r, c) {const k = at(t, a, 620); if (k <= 0 || k >= 1) return; for (let i = 0; i < 12; i++) {const d = (i / 11 - .5) * 2, e = out(k); glow(g, x + d * r * (1 + e * .9), y - Math.abs(Math.sin(i * 2.1)) * r * .3 * e, r * (.22 + .3 * e), c, .34 * (1 - k));}}

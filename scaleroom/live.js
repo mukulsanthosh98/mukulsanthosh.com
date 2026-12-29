@@ -41,13 +41,12 @@ window.DeskLive = (() => {
       S.steam.forEach(s => ribbon(g, s, n)); puffs(g, S.steam[1], n);
       const dip = wob(n >> 1, 7) > .86 ? -.3 : 0; glow.style.opacity = calm ? .4 : .5 + .16 * Math.sin(n * .45) + .1 * wob(n, 3) + dip;
     }
-    if (!plant.src) plant.src = 'plant.webp';
     plant.addEventListener('load', () => tick());
     new IntersectionObserver(e => {clearInterval(timer); if (e.at(-1).isIntersecting && !calm) timer = setInterval(() => document.hidden || tick(), 1000 / FPS);}).observe(canvas);
     return {
       // x, y, s: where the desk picture sits on the page and how big it is
       place(tallNow, x, y, s, hide) {
-        const want = SPOT[tallNow ? 'tall' : 'wide'];
+        const want = SPOT[tallNow ? 'tall' : 'wide']; if (want.plant && !plant.src) plant.src = 'plant.webp';
         if (S !== want) {S = want; canvas.width = S.w; canvas.height = S.h; const d = S.lamp[2] * 2; glow.style.width = glow.style.height = d + 'px'; tick();}
         canvas.style.transform = `translate(${x + S.x * s}px,${y + S.y * s}px) scale(${s})`;
         glow.style.transform = `translate(${x + (S.lamp[0] - S.lamp[2]) * s}px,${y + (S.lamp[1] - S.lamp[2]) * s}px) scale(${s})`;
